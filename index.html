@@ -12,6 +12,12 @@
 #auth{min-height:100vh;display:grid;place-items:center;padding:20px}.auth-card{width:min(420px,100%);background:var(--panel);padding:28px;border-radius:16px;box-shadow:0 12px 40px #0003}.brand{font-size:30px;font-weight:850;letter-spacing:-1.5px}.brand span{color:var(--accent)}.stack{display:grid;gap:12px}.auth-card h1{margin:8px 0 0}.auth-card p{margin:0 0 12px}.row{display:flex;align-items:center;gap:9px}.spread{justify-content:space-between}.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.error{color:#ff777a;min-height:18px;font-size:13px}
 #app{height:100vh;display:grid;grid-template-columns:72px 230px minmax(0,1fr)}#servers{background:var(--panel2);padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:auto}.server-icon{width:48px;height:48px;border-radius:16px;background:var(--panel);color:var(--text);display:grid;place-items:center;font-weight:800;font-size:18px;padding:0}.server-icon.active{background:var(--accent);color:white;border-radius:14px}.server-icon.add{color:#3ba55d;font-size:25px}.side{background:var(--panel);display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line)}.side-head{padding:17px 15px;border-bottom:1px solid var(--line);font-weight:800}.side-content{padding:12px;overflow:auto;flex:1}.section-label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.6px;margin:12px 6px 7px}.navitem{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:6px;color:var(--muted);cursor:pointer;margin:2px 0}.navitem:hover,.navitem.active{background:var(--input);color:var(--text)}.userbar{border-top:1px solid var(--line);padding:11px;display:flex;align-items:center;gap:9px}.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:white;font-weight:800;flex:none;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;display:block}.avatar.large{width:88px;height:88px;font-size:30px}.usertext{min-width:0;flex:1}.usertext strong{display:block;overflow:hidden;text-overflow:ellipsis}.usertext span{font-size:11px;color:var(--muted)}.main{display:flex;flex-direction:column;min-width:0}.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-weight:750}.content{padding:22px;overflow:auto;flex:1}.welcome{max-width:760px;margin:4vh auto}.welcome h1{font-size:28px;margin:0 0 6px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.card h3{margin:0 0 5px}.formrow{display:flex;gap:8px;margin:10px 0}.formrow>*{flex:1;min-width:0}.channel-list .navitem{padding-left:12px}.message-list{display:flex;flex-direction:column;gap:12px;max-width:900px}.message{display:flex;gap:10px}.message-body{min-width:0}.message-body strong{margin-right:8px}.composer{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}.composer input{flex:1}.pill{font-size:11px;padding:3px 7px;border-radius:20px;background:#5865f233;color:var(--accent)}.modal-backdrop{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px;z-index:5}.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(480px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 14px}.modal .stack{margin-top:12px}.server-card{display:flex;align-items:center;gap:12px}.server-card .avatar{border-radius:12px}.toast{position:fixed;bottom:18px;right:18px;background:var(--panel2);border:1px solid var(--line);padding:12px 16px;border-radius:9px;z-index:10;max-width:90vw}
 @media(max-width:700px){#app{grid-template-columns:58px minmax(0,1fr)}.side{display:none}#app.show-side{grid-template-columns:58px 190px minmax(0,1fr)}#app.show-side .side{display:flex}.content{padding:15px}.topbar{padding:0 12px}.composer{padding:10px}}
+
+.pfp-crop-wrap{display:grid;justify-items:center;gap:12px;margin-top:12px}
+#pfpCropCanvas{width:min(320px,72vw);height:auto;aspect-ratio:1;border-radius:50%;background:#17181b;border:3px solid var(--accent);touch-action:none;cursor:grab}
+#pfpCropCanvas:active{cursor:grabbing}
+.pfp-zoom{width:100%;max-width:320px}
+.pfp-crop-hint{max-width:340px;text-align:center}
 </style>
 </head>
 <body>
@@ -134,6 +140,7 @@ function avatarMarkup(username, photoURL, extraClass = "") {
 
 const $ = id => document.getElementById(id);
 let currentUser=null, profile=null, activeServer=null, activeChannel=null, stopMessages=null, stopServers=null, activeView="home";
+let selectedPfpFile=null;
 const adjectives=["Pancake","Velvet","Cloudy","Pixel","Cosmic","Mango","Sunny","Waffle","Misty","Clever","Bouncy","Golden","Pepper","Marble","Sleepy","Turbo","Lucky","Fuzzy","Lunar","Jolly"];
 const nouns=["Yellow","Tiger","Penguin","Mango","Comet","Panda","Waffle","Otter","Falcon","Cookie","Clover","Koala","Planet","Biscuit","Fox","Daisy","Rocket","Badger","Peach","Turtle"];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -239,25 +246,92 @@ function openChannel(serverId,channelId,name){
 }
 $("composer").onsubmit=async e=>{e.preventDefault();const text=$("messageInput").value.trim();if(!text||!activeServer||!activeChannel)return;if(profile.timeoutUntil?.toMillis&&profile.timeoutUntil.toMillis()>Date.now())return toast("You are timed out and cannot send messages yet.");try{await addDoc(collection(db,"servers",activeServer,"channels",activeChannel,"messages"),{uid:currentUser.uid,username:profile.username,photoURL:profile.photoURL||null,text,createdAt:serverTimestamp()});$("messageInput").value=""}catch(e){toast("Message not sent: "+e.message)}};
 
+
+async function openPfpEditor(file){
+ let bitmap;
+ try{bitmap=await createImageBitmap(file)}
+ catch{$("pfpStatus").textContent="That image couldn't be opened. Try a JPG, PNG, or WebP.";return}
+ const size=512;
+ $("modalRoot").innerHTML=`<div class="modal-backdrop"><div class="modal" style="width:min(440px,100%)">
+  <div class="row spread"><h2>Adjust profile picture</h2><button type="button" class="secondary" id="closePfpCrop">✕</button></div>
+  <div class="pfp-crop-wrap"><canvas id="pfpCropCanvas" width="512" height="512"></canvas>
+   <div class="pfp-crop-hint small muted">Drag the picture to reposition it. Use the slider to zoom. The circle shows what your avatar will look like.</div>
+   <label class="pfp-zoom">Zoom <input id="pfpZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+  </div>
+  <div class="formrow"><button type="button" id="applyPfpCrop">Use this crop</button><button type="button" class="secondary" id="cancelPfpCrop">Cancel</button></div>
+ </div></div>`;
+ const canvas=$("pfpCropCanvas"),ctx=canvas.getContext("2d"),zoomInput=$("pfpZoom");
+ const baseScale=Math.max(size/bitmap.width,size/bitmap.height);
+ let zoom=1,offsetX=0,offsetY=0,dragStart=null;
+ const dims=()=>({w:bitmap.width*baseScale*zoom,h:bitmap.height*baseScale*zoom});
+ function draw(){
+  const d=dims();
+  offsetX=Math.min(0,Math.max(size-d.w,offsetX));
+  offsetY=Math.min(0,Math.max(size-d.h,offsetY));
+  ctx.clearRect(0,0,size,size);
+  ctx.drawImage(bitmap,offsetX,offsetY,d.w,d.h);
+ }
+ function center(){
+  const d=dims();offsetX=(size-d.w)/2;offsetY=(size-d.h)/2;draw();
+ }
+ center();
+ zoomInput.addEventListener("input",()=>{
+  const old=dims(),cx=(size/2-offsetX)/old.w,cy=(size/2-offsetY)/old.h;
+  zoom=Number(zoomInput.value);
+  const d=dims();offsetX=size/2-cx*d.w;offsetY=size/2-cy*d.h;draw();
+ });
+ canvas.addEventListener("pointerdown",e=>{
+  dragStart={x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY};
+  canvas.setPointerCapture(e.pointerId);
+ });
+ canvas.addEventListener("pointermove",e=>{
+  if(!dragStart)return;
+  const factor=size/canvas.getBoundingClientRect().width;
+  offsetX=dragStart.ox+(e.clientX-dragStart.x)*factor;
+  offsetY=dragStart.oy+(e.clientY-dragStart.y)*factor;draw();
+ });
+ const stopDrag=()=>{dragStart=null};
+ canvas.addEventListener("pointerup",stopDrag);
+ canvas.addEventListener("pointercancel",stopDrag);
+ const close=()=>{$("modalRoot").innerHTML="";bitmap.close?.()};
+ $("closePfpCrop").onclick=close;
+ $("cancelPfpCrop").onclick=close;
+ $("applyPfpCrop").onclick=async()=>{
+  const button=$("applyPfpCrop");button.disabled=true;button.textContent="Preparing crop…";
+  try{
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.9));
+   if(!blob)throw new Error("Couldn't create the cropped image.");
+   selectedPfpFile=new File([blob],"schxxl-profile-crop.webp",{type:"image/webp"});
+   $("pfpStatus").textContent="Crop ready! Click Upload picture to save it.";
+   close();
+  }catch(error){
+   button.disabled=false;button.textContent="Use this crop";
+   $("pfpStatus").textContent=error.message||"Could not prepare the crop.";
+  }
+ };
+}
+
 function renderSettings(){
  const changed=profile.lastUsernameChange?.toMillis?.()||0, remaining=Math.max(0,32*60*60*1000-(Date.now()-changed));
- $("view").innerHTML=`<h2>Settings</h2><div class="card"><h3>Profile picture</h3><div class="row" style="margin:12px 0">${avatarMarkup(profile.username,profile.photoURL,"large")}<div><strong>${esc(profile.username)}</strong><div class="small muted">Your Schxxl profile picture</div></div></div><input id="pfpFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><p class="small muted">Images are resized to at most 512 × 512 and compressed to under 2 MB before upload. JPG, PNG, and WebP are recommended.</p><div class="formrow"><button type="button" id="uploadPfp">Upload picture</button><button class="secondary" id="removePfp" ${profile.photoURL?"":"disabled"}>Remove</button></div><div class="small muted" id="pfpStatus"></div></div><div class="card" style="margin-top:12px"><h3>Account</h3><p class="muted">Signed in as ${esc(currentUser.email||"anonymous account")}</p><label>Username<input id="usernameInput" maxlength="24" value="${esc(profile.username)}"></label><p class="small muted" id="usernameCooldown">${remaining?`Username changes available in ${Math.ceil(remaining/3600000)} hours.`:"You can change your username now."}</p><button id="saveUsername" ${remaining?"disabled":""}>Save username</button></div><div class="card" style="margin-top:12px"><h3>Appearance</h3><p class="muted">Choose light or dark mode.</p><button class="secondary" id="toggleTheme">Toggle theme</button></div>`;
+ $("view").innerHTML=`<h2>Settings</h2><div class="card"><h3>Profile picture</h3><div class="row" style="margin:12px 0">${avatarMarkup(profile.username,profile.photoURL,"large")}<div><strong>${esc(profile.username)}</strong><div class="small muted">Your Schxxl profile picture</div></div></div><input id="pfpFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><p class="small muted">Choose the exact part of your picture with the editor before uploading. Images are compressed to under 2 MB. JPG, PNG, and WebP are recommended.</p><div class="formrow"><button type="button" id="uploadPfp">Upload picture</button><button class="secondary" id="removePfp" ${profile.photoURL?"":"disabled"}>Remove</button></div><div class="small muted" id="pfpStatus"></div></div><div class="card" style="margin-top:12px"><h3>Account</h3><p class="muted">Signed in as ${esc(currentUser.email||"anonymous account")}</p><label>Username<input id="usernameInput" maxlength="24" value="${esc(profile.username)}"></label><p class="small muted" id="usernameCooldown">${remaining?`Username changes available in ${Math.ceil(remaining/3600000)} hours.`:"You can change your username now."}</p><button id="saveUsername" ${remaining?"disabled":""}>Save username</button></div><div class="card" style="margin-top:12px"><h3>Appearance</h3><p class="muted">Choose light or dark mode.</p><button class="secondary" id="toggleTheme">Toggle theme</button></div>`;
  const fileInput=$("pfpFile");
  const uploadButton=$("uploadPfp");
  const status=$("pfpStatus");
 
  // Show immediately that the browser has registered the selected file.
+ selectedPfpFile=null;
  fileInput.addEventListener("change",()=>{
   const file=fileInput.files?.[0];
-  status.textContent=file
-   ? `Selected: ${file.name} (${(file.size/1024/1024).toFixed(2)} MB). Click Upload picture.`
-   : "No image selected.";
+  selectedPfpFile=null;
+  if(!file){status.textContent="No image selected.";return}
+  status.textContent="Opening image editor…";
+  openPfpEditor(file);
  });
 
  uploadButton.addEventListener("click",async(event)=>{
   event.preventDefault();
   event.stopPropagation();
-  const file=fileInput.files?.[0];
+  const file=selectedPfpFile||fileInput.files?.[0];
   if(!file){
    status.textContent="Please choose an image first.";
    return;
