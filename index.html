@@ -159,7 +159,21 @@ async function ensureProfile(user){
  profile=(await getDoc(ref)).data();
 }
 function showAuth(){ $("auth").classList.remove("hidden");$("app").classList.add("hidden")}
-function showApp(){ $("auth").classList.add("hidden");$("app").classList.remove("hidden");$("myUsername").textContent=profile?.username||"Member";$("userAvatar").outerHTML=avatarMarkup(profile?.username,profile?.photoURL).replace('class="avatar"','id="userAvatar" class="avatar"');$("myRole").textContent=owner()?"Platform owner":profile?.role==="moderator"?"Moderator":"Member";$("ownerNav").classList.toggle("hidden",!isStaff());listenServers();renderView("home")}
+function showApp(){
+ $("auth").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("myUsername").textContent=profile?.username||"Member";
+ const avatar=$("userAvatar");
+ if(avatar){
+  avatar.innerHTML=profile?.photoURL
+   ? `<img src="${esc(profile.photoURL)}" alt="" referrerpolicy="no-referrer">`
+   : esc((profile?.username||"?")[0].toUpperCase());
+ }
+ $("myRole").textContent=owner()?"Platform owner":profile?.role==="moderator"?"Moderator":"Member";
+ $("ownerNav").classList.toggle("hidden",!isStaff());
+ listenServers();
+ renderView("home");
+}
 onAuthStateChanged(auth,async user=>{
  if(!user){currentUser=null;profile=null;showAuth();return}
  currentUser=user;
