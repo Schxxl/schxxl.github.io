@@ -512,6 +512,31 @@ input:focus,select:focus{
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar.large{width:84px;height:84px;font-size:28px;border-radius:16px}
 
+/* DM Conversation List Items */
+.dm-thread-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 14px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:11px;
+  cursor:pointer;
+  transition:border-color .16s var(--ease),transform .16s var(--ease),background .16s var(--ease);
+}
+.dm-thread-row:hover{
+  border-color:var(--accent);
+  background:var(--surface-2);
+  transform:translateX(2px);
+}
+.dm-preview{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  max-width:440px;
+}
+
 /* Messages */
 .message-list{
   display:flex;
@@ -731,7 +756,7 @@ input:focus,select:focus{
     <div>
       <div class="brand">Sch<span>xxl</span><span class="brand-badge">CAMPUS</span></div>
       <h1 id="authTitle">Sign in to your classes</h1>
-      <p class="muted small">Period channels, study rooms, and class boards in one place.</p>
+      <p class="muted small">Period channels, study rooms, and direct notes in one place.</p>
     </div>
     <div id="emailFields" class="stack">
       <input id="email" type="email" placeholder="School or personal email" autocomplete="email">
@@ -760,6 +785,7 @@ input:focus,select:focus{
     <nav class="room-strip" id="roomStrip" aria-label="Your classrooms">
       <button type="button" class="room-tab active" data-view="home">Hallway</button>
       <button type="button" class="room-tab" data-view="discover">Directory</button>
+      <button type="button" class="room-tab" data-view="dms">DMs</button>
       <button type="button" class="room-tab" data-view="friends">Friends</button>
       <div id="serverTabs" style="display:contents"></div>
       <button type="button" class="room-tab new-room" id="createServerIcon">+ New Room</button>
@@ -780,6 +806,7 @@ input:focus,select:focus{
         <div class="section-label"><span>Navigation</span></div>
         <div class="navitem active" data-view="home"><span>Hallway</span><span class="tag">HOME</span></div>
         <div class="navitem" data-view="discover"><span>Room Directory</span><span class="tag">FIND</span></div>
+        <div class="navitem" data-view="dms"><span>Direct Messages</span><span class="tag">CHAT</span></div>
         <div class="navitem" data-view="friends"><span>People &amp; Friends</span><span id="friendReqBadge" class="badge-pill hidden">0</span></div>
 
         <div id="channelListWrap" class="hidden">
@@ -789,6 +816,9 @@ input:focus,select:focus{
           </div>
           <div id="channelList"></div>
         </div>
+
+        <div class="section-label"><span>Direct Chats</span></div>
+        <div id="dmSidebarList"></div>
 
         <div class="section-label"><span>My Classrooms</span></div>
         <div id="myServers"></div>
@@ -811,6 +841,7 @@ input:focus,select:focus{
           <span id="pageTitle">Hallway</span>
         </div>
         <div class="row" style="gap:8px;flex:none">
+          <button type="button" class="secondary xs hidden" id="dmHeaderProfileBtn">View profile</button>
           <button type="button" class="danger xs hidden" id="deleteServerBtn" title="Owner: Delete this entire classroom">Delete room</button>
           <span class="mono muted" id="statusText">LIVE</span>
         </div>
@@ -831,7 +862,7 @@ input:focus,select:focus{
         <form class="composer" id="composer">
           <input type="file" id="chatImageInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
           <button type="button" class="secondary icon-btn" id="attachImageBtn" title="Attach an image (auto-deletes after 3 days)">+ Image</button>
-          <input id="messageInput" maxlength="2000" placeholder="Write a message to the class...">
+          <input id="messageInput" maxlength="2000" placeholder="Write a message...">
           <button type="submit" id="sendMsgBtn">Post</button>
         </form>
       </div>
@@ -930,11 +961,13 @@ function avatarMarkup(username, photoURL, extraClass = "") {
 }
 
 const $ = id => document.getElementById(id);
-let currentUser = null, profile = null, activeServer = null, activeChannel = null;
-let stopMessages = null, stopServers = null, stopFriendReqs = null, activeView = "home";
+let currentUser = null, profile = null;
+let activeServer = null, activeChannel = null, activeDmId = null, activeDmFriendUid = null;
+let stopMessages = null, stopServers = null, stopFriendReqs = null, stopDmThreads = null, activeView = "home";
 let selectedPfpFile = null;
 let pendingChatImageFile = null, pendingChatImagePreviewUrl = null;
 let incomingRequests = [];
+let dmThreads = [];
 
 const adjectives=["Pancake","Velvet","Cloudy","Pixel","Cosmic","Mango","Sunny","Waffle","Misty","Clever","Bouncy","Golden","Pepper","Marble","Sleepy","Turbo","Lucky","Fuzzy","Lunar","Jolly"];
 const nouns=["Yellow","Tiger","Penguin","Mango","Comet","Panda","Waffle","Otter","Falcon","Cookie","Clover","Koala","Planet","Biscuit","Fox","Daisy","Rocket","Badger","Peach","Turtle"];
@@ -945,6 +978,7 @@ const toast=m=>{$("toastRoot").innerHTML=`<div class="toast">${esc(m)}</div>`;se
 const isOwner=()=>!!currentUser && currentUser.uid===OWNER_UID && OWNER_UID!=="PASTE_YOUR_FIREBASE_AUTH_UID_HERE";
 const isStaff=()=>isOwner()||profile?.role==="moderator";
 const setError=m=>$("authError").textContent=m;
+const getDmThreadId=(uid1,uid2)=>[uid1,uid2].sort().join("_");
 
 function animateStage(){
   const v=$("view");
@@ -1008,6 +1042,7 @@ function showApp(){
   $("ownerNav").classList.toggle("hidden",!isStaff());
   listenServers();
   listenFriendRequests();
+  listenDmThreads();
   renderView("home");
 }
 
@@ -1031,10 +1066,13 @@ $("logoutBtn").onclick=()=>signOut(auth);
 
 function syncActiveNav(){
   document.querySelectorAll("[data-view]").forEach(x=>{
-    x.classList.toggle("active",!activeServer && x.dataset.view===activeView);
+    x.classList.toggle("active",!activeServer && !activeDmId && x.dataset.view===activeView);
   });
   document.querySelectorAll("[data-server]").forEach(x=>{
     x.classList.toggle("active",x.dataset.server===activeServer);
+  });
+  document.querySelectorAll("[data-dm-uid]").forEach(x=>{
+    x.classList.toggle("active",x.dataset.dmUid===activeDmFriendUid);
   });
 }
 
@@ -1060,7 +1098,33 @@ function listenFriendRequests(){
       badge.textContent=incomingRequests.length;
       badge.classList.toggle("hidden",incomingRequests.length===0);
     }
-    if(activeView==="friends" && !activeServer) renderFriends();
+    if(activeView==="friends" && !activeServer && !activeDmId) renderFriends();
+  });
+}
+
+function listenDmThreads(){
+  if(stopDmThreads)stopDmThreads();
+  const q=query(collection(db,"dms"),where("participants","array-contains",currentUser.uid));
+  stopDmThreads=onSnapshot(q,s=>{
+    dmThreads=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{
+      const ta=a.lastAt?.toMillis?.()||0;
+      const tb=b.lastAt?.toMillis?.()||0;
+      return tb-ta;
+    });
+
+    const sideHtml = dmThreads.map(t=>{
+      const otherUid = t.participants.find(u=>u!==currentUser.uid) || currentUser.uid;
+      const meta = t.participantMeta?.[otherUid] || {};
+      const name = meta.username || "Friend";
+      return `<div class="navitem" data-dm-uid="${esc(otherUid)}"><span>@ ${esc(name)}</span><span class="tag">DM</span></div>`;
+    }).join("");
+
+    $("dmSidebarList").innerHTML = sideHtml || `<div class="small muted" style="padding:4px 8px">No active DMs</div>`;
+    document.querySelectorAll("[data-dm-uid]").forEach(el=>{
+      el.onclick=()=>{closeDrawer();openDmWithUser(el.dataset.dmUid)};
+    });
+    syncActiveNav();
+    if(activeView==="dms" && !activeServer && !activeDmId) renderDmInbox();
   });
 }
 
@@ -1100,15 +1164,20 @@ $("messageInput").addEventListener("paste",e=>{
 });
 
 function renderView(view){
-  activeView=view;activeServer=null;activeChannel=null;
+  activeView=view;
+  activeServer=null;
+  activeChannel=null;
+  activeDmId=null;
+  activeDmFriendUid=null;
   if(stopMessages){stopMessages();stopMessages=null}
   clearPendingChatImage();
   $("composerWrap").classList.add("hidden");
   $("channelListWrap").classList.add("hidden");
   $("deleteServerBtn").classList.add("hidden");
+  $("dmHeaderProfileBtn").classList.add("hidden");
 
-  const titles={home:"Hallway",discover:"Room Directory",friends:"People & Friends",settings:"Profile & Settings",admin:"Staff Desk"};
-  const badges={home:"HALLWAY",discover:"DIRECTORY",friends:"SOCIAL",settings:"ACCOUNT",admin:"ADMIN"};
+  const titles={home:"Hallway",discover:"Room Directory",dms:"Direct Messages",friends:"People & Friends",settings:"Profile & Settings",admin:"Staff Desk"};
+  const badges={home:"HALLWAY",discover:"DIRECTORY",dms:"INBOX",friends:"SOCIAL",settings:"ACCOUNT",admin:"ADMIN"};
   $("pageTitle").textContent=titles[view]||view;
   $("stageBadge").textContent=badges[view]||"CAMPUS";
   syncActiveNav();
@@ -1120,11 +1189,11 @@ function renderView(view){
         <div class="hero-banner">
           <div>
             <h1>Hey, ${esc(profile.username)}</h1>
-            <p class="muted" style="margin:0">Pick a classroom from the top bar, find classmates, or jump into your period channels.</p>
+            <p class="muted" style="margin:0">Pick a classroom from the top bar, message your friends, or jump into period channels.</p>
           </div>
           <div class="row">
             <button id="goCreate">+ Create room</button>
-            <button class="secondary" id="goDiscover">Browse directory</button>
+            <button class="secondary" id="goDms">Direct Messages</button>
           </div>
         </div>
         <div class="cards">
@@ -1134,33 +1203,223 @@ function renderView(view){
             <button class="secondary" id="cardDiscover" style="margin-top:8px">Open directory</button>
           </div>
           <div class="card">
+            <h3>Direct Messages</h3>
+            <p class="muted small">Chat 1-on-1 with accepted friends and share temporary images that auto-expire in 3 days.</p>
+            <button class="secondary" id="cardDms" style="margin-top:8px">Open DMs</button>
+          </div>
+          <div class="card">
             <h3>People &amp; Friends</h3>
             <p class="muted small">Look up any student handle to inspect their profile card and send a friend request.</p>
             <button class="secondary" id="cardFriends" style="margin-top:8px">Find people</button>
-          </div>
-          <div class="card">
-            <h3>Student ID &amp; avatar</h3>
-            <p class="muted small">Signed in as <strong>${esc(profile.username)}</strong>. Crop a custom avatar or update your bio.</p>
-            <button class="secondary" id="goSettings" style="margin-top:8px">Edit profile</button>
           </div>
         </div>
       </div>`;
   }
   else if(view==="discover") renderDiscover();
+  else if(view==="dms") renderDmInbox();
   else if(view==="friends") renderFriends();
   else if(view==="settings") renderSettings();
   else if(view==="admin") renderAdmin();
 
-  $("goDiscover")?.addEventListener("click",()=>renderView("discover"));
+  $("goDms")?.addEventListener("click",()=>renderView("dms"));
+  $("cardDms")?.addEventListener("click",()=>renderView("dms"));
   $("cardDiscover")?.addEventListener("click",()=>renderView("discover"));
   $("cardFriends")?.addEventListener("click",()=>renderView("friends"));
   $("goCreate")?.addEventListener("click",createServerModal);
-  $("goSettings")?.addEventListener("click",()=>renderView("settings"));
 }
 
 document.querySelectorAll("[data-view]").forEach(x=>x.onclick=()=>{closeDrawer();renderView(x.dataset.view)});
 $("homeServer").onclick=()=>{closeDrawer();renderView("home")};
 $("createServerIcon").onclick=createServerModal;
+
+/* Direct Messages Inbox & 1-on-1 Chat */
+async function renderDmInbox(){
+  const friendIds = profile?.friends || [];
+  $("view").innerHTML=`
+    <div style="max-width:780px" class="stack">
+      <div class="card">
+        <div class="row spread" style="flex-wrap:wrap;gap:10px">
+          <div>
+            <h3 style="margin:0">Direct Messages</h3>
+            <p class="small muted" style="margin:4px 0 0">Private 1-on-1 chats with your friends. Images auto-delete after 3 days.</p>
+          </div>
+          <button type="button" class="secondary xs" id="dmFindFriendsBtn">+ Find friends</button>
+        </div>
+      </div>
+
+      ${dmThreads.length ? `
+        <div class="stack">
+          <div class="section-label" style="margin:4px 2px">Recent Conversations</div>
+          ${dmThreads.map(t=>{
+            const otherUid = t.participants.find(u=>u!==currentUser.uid) || currentUser.uid;
+            const meta = t.participantMeta?.[otherUid] || {};
+            const name = meta.username || "Friend";
+            const timeStr = t.lastAt?.toDate?.().toLocaleTimeString?.([],{hour:"2-digit",minute:"2-digit"}) || "";
+            return `
+              <div class="dm-thread-row" data-open-dm="${esc(otherUid)}">
+                <div class="row" style="min-width:0">
+                  ${avatarMarkup(name,meta.photoURL)}
+                  <div style="min-width:0">
+                    <strong>${esc(name)}</strong>
+                    <div class="small muted dm-preview">${t.lastMessage ? esc(t.lastMessage) : "Tap to open conversation"}</div>
+                  </div>
+                </div>
+                <span class="mono muted" style="flex:none">${esc(timeStr)}</span>
+              </div>`;
+          }).join("")}
+        </div>` : ""}
+
+      <div class="card">
+        <h3>Start a DM with a Friend</h3>
+        <div id="dmFriendsQuickList" class="stack" style="margin-top:10px">
+          <p class="small muted">${friendIds.length ? "Loading friends..." : "Add friends first to start a direct message."}</p>
+        </div>
+      </div>
+    </div>`;
+
+  $("dmFindFriendsBtn")?.addEventListener("click",()=>renderView("friends"));
+  document.querySelectorAll("[data-open-dm]").forEach(el=>{
+    el.onclick=()=>openDmWithUser(el.dataset.openDm);
+  });
+
+  if(friendIds.length){
+    const snaps=await Promise.all(friendIds.map(fid=>getDoc(doc(db,"users",fid))));
+    const friends=snaps.filter(s=>s.exists()).map(s=>({uid:s.id,...s.data()}));
+    $("dmFriendsQuickList").innerHTML=friends.map(f=>`
+      <div class="row spread" style="padding:9px 11px;background:var(--surface-2);border-radius:9px">
+        <div class="row">
+          ${avatarMarkup(f.username,f.photoURL)}
+          <div>
+            <strong class="author-link" data-dm-prof="${esc(f.uid)}">${esc(f.username)}</strong>
+            <div class="small muted">${f.bio?esc(f.bio):"Campus friend"}</div>
+          </div>
+        </div>
+        <button type="button" class="xs" data-start-dm="${esc(f.uid)}">Message</button>
+      </div>`).join("") || `<p class="small muted">No friends available.</p>`;
+
+    document.querySelectorAll("[data-start-dm]").forEach(b=>b.onclick=()=>openDmWithUser(b.dataset.startDm));
+    document.querySelectorAll("[data-dm-prof]").forEach(el=>el.onclick=()=>openUserProfileModal(el.dataset.dmProf));
+  }
+}
+
+async function openDmWithUser(friendUid){
+  if(!friendUid || friendUid===currentUser.uid)return;
+  const isFriend = (profile?.friends || []).includes(friendUid);
+  if(!isFriend && !isOwner()){
+    toast("You can only DM accepted friends.");
+    return openUserProfileModal(friendUid);
+  }
+
+  activeServer=null;
+  activeChannel=null;
+  activeDmFriendUid=friendUid;
+  const dmId=getDmThreadId(currentUser.uid,friendUid);
+  activeDmId=dmId;
+  clearPendingChatImage();
+
+  $("channelListWrap").classList.add("hidden");
+  $("deleteServerBtn").classList.add("hidden");
+  syncActiveNav();
+
+  const friendSnap=await getDoc(doc(db,"users",friendUid));
+  if(!friendSnap.exists())return toast("User not found.");
+  const friend=friendSnap.data();
+
+  const dmRef=doc(db,"dms",dmId);
+  const existingDm=await getDoc(dmRef);
+  const metaPayload={
+    [currentUser.uid]:{username:profile.username,photoURL:profile.photoURL||null},
+    [friendUid]:{username:friend.username,photoURL:friend.photoURL||null}
+  };
+
+  if(!existingDm.exists()){
+    try{
+      await setDoc(dmRef,{
+        participants:[currentUser.uid,friendUid].sort(),
+        participantMeta:metaPayload,
+        lastMessage:"",
+        lastAt:serverTimestamp(),
+        lastSenderUid:null
+      });
+    }catch(e){
+      toast("Could not start DM: "+e.message);
+      return;
+    }
+  } else {
+    updateDoc(dmRef,{participantMeta:metaPayload}).catch(()=>{});
+  }
+
+  $("stageBadge").textContent="DIRECT MESSAGE";
+  $("pageTitle").textContent=friend.username;
+  const profBtn=$("dmHeaderProfileBtn");
+  profBtn.classList.remove("hidden");
+  profBtn.onclick=()=>openUserProfileModal(friendUid);
+
+  $("composerWrap").classList.remove("hidden");
+  $("messageInput").placeholder=`Message ${friend.username} (or paste an image)...`;
+  animateStage();
+
+  $("view").innerHTML=`<div class="message-list" id="messages"><div class="muted small" id="emptyMsgState" style="padding:12px 0">Loading conversation...</div></div>`;
+  const renderedNodes = new Map();
+
+  const q=query(collection(db,"dms",dmId,"messages"),orderBy("createdAt"),limit(100));
+  if(stopMessages)stopMessages();
+
+  stopMessages=onSnapshot(q,snapshot=>{
+    if(activeDmId!==dmId)return;
+    const list=$("messages");
+    if(!list)return;
+
+    const emptyState=$("emptyMsgState");
+    if(snapshot.empty){
+      renderedNodes.forEach(node=>node.remove());
+      renderedNodes.clear();
+      if(emptyState){
+        emptyState.textContent=`Start your direct conversation with ${friend.username}.`;
+        emptyState.classList.remove("hidden");
+      }
+      return;
+    }
+    if(emptyState) emptyState.classList.add("hidden");
+
+    const viewBox=$("view");
+    const wasNearBottom = (viewBox.scrollHeight - viewBox.scrollTop - viewBox.clientHeight) < 120;
+    let hadAdditions = false;
+
+    const msgCollectionPath = ["dms", dmId, "messages"];
+
+    snapshot.docChanges().forEach(change=>{
+      const id=change.doc.id;
+      const data=change.doc.data();
+
+      if(change.type==="added"){
+        const node=buildMessageElement(msgCollectionPath,id,data);
+        const refNode=list.children[change.newIndex+1] || null;
+        list.insertBefore(node,refNode);
+        renderedNodes.set(id,node);
+        hadAdditions=true;
+      } else if(change.type==="modified"){
+        const oldNode=renderedNodes.get(id);
+        const newNode=buildMessageElement(msgCollectionPath,id,data);
+        newNode.style.animation="none";
+        if(oldNode && oldNode.parentNode===list){
+          list.replaceChild(newNode,oldNode);
+        }else{
+          list.appendChild(newNode);
+        }
+        renderedNodes.set(id,newNode);
+      } else if(change.type==="removed"){
+        const oldNode=renderedNodes.get(id);
+        if(oldNode) oldNode.remove();
+        renderedNodes.delete(id);
+      }
+    });
+
+    if(hadAdditions && wasNearBottom){
+      viewBox.scrollTop=viewBox.scrollHeight;
+    }
+  });
+}
 
 /* Owner Delete Server Helper */
 async function deleteServerById(serverId, serverName){
@@ -1260,9 +1519,12 @@ function createServerModal(){
 
 async function openServer(id){
   activeServer=id;
+  activeDmId=null;
+  activeDmFriendUid=null;
   if(stopMessages){stopMessages();stopMessages=null}
   clearPendingChatImage();
   $("composerWrap").classList.add("hidden");
+  $("dmHeaderProfileBtn").classList.add("hidden");
   syncActiveNav();
 
   const snap=await getDoc(doc(db,"servers",id));
@@ -1347,21 +1609,21 @@ function formatExpiryRemaining(expiresMs){
   return hrs>0?`Auto-deletes in ${hrs}h ${mins}m`:`Auto-deletes in ${mins}m`;
 }
 
-function buildMessageElement(serverId, channelId, docId, m){
+function buildMessageElement(collectionPathSegments, docId, m){
   const el=document.createElement("div");
   el.className="message";
   el.dataset.msgId=docId;
 
   const canDelete = (m.uid === currentUser.uid) || isOwner();
   const timeStr = m.createdAt?.toDate?.().toLocaleTimeString?.([],{hour:"2-digit",minute:"2-digit"}) || "Just now";
+  const msgRef = doc(db, ...collectionPathSegments, docId);
 
   let imageHtml = "";
   if(m.imageUrl){
     const expiresMs = m.imageExpiresAt?.toMillis?.() || (typeof m.imageExpiresAt === "number" ? m.imageExpiresAt : 0);
     if(expiresMs && Date.now() > expiresMs){
       imageHtml = `<div class="expired-box">Image removed after 3-day limit</div>`;
-      // Clean up expired image reference from Firestore document automatically
-      updateDoc(doc(db,"servers",serverId,"channels",channelId,"messages",docId),{imageUrl:null,imageExpired:true}).catch(()=>{});
+      updateDoc(msgRef,{imageUrl:null,imageExpired:true}).catch(()=>{});
     } else {
       const label = expiresMs ? formatExpiryRemaining(expiresMs) : "Expires 3 days after upload";
       imageHtml = `
@@ -1401,7 +1663,7 @@ function buildMessageElement(serverId, channelId, docId, m){
     target.disabled=true;
     target.textContent="Deleting...";
     try{
-      await deleteDoc(doc(db,"servers",serverId,"channels",channelId,"messages",docId));
+      await deleteDoc(msgRef);
       toast("Message deleted.");
     }catch(e){
       target.disabled=false;
@@ -1427,10 +1689,11 @@ function openImageLightbox(url){
   $("lightboxBg").onclick=e=>{if(e.target.id==="lightboxBg"||e.target.id==="closeLightbox")$("modalRoot").innerHTML=""};
 }
 
-/* Flicker-free Incremental Message Stream */
 function openChannel(serverId,channelId,name){
   activeServer=serverId;
   activeChannel=channelId;
+  activeDmId=null;
+  activeDmFriendUid=null;
   clearPendingChatImage();
   $("pageTitle").textContent=name;
   $("composerWrap").classList.remove("hidden");
@@ -1438,7 +1701,6 @@ function openChannel(serverId,channelId,name){
   document.querySelectorAll("[data-channel]").forEach(x=>x.classList.toggle("active",x.dataset.channel===channelId));
   animateStage();
 
-  // Initialize persistent message container once per channel switch
   $("view").innerHTML=`<div class="message-list" id="messages"><div class="muted small" id="emptyMsgState" style="padding:12px 0">Loading messages...</div></div>`;
   const renderedNodes = new Map();
 
@@ -1465,21 +1727,22 @@ function openChannel(serverId,channelId,name){
     const viewBox=$("view");
     const wasNearBottom = (viewBox.scrollHeight - viewBox.scrollTop - viewBox.clientHeight) < 120;
     let hadAdditions = false;
+    const msgCollectionPath = ["servers", serverId, "channels", channelId, "messages"];
 
     snapshot.docChanges().forEach(change=>{
       const id=change.doc.id;
       const data=change.doc.data();
 
       if(change.type==="added"){
-        const node=buildMessageElement(serverId,channelId,id,data);
-        const refNode=list.children[change.newIndex+1] || null; // +1 offsets hidden #emptyMsgState
+        const node=buildMessageElement(msgCollectionPath,id,data);
+        const refNode=list.children[change.newIndex+1] || null;
         list.insertBefore(node,refNode);
         renderedNodes.set(id,node);
         hadAdditions=true;
       } else if(change.type==="modified"){
         const oldNode=renderedNodes.get(id);
-        const newNode=buildMessageElement(serverId,channelId,id,data);
-        newNode.style.animation="none"; // Avoid re-animating edited/timestamp-resolved messages
+        const newNode=buildMessageElement(msgCollectionPath,id,data);
+        newNode.style.animation="none";
         if(oldNode && oldNode.parentNode===list){
           list.replaceChild(newNode,oldNode);
         }else{
@@ -1503,7 +1766,10 @@ $("composer").onsubmit=async e=>{
   e.preventDefault();
   const text=$("messageInput").value.trim();
   const imageFile=pendingChatImageFile;
-  if((!text && !imageFile)||!activeServer||!activeChannel)return;
+  const isChannelPost = !!(activeServer && activeChannel);
+  const isDmPost = !!activeDmId;
+
+  if((!text && !imageFile) || (!isChannelPost && !isDmPost))return;
   if(profile.timeoutUntil?.toMillis&&profile.timeoutUntil.toMillis()>Date.now())return toast("You are timed out and cannot send messages yet.");
 
   const sendBtn=$("sendMsgBtn");
@@ -1524,7 +1790,7 @@ $("composer").onsubmit=async e=>{
     $("messageInput").value="";
     clearPendingChatImage();
 
-    await addDoc(collection(db,"servers",activeServer,"channels",activeChannel,"messages"),{
+    const payload={
       uid:currentUser.uid,
       username:profile.username,
       photoURL:profile.photoURL||null,
@@ -1532,7 +1798,18 @@ $("composer").onsubmit=async e=>{
       imageUrl,
       imageExpiresAt,
       createdAt:serverTimestamp()
-    });
+    };
+
+    if(isChannelPost){
+      await addDoc(collection(db,"servers",activeServer,"channels",activeChannel,"messages"),payload);
+    } else if(isDmPost){
+      await addDoc(collection(db,"dms",activeDmId,"messages"),payload);
+      await updateDoc(doc(db,"dms",activeDmId),{
+        lastMessage: text || "[Image]",
+        lastAt: serverTimestamp(),
+        lastSenderUid: currentUser.uid
+      });
+    }
   }catch(err){
     toast("Post failed: "+(err?.message||String(err)));
   }finally{
@@ -1541,7 +1818,7 @@ $("composer").onsubmit=async e=>{
   }
 };
 
-/* User Profile Lookup Modal + Add Friend System */
+/* User Profile Lookup Modal + Add Friend + Message Friend */
 async function openUserProfileModal(targetUid){
   $("modalRoot").innerHTML=`
     <div class="modal-backdrop" id="profBackdrop">
@@ -1578,7 +1855,9 @@ async function openUserProfileModal(targetUid){
     if(isMe){
       actionHtml = `<button type="button" class="secondary xs" id="modalEditSelf">Edit my profile</button>`;
     } else if(isFriend){
-      actionHtml = `<button type="button" class="secondary xs" id="removeFriendBtn">✓ Friends (Remove)</button>`;
+      actionHtml = `
+        <button type="button" class="xs" id="modalDmFriendBtn">Message</button>
+        <button type="button" class="secondary xs" id="removeFriendBtn">Unfriend</button>`;
     } else if(reqState==="sent"){
       actionHtml = `<button type="button" class="secondary xs" disabled>Request sent</button>`;
     } else if(reqState==="incoming"){
@@ -1614,6 +1893,7 @@ async function openUserProfileModal(targetUid){
     $("profBackdrop").onclick=e=>{if(e.target.id==="profBackdrop")$("modalRoot").innerHTML=""};
     $("closeProfModal").onclick=()=>$("modalRoot").innerHTML="";
     $("modalEditSelf")?.addEventListener("click",()=>{$("modalRoot").innerHTML="";renderView("settings")});
+    $("modalDmFriendBtn")?.addEventListener("click",()=>{$("modalRoot").innerHTML="";openDmWithUser(targetUid)});
     $("addFriendModalBtn")?.addEventListener("click",async()=>{
       await sendFriendRequest(targetUid,u.username);
       openUserProfileModal(targetUid);
@@ -1761,13 +2041,14 @@ async function renderFriends(){
             <div class="row" style="gap:8px">
               <button type="button" class="secondary xs" id="viewFullProfBtn">View profile</button>
               ${isMe ? "" : alreadyFriend
-                ? `<button type="button" class="secondary xs" disabled>✓ Friends</button>`
+                ? `<button type="button" class="xs" id="lookupDmBtn">Message</button>`
                 : `<button type="button" class="xs" id="quickAddFriendBtn">+ Add Friend</button>`}
             </div>
           </div>
         </div>`;
 
       $("viewFullProfBtn")?.addEventListener("click",()=>openUserProfileModal(uid));
+      $("lookupDmBtn")?.addEventListener("click",()=>openDmWithUser(uid));
       $("quickAddFriendBtn")?.addEventListener("click",async btn=>{
         btn.currentTarget.disabled=true;
         btn.currentTarget.textContent="Sent";
@@ -1793,9 +2074,13 @@ async function renderFriends(){
             <div class="small muted">${f.bio?esc(f.bio):"Campus friend"}</div>
           </div>
         </div>
-        <button type="button" class="secondary xs" data-friend-prof="${esc(f.uid)}">Profile</button>
+        <div class="row" style="gap:7px">
+          <button type="button" class="xs" data-friend-dm="${esc(f.uid)}">Message</button>
+          <button type="button" class="secondary xs" data-friend-prof="${esc(f.uid)}">Profile</button>
+        </div>
       </div>`).join("") || `<p class="small muted">No friends to show.</p>`;
     document.querySelectorAll("[data-friend-prof]").forEach(el=>el.onclick=()=>openUserProfileModal(el.dataset.friendProf));
+    document.querySelectorAll("[data-friend-dm]").forEach(el=>el.onclick=()=>openDmWithUser(el.dataset.friendDm));
   }
 }
 
