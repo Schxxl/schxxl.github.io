@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* Custom Whitney Font Family (upload .otf files to same GitHub folder as index.html) */
 @font-face{
   font-family:"Whitney";
   src:url("whitneybook.otf") format("opentype");
@@ -53,7 +52,7 @@
   --accent-hover:#8d9acc;
   --accent-ink:#111216;
   --accent-soft:rgba(121,134,184,.18);
-  --accent-border:rgba(121,134,184,.4);
+  --accent-border:rgba(121,134,184,.45);
   --online:#22c55e;
   --dnd:#ef4444;
   --danger:#ef4444;
@@ -73,7 +72,7 @@
   --accent-hover:#556396;
   --accent-ink:#ffffff;
   --accent-soft:rgba(102,116,168,.13);
-  --accent-border:rgba(102,116,168,.35);
+  --accent-border:rgba(102,116,168,.4);
   --shadow:0 14px 34px rgba(24,24,27,.08);
 }
 
@@ -91,11 +90,12 @@ body{
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes popIn{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes msgIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideDrawer{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
 
 button,input,select{font:inherit}
 
 button{
-  border:1px solid transparent;
+  border:1.5px solid transparent;
   cursor:pointer;
   border-radius:9px;
   padding:10px 16px;
@@ -107,13 +107,17 @@ button{
   align-items:center;
   justify-content:center;
   gap:8px;
-  transition:transform .14s var(--ease),background .16s var(--ease),border-color .16s var(--ease),opacity .16s var(--ease);
+  transition:transform .14s var(--ease),background .16s var(--ease),border-color .16s var(--ease),box-shadow .16s var(--ease),opacity .16s var(--ease);
 }
 button:hover:not(:disabled){
   background:var(--accent-hover);
   transform:translateY(-1px);
 }
-button:active:not(:disabled){transform:translateY(0) scale(.98)}
+button:active:not(:disabled){
+  transform:translateY(0) scale(.98);
+  border-color:#ffffff;
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
 button.secondary{
   background:var(--surface-2);
   color:var(--text);
@@ -189,17 +193,17 @@ input:focus,select:focus{
   align-items:center;
   justify-content:center;
   background:#18181b;
-  border:1px solid var(--line);
+  border:1.5px solid var(--line);
   border-radius:12px;
-  height:68px;
+  height:76px;
   padding:8px 16px;
   margin-bottom:6px;
   overflow:hidden;
 }
 .auth-logo-wrap img{
-  height:56px;
+  height:64px;
   width:auto;
-  transform:scale(1.22);
+  transform:scale(1.45);
   object-fit:contain;
   display:block;
 }
@@ -213,12 +217,12 @@ input:focus,select:focus{
 #app{
   height:100vh;
   display:grid;
-  grid-template-columns:284px minmax(0,1fr);
+  grid-template-columns:288px minmax(0,1fr);
   overflow:hidden;
   transition:grid-template-columns .24s var(--ease);
 }
 #app.sidebar-collapsed{
-  grid-template-columns:82px minmax(0,1fr);
+  grid-template-columns:86px minmax(0,1fr);
 }
 
 /* Left Sidebar */
@@ -232,10 +236,11 @@ input:focus,select:focus{
   user-select:none;
 }
 
+/* Brand Logo Header separated by clear line */
 .brand-header{
-  height:68px;
-  padding:0 14px;
-  border-bottom:1px solid var(--line);
+  height:74px;
+  padding:10px 14px;
+  border-bottom:2px solid var(--line);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -243,38 +248,45 @@ input:focus,select:focus{
 }
 .logo-btn{
   background:#18181b;
-  border:1px solid var(--line);
-  border-radius:11px;
-  height:50px;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  height:54px;
   width:100%;
   display:flex;
   align-items:center;
   justify-content:center;
   cursor:pointer;
   overflow:hidden;
-  transition:border-color .16s var(--ease);
+  transition:border-color .16s var(--ease),box-shadow .16s var(--ease),transform .12s var(--ease);
 }
-.logo-btn:hover{border-color:var(--accent)}
+.logo-btn:hover{
+  border-color:var(--accent);
+}
+.logo-btn:active,
+.logo-btn.logo-clicked{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
 
-/* Zoomed-in Logo Sizing */
+/* Large Open Logo & Small Collapsed Logo */
 .logo-btn img.logo-open{
-  height:44px;
+  height:52px;
   width:auto;
-  max-width:95%;
-  transform:scale(1.28);
+  max-width:96%;
+  transform:scale(1.55);
   object-fit:contain;
   display:block;
 }
 .logo-btn img.logo-small{
-  height:42px;
-  width:42px;
+  height:44px;
+  width:44px;
   transform:scale(1.22);
   object-fit:contain;
   display:block;
 }
 
-#app.sidebar-collapsed .brand-header{padding:0 12px}
-#app.sidebar-collapsed .logo-btn{width:54px;height:50px}
+#app.sidebar-collapsed .brand-header{padding:10px}
+#app.sidebar-collapsed .logo-btn{width:58px;height:54px}
 #app.sidebar-collapsed .logo-open{display:none!important}
 #app:not(.sidebar-collapsed) .logo-small{display:none!important}
 #app.sidebar-collapsed .hide-collapsed{display:none!important}
@@ -286,18 +298,23 @@ input:focus,select:focus{
 }
 #app.sidebar-collapsed .sidebar-scroll{padding:14px 10px}
 
+.sidebar-divider{
+  height:1px;
+  background:var(--line);
+  margin:14px 6px;
+}
+
 .sec-head{
   font-size:12px;
   font-weight:700;
   text-transform:uppercase;
   letter-spacing:.06em;
   color:var(--muted);
-  padding:16px 10px 7px;
+  padding:6px 10px 7px;
   display:flex;
   align-items:center;
   justify-content:space-between;
 }
-.sec-head:first-child{padding-top:2px}
 
 .nav-row{
   display:flex;
@@ -305,29 +322,45 @@ input:focus,select:focus{
   justify-content:space-between;
   gap:10px;
   padding:10px 12px;
-  border-radius:9px;
+  border-radius:10px;
+  border:1.5px solid transparent;
   color:var(--muted);
   font-weight:600;
   font-size:15.5px;
   cursor:pointer;
   margin:3px 0;
-  transition:background .14s var(--ease),color .14s var(--ease);
+  transition:background .14s var(--ease),color .14s var(--ease),border-color .14s var(--ease);
 }
 .nav-row:hover{background:var(--surface-2);color:var(--text)}
-.nav-row.active{background:var(--accent-soft);color:var(--text)}
+.nav-row:active{border-color:var(--accent)}
+.nav-row.active{
+  background:var(--accent-soft);
+  color:var(--text);
+  border-color:var(--accent-border);
+}
 .nav-row-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
 .nav-row-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nav-icon{width:20px;height:20px;display:grid;place-items:center;flex:none;color:var(--accent);font-size:17px}
+
+/* Larger 22px Sidebar Vector Icons */
+.nav-icon{
+  width:24px;height:24px;
+  display:grid;place-items:center;
+  flex:none;
+  color:var(--accent);
+}
+.nav-icon svg{width:21px;height:21px}
 
 #app.sidebar-collapsed .nav-row{justify-content:center;padding:12px 0}
 #app.sidebar-collapsed .nav-row-left{justify-content:center}
+#app.sidebar-collapsed .nav-icon{width:28px;height:28px}
+#app.sidebar-collapsed .nav-icon svg{width:24px;height:24px}
 
 .room-initial{
-  width:28px;height:28px;
-  border-radius:7px;
+  width:30px;height:30px;
+  border-radius:8px;
   background:var(--surface-3);
   color:var(--text);
-  font-size:13.5px;
+  font-size:14px;
   font-weight:700;
   display:grid;place-items:center;
   flex:none;
@@ -338,7 +371,7 @@ input:focus,select:focus{
 }
 
 .unread-dot{
-  min-width:20px;height:20px;
+  min-width:21px;height:21px;
   padding:0 6px;
   border-radius:99px;
   background:var(--accent);
@@ -354,12 +387,25 @@ input:focus,select:focus{
   background:transparent;
   color:var(--muted);
   border:0;
-  padding:3px 7px;
+  padding:4px 7px;
   font-size:14px;
   border-radius:6px;
 }
 .nav-row:hover .ch-del-btn{opacity:1}
 .ch-del-btn:hover{background:var(--danger);color:#fff;transform:none}
+
+/* Notify Button in Sidebar */
+.notify-sidebar-btn{
+  width:100%;
+  justify-content:flex-start;
+  padding:10px 12px;
+  margin-top:6px;
+  font-size:14.5px;
+}
+#app.sidebar-collapsed .notify-sidebar-btn{
+  justify-content:center;
+  padding:11px 0;
+}
 
 /* Discord-style Bottom User Dock */
 .user-dock{
@@ -379,12 +425,15 @@ input:focus,select:focus{
   gap:10px;
   padding:6px 8px;
   border-radius:9px;
+  border:1.5px solid transparent;
   cursor:pointer;
   min-width:0;
   flex:1;
-  transition:background .15s var(--ease);
+  transition:background .15s var(--ease),border-color .15s var(--ease);
 }
 .user-dock-trigger:hover{background:var(--surface-3)}
+.user-dock-trigger:active{border-color:var(--accent)}
+
 .avatar-status-wrap{position:relative;flex:none}
 .presence-dot{
   position:absolute;
@@ -406,11 +455,11 @@ input:focus,select:focus{
 /* User Status Popover */
 .status-popover{
   position:absolute;
-  bottom:70px;
+  bottom:72px;
   left:12px;
-  width:256px;
+  width:260px;
   background:var(--surface);
-  border:1px solid var(--line);
+  border:1.5px solid var(--line);
   border-radius:13px;
   padding:11px;
   box-shadow:var(--shadow);
@@ -423,16 +472,18 @@ input:focus,select:focus{
   justify-content:space-between;
   padding:9px 11px;
   border-radius:8px;
+  border:1px solid transparent;
   cursor:pointer;
   font-size:14.5px;
   font-weight:600;
-  transition:background .14s var(--ease);
+  transition:background .14s var(--ease),border-color .14s var(--ease);
 }
 .status-opt:hover{background:var(--surface-2)}
+.status-opt:active{border-color:var(--accent)}
 .status-opt.active{background:var(--accent-soft)}
 .dot-inline{width:10px;height:10px;border-radius:50%;display:inline-block}
 
-/* Main Stage */
+/* Main Stage + Optional Room Members Sidebar */
 .main{
   display:flex;
   flex-direction:column;
@@ -441,9 +492,9 @@ input:focus,select:focus{
   background:var(--bg);
 }
 .topbar{
-  height:68px;
+  height:74px;
   background:var(--surface);
-  border-bottom:1px solid var(--line);
+  border-bottom:2px solid var(--line);
   padding:0 24px;
   display:flex;
   align-items:center;
@@ -452,7 +503,7 @@ input:focus,select:focus{
   flex:none;
 }
 .topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
-.topbar-title{font-weight:700;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar-title{font-weight:700;font-size:18.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pill-tag{
   font-family:"JetBrains Mono",monospace;
   font-size:12px;
@@ -464,12 +515,88 @@ input:focus,select:focus{
   flex:none;
 }
 
+.stage-body{
+  flex:1;
+  display:flex;
+  min-height:0;
+  min-width:0;
+  position:relative;
+}
+.stage-center{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+}
 .content{
   flex:1;
   overflow-y:auto;
   padding:22px 26px;
 }
 .view-animate{animation:fadeIn .22s var(--ease)}
+
+/* Right-Side Room Member List */
+.members-rail{
+  width:248px;
+  background:var(--surface);
+  border-left:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  flex:none;
+}
+.members-rail-head{
+  padding:14px 16px 10px;
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--muted);
+  border-bottom:1px solid var(--line);
+}
+.members-rail-list{
+  flex:1;
+  overflow-y:auto;
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.member-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 10px;
+  border-radius:9px;
+  border:1.5px solid transparent;
+  cursor:pointer;
+  transition:background .14s var(--ease),border-color .14s var(--ease);
+}
+.member-item:hover{background:var(--surface-2)}
+.member-item:active,.member-item.selected{
+  background:var(--accent-soft);
+  border-color:var(--accent-border);
+}
+.member-item-info{min-width:0;flex:1}
+.member-item-name{font-weight:700;font-size:14.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-item-handle{font-size:12px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* On-Site Inline Profile Drawer */
+.site-profile-drawer{
+  position:absolute;
+  top:14px;
+  right:262px;
+  width:320px;
+  max-width:calc(100vw - 32px);
+  background:var(--surface);
+  border:1.5px solid var(--accent-border);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  z-index:20;
+  animation:slideDrawer .2s var(--ease);
+}
 
 .card{
   background:var(--surface);
@@ -499,7 +626,7 @@ input:focus,select:focus{
   flex:none;overflow:hidden;
 }
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar.large{width:82px;height:82px;font-size:28px}
+.avatar.large{width:76px;height:76px;font-size:26px}
 
 /* Full-Width Natural Message Feed */
 .message-list{
@@ -517,12 +644,25 @@ input:focus,select:focus{
   border-radius:12px;
   animation:msgIn .18s var(--ease);
 }
+.message.mentioned{
+  border-color:var(--accent);
+  background:linear-gradient(90deg, var(--accent-soft), var(--surface) 45%);
+}
 .message:hover{border-color:var(--surface-3)}
 .message-body{min-width:0;flex:1}
 .message-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
 .author-link{font-weight:700;font-size:15.5px;cursor:pointer}
 .author-link:hover{color:var(--accent);text-decoration:underline}
 .message-text{word-wrap:break-word;white-space:pre-wrap;line-height:1.48;font-size:15.5px}
+
+.mention-chip{
+  display:inline-block;
+  padding:0 6px;
+  border-radius:6px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:700;
+}
 
 .msg-tools{
   display:flex;
@@ -540,8 +680,9 @@ input:focus,select:focus{
   border:1px solid var(--line);
   color:var(--text);
   border-radius:7px;
-  padding:3px 7px;
-  font-size:13.5px;
+  padding:4px 8px;
+  font-size:12.5px;
+  font-weight:700;
 }
 .react-pick:hover{border-color:var(--accent);background:var(--surface-3);transform:none}
 
@@ -557,8 +698,8 @@ input:focus,select:focus{
   gap:6px;
   padding:4px 10px;
   border-radius:99px;
-  font-size:13.5px;
-  font-weight:600;
+  font-size:13px;
+  font-weight:700;
   background:var(--surface-2);
   border:1px solid var(--line);
   color:var(--text);
@@ -580,13 +721,13 @@ input:focus,select:focus{
   border-radius:11px;
   max-width:520px;
 }
-.poll-q{font-weight:700;font-size:16px;margin-bottom:10px}
+.poll-q{font-weight:700;font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .poll-opt{
   position:relative;
   padding:10px 13px;
   margin:7px 0;
   border-radius:9px;
-  border:1px solid var(--line);
+  border:1.5px solid var(--line);
   background:var(--surface);
   cursor:pointer;
   overflow:hidden;
@@ -651,7 +792,7 @@ input:focus,select:focus{
   flex:none;
 }
 
-/* Modern Upload Dropzone in Settings Modal */
+/* Modern Upload Dropzone */
 .upload-dropzone{
   border:1.5px dashed var(--accent-border);
   background:var(--surface-2);
@@ -709,7 +850,7 @@ input:focus,select:focus{
   border:1px solid var(--line);
   border-radius:15px;
   padding:24px;
-  width:min(540px,100%);
+  width:min(560px,100%);
   max-height:88vh;
   overflow-y:auto;
   box-shadow:var(--shadow);
@@ -717,13 +858,12 @@ input:focus,select:focus{
 }
 .modal h2{margin:0;font-size:20px}
 
-/* Settings Modal Tabs */
 .settings-tabs{
   display:flex;gap:8px;margin:14px 0 16px;
   border-bottom:1px solid var(--line);padding-bottom:12px;flex-wrap:wrap;
 }
 .stab{
-  background:transparent;color:var(--muted);border:1px solid transparent;
+  background:transparent;color:var(--muted);border:1.5px solid transparent;
   padding:7px 14px;border-radius:8px;font-size:14px;font-weight:600;
 }
 .stab:hover{background:var(--surface-2);color:var(--text);transform:none}
@@ -741,10 +881,14 @@ input:focus,select:focus{
 #pfpCropCanvas:active{cursor:grabbing}
 
 .mobile-menu-btn{display:none}
+@media(max-width:900px){
+  .members-rail{display:none}
+  .site-profile-drawer{right:16px}
+}
 @media(max-width:760px){
   #app{grid-template-columns:minmax(0,1fr)!important}
   .sidebar{
-    position:fixed;inset:0 auto 0 0;width:280px;z-index:25;
+    position:fixed;inset:0 auto 0 0;width:284px;z-index:25;
     transform:translateX(-105%);transition:transform .22s var(--ease);
   }
   #app.mobile-open .sidebar{transform:translateX(0)}
@@ -761,7 +905,7 @@ input:focus,select:focus{
   <div class="auth-card stack">
     <div class="auth-logo-wrap">
       <img src="logo-open.png" alt="Schxxl" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
-      <svg class="hidden" width="210" height="44" viewBox="0 0 260 54" fill="none">
+      <svg class="hidden" width="220" height="46" viewBox="0 0 260 54" fill="none">
         <text x="10" y="39" fill="#ffffff" font-family="Whitney, Inter, sans-serif" font-weight="900" font-size="38" letter-spacing="-2">SCHXXL</text>
         <rect x="172" y="10" width="46" height="30" rx="15" fill="#7986b8"/>
         <polygon points="180,38 173,47 190,40" fill="#7986b8"/>
@@ -789,10 +933,11 @@ input:focus,select:focus{
 
 <section id="app" class="hidden">
   <aside class="sidebar">
+    <!-- Brand Header separated clearly from Menu & Classrooms -->
     <div class="brand-header">
-      <div class="logo-btn" id="collapseSidebarBtn" title="Toggle sidebar size">
+      <button type="button" class="logo-btn" id="collapseSidebarBtn" title="Toggle sidebar size">
         <img class="logo-open" src="logo-open.png" alt="Schxxl" onerror="this.style.display='none';document.getElementById('fallbackOpenSvg').classList.remove('hidden')">
-        <svg id="fallbackOpenSvg" class="logo-open hidden" width="185" height="38" viewBox="0 0 260 54" fill="none">
+        <svg id="fallbackOpenSvg" class="logo-open hidden" width="205" height="42" viewBox="0 0 260 54" fill="none">
           <text x="8" y="39" fill="#ffffff" font-family="Whitney, Inter, sans-serif" font-weight="900" font-size="38" letter-spacing="-2">SCHXXL</text>
           <rect x="172" y="10" width="46" height="30" rx="15" fill="#7986b8"/>
           <polygon points="180,38 173,47 190,40" fill="#7986b8"/>
@@ -800,31 +945,64 @@ input:focus,select:focus{
         </svg>
 
         <img class="logo-small" src="logo-small.png" alt="Schxxl" onerror="this.style.display='none';document.getElementById('fallbackSmallSvg').classList.remove('hidden')">
-        <svg id="fallbackSmallSvg" class="logo-small hidden" width="38" height="38" viewBox="0 0 64 64" fill="none">
+        <svg id="fallbackSmallSvg" class="logo-small hidden" width="40" height="40" viewBox="0 0 64 64" fill="none">
           <path d="M10 18H22L32 28L42 18H54L40 32L54 46H42L32 36L22 46H10L24 32L10 18Z" fill="#ffffff"/>
           <rect x="28" y="28" width="28" height="20" rx="10" fill="#7986b8"/>
           <polygon points="48,46 54,53 41,47" fill="#7986b8"/>
           <circle cx="36" cy="38" r="2" fill="#fff"/><circle cx="42" cy="38" r="2" fill="#fff"/><circle cx="48" cy="38" r="2" fill="#fff"/>
         </svg>
-      </div>
+      </button>
     </div>
 
     <div class="sidebar-scroll">
       <div class="sec-head hide-collapsed"><span>Menu</span></div>
+
       <div class="nav-row active" data-view="home" title="Home">
-        <div class="nav-row-left"><span class="nav-icon">⌂</span><span class="nav-row-label hide-collapsed">Home</span></div>
+        <div class="nav-row-left">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          </span>
+          <span class="nav-row-label hide-collapsed">Home</span>
+        </div>
       </div>
+
       <div class="nav-row" data-view="discover" title="Browse Rooms">
-        <div class="nav-row-left"><span class="nav-icon">⌕</span><span class="nav-row-label hide-collapsed">Browse Rooms</span></div>
+        <div class="nav-row-left">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <span class="nav-row-label hide-collapsed">Browse Rooms</span>
+        </div>
       </div>
+
       <div class="nav-row" data-view="dms" title="Direct Messages">
-        <div class="nav-row-left"><span class="nav-icon">✉</span><span class="nav-row-label hide-collapsed">Direct Messages</span></div>
+        <div class="nav-row-left">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span class="nav-row-label hide-collapsed">Direct Messages</span>
+        </div>
         <span id="dmUnreadBadge" class="unread-dot hidden">0</span>
       </div>
+
       <div class="nav-row" data-view="friends" title="Friends">
-        <div class="nav-row-left"><span class="nav-icon">☺</span><span class="nav-row-label hide-collapsed">Friends</span></div>
+        <div class="nav-row-left">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span class="nav-row-label hide-collapsed">Friends</span>
+        </div>
         <span id="friendReqBadge" class="unread-dot hidden">0</span>
       </div>
+
+      <button type="button" class="secondary notify-sidebar-btn" id="activateNotifyBtn" title="Activate Notifications">
+        <span class="nav-icon" style="color:inherit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </span>
+        <span class="hide-collapsed" id="notifyBtnText">Activate Notifications</span>
+      </button>
+
+      <div class="sidebar-divider"></div>
 
       <div id="channelListWrap" class="hidden">
         <div class="sec-head hide-collapsed">
@@ -832,6 +1010,7 @@ input:focus,select:focus{
           <button type="button" class="secondary hidden" id="addChannelSidebar" style="padding:3px 8px;font-size:12px">+ Add</button>
         </div>
         <div id="channelList"></div>
+        <div class="sidebar-divider"></div>
       </div>
 
       <div class="sec-head hide-collapsed">
@@ -841,7 +1020,12 @@ input:focus,select:focus{
       <div id="myServers"></div>
 
       <div id="ownerNav" class="nav-row hidden" data-view="admin" title="Staff Panel" style="margin-top:14px">
-        <div class="nav-row-left"><span class="nav-icon">★</span><span class="nav-row-label hide-collapsed">Staff Panel</span></div>
+        <div class="nav-row-left">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span class="nav-row-label hide-collapsed">Staff Panel</span>
+        </div>
       </div>
     </div>
 
@@ -849,12 +1033,12 @@ input:focus,select:focus{
     <div class="user-dock">
       <div class="status-popover hidden" id="statusPopover">
         <div style="padding:6px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:6px">
-          <strong id="popUsername" style="display:block;font-size:15px">User</strong>
-          <span class="small muted" id="popRole">Student</span>
+          <strong id="popDisplayName" style="display:block;font-size:15.5px">User</strong>
+          <span class="small muted" id="popHandleRole">@user · Student</span>
         </div>
         <div class="status-opt" data-set-status="online">
           <span class="row" style="gap:9px"><span class="dot-inline" style="background:var(--online)"></span> Online</span>
-          <span class="small muted" id="checkOnline">✓</span>
+          <span class="small muted" id="checkOnline"></span>
         </div>
         <div class="status-opt" data-set-status="dnd">
           <span class="row" style="gap:9px"><span class="dot-inline" style="background:var(--dnd)"></span> Do Not Disturb</span>
@@ -872,13 +1056,13 @@ input:focus,select:focus{
           <span class="presence-dot" id="myPresenceDot"></span>
         </div>
         <div class="user-dock-info hide-collapsed">
-          <span class="user-dock-name" id="myUsername">Loading</span>
+          <span class="user-dock-name" id="myDisplayName">Loading</span>
           <span class="user-dock-sub" id="myStatusText">Online</span>
         </div>
       </div>
 
       <button type="button" class="ghost icon-btn" id="openSettingsModalBtn" title="User Settings">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
@@ -889,15 +1073,23 @@ input:focus,select:focus{
   <main class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" class="secondary icon-btn mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        <button type="button" class="secondary icon-btn mobile-menu-btn" id="mobileMenuBtn" title="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
         <span class="pill-tag" id="stageBadge">HOME</span>
         <span class="topbar-title" id="pageTitle">Home</span>
       </div>
       <div class="row" style="gap:9px;flex:none">
-        <button type="button" class="secondary xs hidden" id="startCallBtn">📞 Call</button>
+        <button type="button" class="secondary xs hidden" id="startCallBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call
+        </button>
         <button type="button" class="secondary xs hidden" id="dmHeaderProfileBtn">Profile</button>
+        <button type="button" class="secondary xs hidden" id="leaveServerBtn">Leave Room</button>
         <button type="button" class="danger xs hidden" id="deleteServerBtn">Delete Room</button>
-        <button type="button" class="ghost icon-btn" id="themeBtn" title="Toggle Light/Dark">☼</button>
+        <button type="button" class="ghost icon-btn" id="themeBtn" title="Toggle Light/Dark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
       </div>
     </header>
 
@@ -921,32 +1113,48 @@ input:focus,select:focus{
       </div>
     </div>
 
-    <div class="content" id="view"></div>
+    <div class="stage-body">
+      <div class="stage-center">
+        <div class="content" id="view"></div>
 
-    <div class="composer-wrap hidden" id="composerWrap">
-      <div class="pending-image-bar hidden" id="pendingImageBar">
-        <img id="pendingImageThumb" alt="Preview">
-        <div style="flex:1;min-width:0">
-          <div style="font-weight:700;font-size:14px" id="pendingImageName">image.webp</div>
-          <div class="small muted">Auto-expires after 3 days</div>
+        <div class="composer-wrap hidden" id="composerWrap">
+          <div class="pending-image-bar hidden" id="pendingImageBar">
+            <img id="pendingImageThumb" alt="Preview">
+            <div style="flex:1;min-width:0">
+              <div style="font-weight:700;font-size:14px" id="pendingImageName">image.webp</div>
+              <div class="small muted">Auto-expires after 3 days</div>
+            </div>
+            <button type="button" class="secondary xs" id="clearPendingImage">Remove</button>
+          </div>
+
+          <form class="composer" id="composer">
+            <button type="button" class="secondary xs" id="openPollModalBtn" title="Create a poll" style="height:46px;padding:0 13px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Poll
+            </button>
+            <input type="file" id="chatImageInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
+            <button type="button" class="secondary icon-btn" id="attachImageBtn" title="Attach image (3-day limit)" style="width:46px;height:46px">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </button>
+            <input id="messageInput" maxlength="2000" placeholder="Message... (type @username to mention)">
+            <button type="submit" class="send-plane-btn" id="sendMsgBtn" title="Send">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13"></path>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+              </svg>
+            </button>
+          </form>
         </div>
-        <button type="button" class="secondary xs" id="clearPendingImage">Remove</button>
       </div>
 
-      <form class="composer" id="composer">
-        <button type="button" class="secondary xs" id="openPollModalBtn" title="Create a poll" style="height:46px;padding:0 13px">+ Poll</button>
-        <input type="file" id="chatImageInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
-        <button type="button" class="secondary icon-btn" id="attachImageBtn" title="Attach image (3-day limit)" style="width:46px;height:46px">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        </button>
-        <input id="messageInput" maxlength="2000" placeholder="Message...">
-        <button type="submit" class="send-plane-btn" id="sendMsgBtn" title="Send">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 2L11 13"></path>
-            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
-          </svg>
-        </button>
-      </form>
+      <!-- Room Member List (visible when inside a room) -->
+      <aside class="members-rail hidden" id="membersRail">
+        <div class="members-rail-head" id="membersRailCount">Members</div>
+        <div class="members-rail-list" id="membersRailList"></div>
+      </aside>
+
+      <!-- On-Site Inline Member Profile Drawer -->
+      <div class="site-profile-drawer hidden" id="siteProfileDrawer"></div>
     </div>
   </main>
 </section>
@@ -978,7 +1186,8 @@ const PFP_MAX_DIMENSION = 512;
 const CHAT_IMG_MAX_BYTES = 4 * 1024 * 1024;
 const CHAT_IMG_MAX_DIMENSION = 1440;
 const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
-const QUICK_REACTIONS = ["👍", "❤️", "😂", "🔥", "👀"];
+const FIVE_MIN_MS = 5 * 60 * 1000;
+const QUICK_REACTIONS = ["+1", "Love", "Haha", "Fire", "Eyes"];
 
 async function compressImage(file, maxDimension = PFP_MAX_DIMENSION, maxBytes = PFP_MAX_BYTES, outName = "schxxl-upload.webp") {
   if (!file || !file.type.startsWith("image/")) throw new Error("Choose an image file.");
@@ -1027,15 +1236,19 @@ async function uploadToCloudinary(file, tags = "") {
   return result;
 }
 
-function avatarMarkup(username, photoURL, extraClass = "") {
-  const initial = esc((username || "?")[0].toUpperCase());
+function getShownName(u) {
+  return (u?.displayName && u.displayName.trim()) ? u.displayName.trim() : (u?.username || "Member");
+}
+
+function avatarMarkup(name, photoURL, extraClass = "") {
+  const initial = esc((name || "?")[0].toUpperCase());
   return `<div class="avatar ${extraClass}">${photoURL ? `<img src="${esc(photoURL)}" alt="" referrerpolicy="no-referrer">` : initial}</div>`;
 }
 
 const $ = id => document.getElementById(id);
 let currentUser = null, profile = null;
 let activeServer = null, activeChannel = null, activeDmId = null, activeDmFriendUid = null;
-let stopMessages = null, stopServers = null, stopFriendReqs = null, stopDmThreads = null, stopIncomingCalls = null;
+let stopMessages = null, stopServers = null, stopFriendReqs = null, stopDmThreads = null, stopIncomingCalls = null, stopRoomDoc = null;
 let activeView = "home";
 let selectedPfpFile = null;
 let pendingChatImageFile = null, pendingChatImagePreviewUrl = null;
@@ -1043,6 +1256,7 @@ let incomingRequests = [];
 let dmThreads = [];
 let unreadDmSenders = new Set();
 let initialDmSyncDone = false;
+let initialMsgSyncDone = false;
 
 const adjectives=["Pancake","Velvet","Cloudy","Pixel","Cosmic","Mango","Sunny","Waffle","Misty","Clever","Bouncy","Golden","Pepper","Marble","Sleepy","Turbo","Lucky","Fuzzy","Lunar","Jolly"];
 const nouns=["Yellow","Tiger","Penguin","Mango","Comet","Panda","Waffle","Otter","Falcon","Cookie","Clover","Koala","Planet","Biscuit","Fox","Daisy","Rocket","Badger","Peach","Turtle"];
@@ -1054,6 +1268,50 @@ const isOwner=()=>!!currentUser && currentUser.uid===OWNER_UID && OWNER_UID!=="P
 const isStaff=()=>isOwner()||profile?.role==="moderator";
 const setError=m=>$("authError").textContent=m;
 const getDmThreadId=(uid1,uid2)=>[uid1,uid2].sort().join("_");
+
+/* Desktop Browser Notifications + Chime */
+function updateNotifyButtonUI(){
+  const btn=$("activateNotifyBtn"), txt=$("notifyBtnText");
+  if(!btn || !txt)return;
+  if(!("Notification" in window)){
+    txt.textContent="Notifications Unsupported";
+    btn.disabled=true;
+    return;
+  }
+  if(Notification.permission==="granted"){
+    txt.textContent="Notifications Active";
+    btn.style.borderColor="var(--accent-border)";
+  } else if(Notification.permission==="denied"){
+    txt.textContent="Notifications Blocked";
+  } else {
+    txt.textContent="Activate Notifications";
+  }
+}
+
+$("activateNotifyBtn").onclick=async()=>{
+  if(!("Notification" in window))return toast("This browser does not support desktop notifications.");
+  if(Notification.permission==="granted")return toast("Desktop notifications are already active!");
+  const perm=await Notification.requestPermission();
+  updateNotifyButtonUI();
+  if(perm==="granted"){
+    toast("Notifications activated! You will be notified on DMs and @mentions.");
+    new Notification("Schxxl Notifications Active",{body:"You will be notified when someone DMs or @mentions you.",icon:"logo-small.png"});
+  } else {
+    toast("Notification permission was not granted.");
+  }
+};
+
+function triggerBrowserNotification(title, body, onClickAction){
+  if(profile?.status==="dnd")return;
+  playNotifyBeep();
+  toast(`${title}: ${body}`);
+  if("Notification" in window && Notification.permission==="granted"){
+    try{
+      const n=new Notification(title,{body,icon:"logo-small.png"});
+      n.onclick=()=>{window.focus();n.close();onClickAction?.()};
+    }catch{}
+  }
+}
 
 function playNotifyBeep(){
   if(profile?.status==="dnd")return;
@@ -1069,6 +1327,19 @@ function playNotifyBeep(){
   }catch{}
 }
 
+function textMentionsMe(text){
+  if(!text || !profile)return false;
+  const lower=text.toLowerCase();
+  const handleTag = profile.username ? `@${profile.username.toLowerCase()}` : "";
+  const dispTag = profile.displayName ? `@${profile.displayName.trim().toLowerCase()}` : "";
+  return (handleTag && lower.includes(handleTag)) || (dispTag && lower.includes(dispTag));
+}
+
+function formatMessageHtml(text){
+  const escaped = esc(text);
+  return escaped.replace(/(^|\s)(@[A-Za-z0-9_.-]{2,32})/g, '$1<span class="mention-chip">$2</span>');
+}
+
 function animateStage(){
   const v=$("view");
   v.classList.remove("view-animate");
@@ -1082,13 +1353,15 @@ function closeMobileSidebar(){ $("app")?.classList.remove("mobile-open"); }
 function theme(t){
   document.documentElement.dataset.theme=t;
   localStorage.setItem("schxxl-theme",t);
-  $("themeBtn").textContent=t==="dark"?"☼":"☾";
 }
 theme(localStorage.getItem("schxxl-theme")||"dark");
 $("themeBtn").onclick=()=>theme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 
 if(localStorage.getItem("schxxl-sidebar-collapsed")==="1") $("app").classList.add("sidebar-collapsed");
 $("collapseSidebarBtn").onclick=()=>{
+  const btn=$("collapseSidebarBtn");
+  btn.classList.add("logo-clicked");
+  setTimeout(()=>btn.classList.remove("logo-clicked"),280);
   $("app").classList.toggle("sidebar-collapsed");
   localStorage.setItem("schxxl-sidebar-collapsed",$("app").classList.contains("sidebar-collapsed")?"1":"0");
 };
@@ -1099,8 +1372,8 @@ function syncPresenceUI(){
   const st = profile?.status === "dnd" ? "dnd" : "online";
   $("myPresenceDot").classList.toggle("dnd", st === "dnd");
   $("myStatusText").textContent = st === "dnd" ? "Do Not Disturb" : "Online";
-  $("checkOnline").textContent = st === "online" ? "✓" : "";
-  $("checkDnd").textContent = st === "dnd" ? "✓" : "";
+  $("checkOnline").textContent = st === "online" ? "Active" : "";
+  $("checkDnd").textContent = st === "dnd" ? "Active" : "";
 }
 
 $("userDockTrigger").onclick=e=>{
@@ -1111,6 +1384,11 @@ document.addEventListener("click",e=>{
   const pop=$("statusPopover");
   if(pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && !$("userDockTrigger").contains(e.target)){
     pop.classList.add("hidden");
+  }
+  const drawer=$("siteProfileDrawer");
+  if(drawer && !drawer.classList.contains("hidden") && !drawer.contains(e.target) && !e.target.closest(".member-item")){
+    drawer.classList.add("hidden");
+    document.querySelectorAll(".member-item").forEach(m=>m.classList.remove("selected"));
   }
 });
 
@@ -1145,9 +1423,11 @@ async function ensureProfile(user){
     tx.set(ref,{
       uid:user.uid,
       username,
+      displayName:username,
       usernameLower:lower,
       createdAt:serverTimestamp(),
       lastUsernameChange:null,
+      lastDisplayNameChange:null,
       photoURL:null,
       bio:"",
       status:"online",
@@ -1165,17 +1445,19 @@ function showAuth(){ $("auth").classList.remove("hidden");$("app").classList.add
 function showApp(){
   $("auth").classList.add("hidden");
   $("app").classList.remove("hidden");
-  $("myUsername").textContent=profile?.username||"Member";
-  $("popUsername").textContent=profile?.username||"Member";
-  const roleStr=isOwner()?"Platform Owner":profile?.role==="moderator"?"Moderator":"Student";
-  $("popRole").textContent=roleStr;
+  const shown = getShownName(profile);
+  $("myDisplayName").textContent=shown;
+  $("popDisplayName").textContent=shown;
+  const roleStr=isOwner()?"Owner":profile?.role==="moderator"?"Mod":"Student";
+  $("popHandleRole").textContent=`@${profile?.username||"member"} · ${roleStr}`;
   const avatar=$("userAvatar");
   if(avatar){
     avatar.innerHTML=profile?.photoURL
       ? `<img src="${esc(profile.photoURL)}" alt="" referrerpolicy="no-referrer">`
-      : esc((profile?.username||"?")[0].toUpperCase());
+      : esc(shown[0].toUpperCase());
   }
   syncPresenceUI();
+  updateNotifyButtonUI();
   $("ownerNav").classList.toggle("hidden",!isStaff());
   $("createServerIcon").classList.toggle("hidden",!isOwner());
   listenServers();
@@ -1264,11 +1546,8 @@ function listenDmThreads(){
           if(senderUid && senderUid!==currentUser.uid && activeDmId!==change.doc.id){
             unreadDmSenders.add(change.doc.id);
             syncDmBadge();
-            if(profile?.status!=="dnd"){
-              const senderName=t.participantMeta?.[senderUid]?.username || "Friend";
-              playNotifyBeep();
-              toast(`New DM from ${senderName}: ${t.lastMessage||"Attachment"}`);
-            }
+            const senderName=t.participantMeta?.[senderUid]?.username || "Friend";
+            triggerBrowserNotification(`New DM from ${senderName}`, t.lastMessage || "Sent an attachment", ()=>openDmWithUser(senderUid));
           }
         }
       });
@@ -1305,6 +1584,12 @@ $("messageInput").addEventListener("paste",e=>{
   if(item){const f=item.getAsFile();if(f){e.preventDefault();setPendingChatImage(f)}}
 });
 
+function hideRoomSidebarElements(){
+  if(stopRoomDoc){stopRoomDoc();stopRoomDoc=null}
+  $("membersRail").classList.add("hidden");
+  $("siteProfileDrawer").classList.add("hidden");
+}
+
 function renderView(view){
   activeView=view;
   activeServer=null;
@@ -1312,9 +1597,11 @@ function renderView(view){
   activeDmId=null;
   activeDmFriendUid=null;
   if(stopMessages){stopMessages();stopMessages=null}
+  hideRoomSidebarElements();
   clearPendingChatImage();
   $("composerWrap").classList.add("hidden");
   $("channelListWrap").classList.add("hidden");
+  $("leaveServerBtn").classList.add("hidden");
   $("deleteServerBtn").classList.add("hidden");
   $("dmHeaderProfileBtn").classList.add("hidden");
   $("startCallBtn").classList.add("hidden");
@@ -1332,7 +1619,7 @@ function renderView(view){
         <div class="card">
           <div class="row spread" style="flex-wrap:wrap;gap:12px">
             <div>
-              <h2 style="margin:0 0 4px;font-size:23px">Welcome back, ${esc(profile.username)}</h2>
+              <h2 style="margin:0 0 4px;font-size:23px">Welcome back, ${esc(getShownName(profile))}</h2>
               <p class="muted small" style="margin:0">Jump into a classroom on the left, message a friend, or browse open rooms.</p>
             </div>
             <div class="row" style="gap:9px">
@@ -1344,13 +1631,13 @@ function renderView(view){
         </div>
         <div class="cards-grid">
           <div class="card">
-            <h3>Classrooms</h3>
-            <p class="muted small">Join public classrooms to chat in period channels and vote in live class polls.</p>
+            <h3>Classrooms &amp; Member Lists</h3>
+            <p class="muted small">Join classrooms, see everyone in the room on the right, and click any member to view their profile.</p>
             <button class="secondary xs" id="cardRoomsBtn" style="margin-top:10px">Open Directory</button>
           </div>
           <div class="card">
             <h3>Direct Messages &amp; Calls</h3>
-            <p class="muted small">Chat 1-on-1 with accepted friends, react to messages, or start a quick voice/video call.</p>
+            <p class="muted small">Chat 1-on-1 with accepted friends, @mention classmates, or start a voice/video call.</p>
             <button class="secondary xs" id="cardDmsBtn" style="margin-top:10px">Open DMs</button>
           </div>
           <div class="card">
@@ -1376,7 +1663,7 @@ function renderView(view){
 document.querySelectorAll("[data-view]").forEach(x=>x.onclick=()=>{closeMobileSidebar();renderView(x.dataset.view)});
 $("createServerIcon").onclick=createServerModal;
 
-/* Owner-only Room Creation & Deletion */
+/* Owner-only Room Creation, Deletion & Member Leave */
 function createServerModal(){
   if(!isOwner())return toast("Only the platform owner can create rooms.");
   $("modalRoot").innerHTML=`
@@ -1384,7 +1671,7 @@ function createServerModal(){
       <div class="modal">
         <div class="row spread">
           <h2>Create a Classroom</h2>
-          <button class="secondary icon-btn" id="closeModal">✕</button>
+          <button class="secondary icon-btn" id="closeModal">X</button>
         </div>
         <div class="stack" style="margin-top:14px">
           <label class="small" style="font-weight:700">Room Name<input id="newServerName" maxlength="50" placeholder="e.g. AP Chemistry" style="margin-top:5px"></label>
@@ -1424,6 +1711,19 @@ async function deleteServerById(serverId, serverName){
     if(activeServer===serverId) renderView("home");
     else if(activeView==="discover") renderDiscover();
   }catch(e){toast("Could not delete room: "+e.message)}
+}
+
+async function leaveServerById(serverId, serverName){
+  if(!confirm(`Leave "${serverName}"?`))return;
+  try{
+    await updateDoc(doc(db,"servers",serverId),{
+      memberIds:arrayRemove(currentUser.uid)
+    });
+    toast(`Left "${serverName}".`);
+    renderView("home");
+  }catch(e){
+    toast("Could not leave room: "+e.message);
+  }
 }
 
 async function deleteChannelById(serverId, channelId, channelName){
@@ -1481,6 +1781,126 @@ async function joinServer(id){
   }catch(e){toast("Could not join: "+e.message)}
 }
 
+/* Room Member List & On-Site Member Profile Drawer */
+function listenRoomMembers(serverId){
+  if(stopRoomDoc){stopRoomDoc();stopRoomDoc=null}
+  $("membersRail").classList.remove("hidden");
+  $("siteProfileDrawer").classList.add("hidden");
+
+  stopRoomDoc=onSnapshot(doc(db,"servers",serverId),async snap=>{
+    if(!snap.exists())return;
+    const memberIds = snap.data().memberIds || [];
+    $("membersRailCount").textContent = `Members — ${memberIds.length}`;
+    const userSnaps = await Promise.all(memberIds.map(uid=>getDoc(doc(db,"users",uid))));
+    const members = userSnaps.filter(s=>s.exists()).map(s=>({uid:s.id,...s.data()}));
+
+    $("membersRailList").innerHTML = members.map(m=>{
+      const shown = getShownName(m);
+      const isDnd = m.status === "dnd";
+      return `
+        <div class="member-item" data-member-uid="${esc(m.uid)}">
+          <div class="avatar-status-wrap">
+            ${avatarMarkup(shown,m.photoURL)}
+            <span class="presence-dot ${isDnd?"dnd":""}"></span>
+          </div>
+          <div class="member-item-info">
+            <span class="member-item-name">${esc(shown)}</span>
+            <span class="member-item-handle">@${esc(m.username)}</span>
+          </div>
+        </div>`;
+    }).join("");
+
+    document.querySelectorAll("[data-member-uid]").forEach(el=>{
+      el.onclick=e=>{
+        e.stopPropagation();
+        document.querySelectorAll(".member-item").forEach(m=>m.classList.remove("selected"));
+        el.classList.add("selected");
+        openInlineMemberDrawer(el.dataset.memberUid);
+      };
+    });
+  });
+}
+
+async function openInlineMemberDrawer(targetUid){
+  const drawer = $("siteProfileDrawer");
+  drawer.classList.remove("hidden");
+  drawer.innerHTML = `<p class="small muted">Loading member...</p>`;
+
+  try{
+    const snap = await getDoc(doc(db,"users",targetUid));
+    if(!snap.exists()){drawer.classList.add("hidden");return}
+    const u = snap.data();
+    const shown = getShownName(u);
+    const isMe = targetUid === currentUser.uid;
+    const isFriend = (profile.friends || []).includes(targetUid);
+    const reqId = `${currentUser.uid}_${targetUid}`;
+    const reverseReqId = `${targetUid}_${currentUser.uid}`;
+
+    let reqState = "none";
+    if(!isMe && !isFriend){
+      const [outSnap, inSnap] = await Promise.all([
+        getDoc(doc(db,"friendRequests",reqId)),
+        getDoc(doc(db,"friendRequests",reverseReqId))
+      ]);
+      if(outSnap.exists() && outSnap.data().status==="pending") reqState="sent";
+      else if(inSnap.exists() && inSnap.data().status==="pending") reqState="incoming";
+    }
+
+    const roleLabel = targetUid===OWNER_UID ? "Owner" : u.role==="moderator" ? "Mod" : "Student";
+    let buttonsHtml = "";
+    if(isMe){
+      buttonsHtml = `<button type="button" class="secondary xs" id="drawerEditMe" style="width:100%">Edit My Profile</button>`;
+    } else if(isFriend){
+      buttonsHtml = `
+        <button type="button" class="xs" id="drawerDmBtn" style="flex:1">DM</button>
+        <button type="button" class="secondary xs" id="drawerUnfriendBtn">Unfriend</button>`;
+    } else if(reqState==="sent"){
+      buttonsHtml = `<button type="button" class="secondary xs" disabled style="width:100%">Friend Request Sent</button>`;
+    } else if(reqState==="incoming"){
+      buttonsHtml = `<button type="button" class="xs" id="drawerAcceptBtn" style="width:100%">Accept Friend Request</button>`;
+    } else {
+      buttonsHtml = `<button type="button" class="xs" id="drawerAddFriendBtn" style="width:100%">+ Add Friend</button>`;
+    }
+
+    drawer.innerHTML = `
+      <div class="row spread" style="align-items:flex-start;margin-bottom:12px">
+        <div class="row">
+          ${avatarMarkup(shown,u.photoURL)}
+          <div>
+            <strong style="font-size:16px;display:block">${esc(shown)}</strong>
+            <span class="small muted">@${esc(u.username)} · ${esc(roleLabel)}</span>
+          </div>
+        </div>
+        <button type="button" class="ghost icon-btn" id="closeDrawerBtn" style="padding:4px 7px">X</button>
+      </div>
+      <div class="small" style="margin-bottom:10px;display:flex;align-items:center;gap:6px">
+        <span class="dot-inline" style="background:${u.status==="dnd"?"var(--dnd)":"var(--online)"}"></span>
+        <span>${u.status==="dnd"?"Do Not Disturb":"Online"}</span>
+      </div>
+      <div class="small" style="padding:10px;background:var(--surface-2);border-radius:8px;margin-bottom:12px">
+        ${u.bio ? esc(u.bio) : `<span class="muted">No bio set.</span>`}
+      </div>
+      <div class="row" style="gap:8px">${buttonsHtml}</div>
+    `;
+
+    $("closeDrawerBtn").onclick=()=>drawer.classList.add("hidden");
+    $("drawerEditMe")?.addEventListener("click",()=>{drawer.classList.add("hidden");openSettingsModal("profile")});
+    $("drawerDmBtn")?.addEventListener("click",()=>{drawer.classList.add("hidden");openDmWithUser(targetUid)});
+    $("drawerAddFriendBtn")?.addEventListener("click",async()=>{
+      await sendFriendRequest(targetUid,shown);
+      openInlineMemberDrawer(targetUid);
+    });
+    $("drawerAcceptBtn")?.addEventListener("click",async()=>{
+      await acceptFriendRequest(reverseReqId,targetUid);
+      openInlineMemberDrawer(targetUid);
+    });
+    $("drawerUnfriendBtn")?.addEventListener("click",async()=>{
+      await removeFriend(targetUid,shown);
+      openInlineMemberDrawer(targetUid);
+    });
+  }catch(e){toast("Could not load member: "+e.message)}
+}
+
 async function openServer(id){
   activeServer=id;
   activeDmId=null;
@@ -1495,7 +1915,14 @@ async function openServer(id){
   const snap=await getDoc(doc(db,"servers",id));
   if(!snap.exists())return toast("Room not found.");
   const server=snap.data();
-  if(!server.memberIds?.includes(currentUser.uid) && !isOwner())return toast("Join this room first.");
+  const isMember=!!server.memberIds?.includes(currentUser.uid);
+  if(!isMember && !isOwner())return toast("Join this room first.");
+
+  listenRoomMembers(id);
+
+  const leaveBtn=$("leaveServerBtn");
+  leaveBtn.classList.toggle("hidden", !isMember || isOwner());
+  leaveBtn.onclick=()=>leaveServerById(id,server.name);
 
   const delBtn=$("deleteServerBtn");
   delBtn.classList.toggle("hidden",!isOwner());
@@ -1511,10 +1938,10 @@ async function openServer(id){
   $("channelList").innerHTML=channels.map(c=>`
     <div class="nav-row" data-channel="${esc(c.id)}" title="${esc(c.name)}">
       <div class="nav-row-left">
-        <span class="nav-icon">#</span>
+        <span class="nav-icon" style="font-weight:700;font-size:18px">#</span>
         <span class="nav-row-label hide-collapsed">${esc(c.name)}</span>
       </div>
-      ${isOwner()?`<button type="button" class="ch-del-btn hide-collapsed" data-del-ch="${esc(c.id)}" data-del-ch-name="${esc(c.name)}" title="Delete channel">✕</button>`:""}
+      ${isOwner()?`<button type="button" class="ch-del-btn hide-collapsed" data-del-ch="${esc(c.id)}" data-del-ch-name="${esc(c.name)}" title="Delete channel">X</button>`:""}
     </div>`).join("");
 
   document.querySelectorAll("[data-channel]").forEach(el=>{
@@ -1578,7 +2005,7 @@ $("openPollModalBtn").onclick=()=>{
       <div class="modal">
         <div class="row spread">
           <h2>Create a Poll</h2>
-          <button type="button" class="secondary icon-btn" id="closePollModal">✕</button>
+          <button type="button" class="secondary icon-btn" id="closePollModal">X</button>
         </div>
         <div class="stack" style="margin-top:14px">
           <label class="small" style="font-weight:700">Question<input id="pollQuestion" maxlength="140" placeholder="Ask the class or your friend..." style="margin-top:4px"></label>
@@ -1611,9 +2038,11 @@ $("openPollModalBtn").onclick=()=>{
       options:opts.map(text=>({text,votes:[]})),
       closed:false
     };
+    const shown=getShownName(profile);
     const payload={
       uid:currentUser.uid,
-      username:profile.username,
+      username:shown,
+      handle:profile.username,
       photoURL:profile.photoURL||null,
       text:"",
       poll:pollObj,
@@ -1627,7 +2056,7 @@ $("openPollModalBtn").onclick=()=>{
       } else if(activeDmId){
         await addDoc(collection(db,"dms",activeDmId,"messages"),payload);
         await updateDoc(doc(db,"dms",activeDmId),{
-          lastMessage:`📊 Poll: ${question}`,
+          lastMessage:`Poll: ${question}`,
           lastAt:serverTimestamp(),
           lastSenderUid:currentUser.uid
         });
@@ -1637,7 +2066,7 @@ $("openPollModalBtn").onclick=()=>{
   };
 };
 
-/* Message Builder (Text + Images + Polls + Reactions + Delete) */
+/* Message Builder (Text + @Mentions + Images + Polls + Reactions + Delete) */
 function formatExpiryRemaining(expiresMs){
   const diff=expiresMs-Date.now();
   if(diff<=0)return "Expired";
@@ -1649,7 +2078,8 @@ function formatExpiryRemaining(expiresMs){
 
 function buildMessageElement(collectionPathSegments, docId, m){
   const el=document.createElement("div");
-  el.className="message";
+  const isMentioned = textMentionsMe(m.text);
+  el.className=`message ${isMentioned?"mentioned":""}`;
   el.dataset.msgId=docId;
 
   const canDelete = (m.uid === currentUser.uid) || isOwner();
@@ -1683,14 +2113,17 @@ function buildMessageElement(collectionPathSegments, docId, m){
       return `
         <div class="poll-opt ${voted?"voted":""} ${closed?"locked":""}" data-poll-opt="${idx}">
           <div class="poll-fill" style="width:${pct}%"></div>
-          <span>${voted?"✓ ":""}${esc(opt.text)}</span>
+          <span>${voted?"[Voted] ":""}${esc(opt.text)}</span>
           <span class="mono muted">${count} (${pct}%)</span>
         </div>`;
     }).join("");
 
     pollHtml = `
       <div class="poll-card">
-        <div class="poll-q">📊 ${esc(m.poll.question)}</div>
+        <div class="poll-q">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>${esc(m.poll.question)}</span>
+        </div>
         ${optsHtml}
         <div class="poll-foot">
           <span>${totalVotes} vote${totalVotes===1?"":"s"} · ${closed?"Poll ended":"Tap an option to vote"}</span>
@@ -1703,9 +2136,9 @@ function buildMessageElement(collectionPathSegments, docId, m){
   const reactionEntries = Object.entries(reactions).filter(([,uids])=>Array.isArray(uids) && uids.length>0);
   const reactionsHtml = reactionEntries.length ? `
     <div class="reactions-bar">
-      ${reactionEntries.map(([emoji,uids])=>{
+      ${reactionEntries.map(([tag,uids])=>{
         const mine = uids.includes(currentUser.uid);
-        return `<button type="button" class="reaction-chip ${mine?"mine":""}" data-toggle-react="${esc(emoji)}">${esc(emoji)} <span>${uids.length}</span></button>`;
+        return `<button type="button" class="reaction-chip ${mine?"mine":""}" data-toggle-react="${esc(tag)}">${esc(tag)} <span>${uids.length}</span></button>`;
       }).join("")}
     </div>` : "";
 
@@ -1715,14 +2148,15 @@ function buildMessageElement(collectionPathSegments, docId, m){
       <div class="message-meta">
         <div class="row" style="gap:9px">
           <span class="author-link" data-uid="${esc(m.uid||"")}">${esc(m.username||"Member")}</span>
+          ${m.handle ? `<span class="small muted">@${esc(m.handle)}</span>` : ""}
           <span class="mono muted">${esc(timeStr)}</span>
         </div>
         <div class="msg-tools">
-          ${QUICK_REACTIONS.map(em=>`<button type="button" class="react-pick" data-toggle-react="${em}">${em}</button>`).join("")}
+          ${QUICK_REACTIONS.map(tag=>`<button type="button" class="react-pick" data-toggle-react="${tag}">${tag}</button>`).join("")}
           ${canDelete ? `<button type="button" class="danger xs" data-del-msg="1">Delete</button>` : ""}
         </div>
       </div>
-      ${m.text ? `<div class="message-text">${esc(m.text)}</div>` : ""}
+      ${m.text ? `<div class="message-text">${formatMessageHtml(m.text)}</div>` : ""}
       ${imageHtml}
       ${pollHtml}
       ${reactionsHtml}
@@ -1733,12 +2167,12 @@ function buildMessageElement(collectionPathSegments, docId, m){
 
   el.querySelectorAll("[data-toggle-react]").forEach(btn=>{
     btn.onclick=async()=>{
-      const emoji=btn.dataset.toggleReact;
+      const tag=btn.dataset.toggleReact;
       const currentMap={...(m.reactions||{})};
-      const arr=new Set(currentMap[emoji]||[]);
+      const arr=new Set(currentMap[tag]||[]);
       if(arr.has(currentUser.uid)) arr.delete(currentUser.uid);
       else arr.add(currentUser.uid);
-      currentMap[emoji]=[...arr];
+      currentMap[tag]=[...arr];
       try{ await updateDoc(msgRef,{reactions:currentMap}); }
       catch(e){ toast("Could not react: "+e.message); }
     };
@@ -1782,7 +2216,7 @@ function openImageLightbox(url){
       <div style="max-width:92vw;max-height:90vh;animation:popIn .18s var(--ease)">
         <img src="${esc(url)}" style="max-width:92vw;max-height:84vh;border-radius:12px;border:1px solid var(--line);display:block" referrerpolicy="no-referrer">
         <div class="row spread" style="margin-top:8px">
-          <a href="${esc(url)}" target="_blank" rel="noopener" class="small" style="color:#fff;font-weight:700">Open full size ↗</a>
+          <a href="${esc(url)}" target="_blank" rel="noopener" class="small" style="color:#fff;font-weight:700">Open full size</a>
           <button type="button" class="secondary xs" id="closeLightbox">Close</button>
         </div>
       </div>
@@ -1793,6 +2227,7 @@ function openImageLightbox(url){
 function attachMessageStream(collectionPathSegments, emptyLabel){
   $("view").innerHTML=`<div class="message-list" id="messages"><div class="muted small" id="emptyMsgState" style="padding:12px 0">Loading...</div></div>`;
   const renderedNodes = new Map();
+  initialMsgSyncDone = false;
   const q=query(collection(db,...collectionPathSegments),orderBy("createdAt"),limit(100));
   if(stopMessages)stopMessages();
 
@@ -1804,6 +2239,7 @@ function attachMessageStream(collectionPathSegments, emptyLabel){
       renderedNodes.forEach(node=>node.remove());
       renderedNodes.clear();
       if(emptyState){ emptyState.textContent=emptyLabel; emptyState.classList.remove("hidden"); }
+      initialMsgSyncDone = true;
       return;
     }
     if(emptyState) emptyState.classList.add("hidden");
@@ -1821,6 +2257,10 @@ function attachMessageStream(collectionPathSegments, emptyLabel){
         list.insertBefore(node,refNode);
         renderedNodes.set(id,node);
         hadAdditions=true;
+
+        if(initialMsgSyncDone && data.uid !== currentUser.uid && textMentionsMe(data.text)){
+          triggerBrowserNotification(`${data.username || "Someone"} mentioned you`, data.text);
+        }
       } else if(change.type==="modified"){
         const oldNode=renderedNodes.get(id);
         const newNode=buildMessageElement(collectionPathSegments,id,data);
@@ -1835,6 +2275,7 @@ function attachMessageStream(collectionPathSegments, emptyLabel){
       }
     });
 
+    initialMsgSyncDone = true;
     if(hadAdditions && wasNearBottom) viewBox.scrollTop=viewBox.scrollHeight;
   });
 }
@@ -1847,7 +2288,7 @@ function openChannel(serverId,channelId,name){
   clearPendingChatImage();
   $("pageTitle").textContent=name;
   $("composerWrap").classList.remove("hidden");
-  $("messageInput").placeholder="Message #"+name+"...";
+  $("messageInput").placeholder=`Message #${name}... (use @username to mention)`;
   document.querySelectorAll("[data-channel]").forEach(x=>x.classList.toggle("active",x.dataset.channel===channelId));
   animateStage();
   attachMessageStream(["servers",serverId,"channels",channelId,"messages"],`No messages in #${name} yet.`);
@@ -1900,10 +2341,10 @@ async function renderDmInbox(){
     $("dmFriendsQuickList").innerHTML=friends.map(f=>`
       <div class="row spread" style="padding:10px 12px;background:var(--surface-2);border-radius:9px">
         <div class="row">
-          ${avatarMarkup(f.username,f.photoURL)}
+          ${avatarMarkup(getShownName(f),f.photoURL)}
           <div>
-            <strong class="author-link" data-dm-prof="${esc(f.uid)}">${esc(f.username)}</strong>
-            <div class="small muted">${f.status==="dnd"?"Do Not Disturb":"Online"}</div>
+            <strong class="author-link" data-dm-prof="${esc(f.uid)}">${esc(getShownName(f))}</strong>
+            <div class="small muted">@${esc(f.username)} · ${f.status==="dnd"?"Do Not Disturb":"Online"}</div>
           </div>
         </div>
         <button type="button" class="xs" data-start-dm="${esc(f.uid)}">Message</button>
@@ -1920,6 +2361,7 @@ async function openDmWithUser(friendUid){
     return openUserProfileModal(friendUid);
   }
 
+  hideRoomSidebarElements();
   activeServer=null;
   activeChannel=null;
   activeDmFriendUid=friendUid;
@@ -1930,18 +2372,20 @@ async function openDmWithUser(friendUid){
   clearPendingChatImage();
 
   $("channelListWrap").classList.add("hidden");
+  $("leaveServerBtn").classList.add("hidden");
   $("deleteServerBtn").classList.add("hidden");
   syncActiveNav();
 
   const friendSnap=await getDoc(doc(db,"users",friendUid));
   if(!friendSnap.exists())return toast("User not found.");
   const friend=friendSnap.data();
+  const friendShown = getShownName(friend);
 
   const dmRef=doc(db,"dms",dmId);
   const existingDm=await getDoc(dmRef);
   const metaPayload={
-    [currentUser.uid]:{username:profile.username,photoURL:profile.photoURL||null},
-    [friendUid]:{username:friend.username,photoURL:friend.photoURL||null}
+    [currentUser.uid]:{username:getShownName(profile),photoURL:profile.photoURL||null},
+    [friendUid]:{username:friendShown,photoURL:friend.photoURL||null}
   };
 
   if(!existingDm.exists()){
@@ -1959,19 +2403,19 @@ async function openDmWithUser(friendUid){
   }
 
   $("stageBadge").textContent="DM";
-  $("pageTitle").textContent=friend.username;
+  $("pageTitle").textContent=friendShown;
   const profBtn=$("dmHeaderProfileBtn");
   profBtn.classList.remove("hidden");
   profBtn.onclick=()=>openUserProfileModal(friendUid);
 
   const callBtn=$("startCallBtn");
   callBtn.classList.remove("hidden");
-  callBtn.onclick=()=>startWebRtcCall(friendUid,friend.username);
+  callBtn.onclick=()=>startWebRtcCall(friendUid,friendShown);
 
   $("composerWrap").classList.remove("hidden");
-  $("messageInput").placeholder=`Message ${friend.username}...`;
+  $("messageInput").placeholder=`Message ${friendShown}...`;
   animateStage();
-  attachMessageStream(["dms",dmId,"messages"],`Say hello to ${friend.username}!`);
+  attachMessageStream(["dms",dmId,"messages"],`Say hello to ${friendShown}!`);
 }
 
 /* Composer Submit */
@@ -2000,9 +2444,11 @@ $("composer").onsubmit=async e=>{
     $("messageInput").value="";
     clearPendingChatImage();
 
+    const shown=getShownName(profile);
     const payload={
       uid:currentUser.uid,
-      username:profile.username,
+      username:shown,
+      handle:profile.username,
       photoURL:profile.photoURL||null,
       text,
       imageUrl,
@@ -2084,7 +2530,7 @@ async function startWebRtcCall(calleeUid, calleeName){
 
     await setDoc(callRef,{
       callerUid:currentUser.uid,
-      callerName:profile.username,
+      callerName:getShownName(profile),
       calleeUid,
       calleeName,
       offer:{type:offer.type,sdp:offer.sdp},
@@ -2196,7 +2642,7 @@ $("toggleCamBtn").onclick=()=>{
   $("toggleCamBtn").textContent=camOff?"Cam On":"Cam Off";
 };
 
-/* User Profile Lookup Modal + Add Friend */
+/* User Profile Modal */
 async function openUserProfileModal(targetUid){
   $("modalRoot").innerHTML=`<div class="modal-backdrop" id="profBg"><div class="modal"><p class="muted">Loading profile...</p></div></div>`;
   $("profBg").onclick=e=>{if(e.target.id==="profBg")$("modalRoot").innerHTML=""};
@@ -2205,6 +2651,7 @@ async function openUserProfileModal(targetUid){
     const snap=await getDoc(doc(db,"users",targetUid));
     if(!snap.exists()){$("modalRoot").innerHTML="";return toast("User not found.")}
     const u=snap.data();
+    const shown=getShownName(u);
     const isMe = targetUid === currentUser.uid;
     const isFriend = (profile.friends || []).includes(targetUid);
     const reqId = `${currentUser.uid}_${targetUid}`;
@@ -2220,7 +2667,7 @@ async function openUserProfileModal(targetUid){
       else if(inSnap.exists() && inSnap.data().status==="pending") reqState="incoming";
     }
 
-    const roleLabel = targetUid===OWNER_UID ? "Platform Owner" : u.role==="moderator" ? "Moderator" : "Student";
+    const roleLabel = targetUid===OWNER_UID ? "Owner" : u.role==="moderator" ? "Mod" : "Student";
     let actionHtml = "";
     if(isMe) actionHtml = `<button type="button" class="secondary xs" id="modalEditSelf">Edit Settings</button>`;
     else if(isFriend) actionHtml = `<button type="button" class="xs" id="modalDmFriendBtn">Message</button><button type="button" class="secondary xs" id="removeFriendBtn">Unfriend</button>`;
@@ -2233,16 +2680,16 @@ async function openUserProfileModal(targetUid){
         <div class="modal">
           <div class="row spread" style="align-items:flex-start">
             <div class="row">
-              ${avatarMarkup(u.username,u.photoURL,"large")}
+              ${avatarMarkup(shown,u.photoURL,"large")}
               <div>
                 <div class="row" style="gap:8px">
-                  <h2 style="font-size:21px">${esc(u.username)}</h2>
+                  <h2 style="font-size:21px">${esc(shown)}</h2>
                   <span class="pill-tag">${esc(roleLabel)}</span>
                 </div>
-                <div class="small muted" style="margin-top:3px">${u.status==="dnd"?"🔴 Do Not Disturb":"🟢 Online"}</div>
+                <div class="small muted" style="margin-top:3px">@${esc(u.username)} · ${u.status==="dnd"?"Do Not Disturb":"Online"}</div>
               </div>
             </div>
-            <button type="button" class="secondary icon-btn" id="closeProfModal">✕</button>
+            <button type="button" class="secondary icon-btn" id="closeProfModal">X</button>
           </div>
           <p style="margin:14px 0;padding:13px;background:var(--surface-2);border-radius:10px">${u.bio ? esc(u.bio) : `<span class="muted">No bio set.</span>`}</p>
           <div class="row" style="justify-content:flex-end;gap:8px">${actionHtml}</div>
@@ -2252,9 +2699,9 @@ async function openUserProfileModal(targetUid){
     $("profBg").onclick=e=>{if(e.target.id==="profBg"||e.target.id==="closeProfModal")$("modalRoot").innerHTML=""};
     $("modalEditSelf")?.addEventListener("click",()=>{$("modalRoot").innerHTML="";openSettingsModal("profile")});
     $("modalDmFriendBtn")?.addEventListener("click",()=>{$("modalRoot").innerHTML="";openDmWithUser(targetUid)});
-    $("addFriendModalBtn")?.addEventListener("click",async()=>{await sendFriendRequest(targetUid,u.username);openUserProfileModal(targetUid)});
+    $("addFriendModalBtn")?.addEventListener("click",async()=>{await sendFriendRequest(targetUid,shown);openUserProfileModal(targetUid)});
     $("acceptFriendModalBtn")?.addEventListener("click",async()=>{await acceptFriendRequest(reverseReqId,targetUid);openUserProfileModal(targetUid)});
-    $("removeFriendBtn")?.addEventListener("click",async()=>{await removeFriend(targetUid,u.username);openUserProfileModal(targetUid)});
+    $("removeFriendBtn")?.addEventListener("click",async()=>{await removeFriend(targetUid,shown);openUserProfileModal(targetUid)});
   }catch(e){toast("Could not load profile: "+e.message)}
 }
 
@@ -2262,7 +2709,7 @@ async function sendFriendRequest(toUid, toUsername){
   if(toUid===currentUser.uid)return;
   try{
     await setDoc(doc(db,"friendRequests",`${currentUser.uid}_${toUid}`),{
-      fromUid:currentUser.uid,fromUsername:profile.username,fromPhotoURL:profile.photoURL||null,
+      fromUid:currentUser.uid,fromUsername:getShownName(profile),fromPhotoURL:profile.photoURL||null,
       toUid,toUsername,status:"pending",createdAt:serverTimestamp()
     });
     toast(`Friend request sent to ${toUsername}`);
@@ -2302,7 +2749,7 @@ async function renderFriends(){
       <div class="card">
         <h3>Find a Classmate</h3>
         <div class="formrow">
-          <input id="friendLookupInput" placeholder="Enter exact username...">
+          <input id="friendLookupInput" placeholder="Enter exact @username handle...">
           <button id="friendLookupBtn" style="flex:0 0 auto">Search</button>
         </div>
         <div id="friendLookupResult"></div>
@@ -2339,7 +2786,7 @@ async function renderFriends(){
   document.querySelectorAll("[data-decline-req]").forEach(b=>b.onclick=()=>declineFriendRequest(b.dataset.declineReq));
 
   const runLookup=async()=>{
-    const raw=$("friendLookupInput").value.trim().toLowerCase();
+    const raw=$("friendLookupInput").value.trim().replace(/^@/,"").toLowerCase();
     const out=$("friendLookupResult");
     if(!raw)return;
     out.innerHTML=`<p class="small muted">Searching...</p>`;
@@ -2349,14 +2796,15 @@ async function renderFriends(){
       const uid=nameSnap.data().uid;
       const uSnap=await getDoc(doc(db,"users",uid));
       const u=uSnap.data();
+      const shown=getShownName(u);
       const alreadyFriend=(profile.friends||[]).includes(uid);
       const isMe=uid===currentUser.uid;
       out.innerHTML=`
         <div class="row spread" style="margin-top:10px;padding:12px;background:var(--surface-2);border-radius:10px;flex-wrap:wrap;gap:10px">
           <div class="row">
-            ${avatarMarkup(u.username,u.photoURL)}
+            ${avatarMarkup(shown,u.photoURL)}
             <div>
-              <strong>${esc(u.username)}</strong>
+              <strong>${esc(shown)}</strong> <span class="small muted">@${esc(u.username)}</span>
               <div class="small muted">${u.bio?esc(u.bio):"No bio"}</div>
             </div>
           </div>
@@ -2371,7 +2819,7 @@ async function renderFriends(){
       $("lookupDmBtn")?.addEventListener("click",()=>openDmWithUser(uid));
       $("quickAddFriendBtn")?.addEventListener("click",async btn=>{
         btn.currentTarget.disabled=true;btn.currentTarget.textContent="Sent";
-        await sendFriendRequest(uid,u.username);
+        await sendFriendRequest(uid,shown);
       });
     }catch(e){out.innerHTML=`<p class="small error">${esc(e.message)}</p>`}
   };
@@ -2384,10 +2832,10 @@ async function renderFriends(){
     $("friendsListWrap").innerHTML=friends.map(f=>`
       <div class="row spread" style="padding:10px 12px;background:var(--surface-2);border-radius:9px">
         <div class="row">
-          ${avatarMarkup(f.username,f.photoURL)}
+          ${avatarMarkup(getShownName(f),f.photoURL)}
           <div>
-            <strong class="author-link" data-friend-prof="${esc(f.uid)}">${esc(f.username)}</strong>
-            <div class="small muted">${f.status==="dnd"?"Do Not Disturb":"Online"}</div>
+            <strong class="author-link" data-friend-prof="${esc(f.uid)}">${esc(getShownName(f))}</strong>
+            <div class="small muted">@${esc(f.username)} · ${f.status==="dnd"?"Do Not Disturb":"Online"}</div>
           </div>
         </div>
         <div class="row" style="gap:8px">
@@ -2404,6 +2852,10 @@ async function renderFriends(){
 function openSettingsModal(initialTab = "profile"){
   const changed=profile.lastUsernameChange?.toMillis?.()||0;
   const remaining=Math.max(0,32*60*60*1000-(Date.now()-changed));
+
+  const dispChanged=profile.lastDisplayNameChange?.toMillis?.()||0;
+  const dispRemaining=Math.max(0,FIVE_MIN_MS-(Date.now()-dispChanged));
+
   const hasPasswordProvider = currentUser.providerData?.some(p=>p.providerId==="password");
 
   $("modalRoot").innerHTML=`
@@ -2411,7 +2863,7 @@ function openSettingsModal(initialTab = "profile"){
       <div class="modal" style="width:min(560px,100%)">
         <div class="row spread">
           <h2>User Settings</h2>
-          <button type="button" class="secondary icon-btn" id="closeSettingsModal">✕</button>
+          <button type="button" class="secondary icon-btn" id="closeSettingsModal">X</button>
         </div>
 
         <div class="settings-tabs">
@@ -2422,10 +2874,10 @@ function openSettingsModal(initialTab = "profile"){
 
         <div id="stab-profile" class="stack ${initialTab==="profile"?"":"hidden"}">
           <div class="row" style="gap:14px">
-            ${avatarMarkup(profile.username,profile.photoURL,"large")}
+            ${avatarMarkup(getShownName(profile),profile.photoURL,"large")}
             <div style="flex:1">
-              <strong style="font-size:17px">${esc(profile.username)}</strong>
-              <div class="small muted">${esc(currentUser.email || "Guest account")}</div>
+              <strong style="font-size:17px">${esc(getShownName(profile))}</strong>
+              <div class="small muted">@${esc(profile.username)} · ${esc(currentUser.email || "Guest account")}</div>
             </div>
           </div>
 
@@ -2440,16 +2892,22 @@ function openSettingsModal(initialTab = "profile"){
           </div>
           <div class="small muted" id="pfpStatus"></div>
 
+          <label class="small" style="font-weight:700">Display Name
+            <input id="displayNameInput" maxlength="32" value="${esc(getShownName(profile))}" style="margin-top:5px">
+          </label>
+          <div class="small muted">${dispRemaining?`Next display name update in ${Math.ceil(dispRemaining/60000)}m.`:"Can be updated every 5 minutes."}</div>
+          <button type="button" id="saveDisplayName" ${dispRemaining?"disabled":""}>Save Display Name</button>
+
           <label class="small" style="font-weight:700">Bio
             <input id="bioInput" maxlength="160" placeholder="About you..." value="${esc(profile.bio||"")}" style="margin-top:5px">
           </label>
           <button type="button" class="secondary" id="saveBio">Save Bio</button>
 
-          <label class="small" style="font-weight:700">Username
+          <label class="small" style="font-weight:700">Unique Handle (@username)
             <input id="usernameInput" maxlength="24" value="${esc(profile.username)}" style="margin-top:5px">
           </label>
-          <div class="small muted">${remaining?`Next handle change available in ${Math.ceil(remaining/3600000)}h.`:"You can change your handle now."}</div>
-          <button type="button" id="saveUsername" ${remaining?"disabled":""}>Update Username</button>
+          <div class="small muted">${remaining?`Next handle change available in ${Math.ceil(remaining/3600000)}h.`:"You can change your @username handle now."}</div>
+          <button type="button" class="secondary" id="saveUsername" ${remaining?"disabled":""}>Update Handle</button>
         </div>
 
         <div id="stab-security" class="stack ${initialTab==="security"?"":"hidden"}">
@@ -2539,6 +2997,23 @@ function openSettingsModal(initialTab = "profile"){
     }catch(e){toast(e.message)}
   };
 
+  $("saveDisplayName").onclick=async()=>{
+    const next=$("displayNameInput").value.trim();
+    if(!next || next.length>32)return toast("Display name must be 1–32 characters.");
+    const last=profile.lastDisplayNameChange?.toMillis?.()||0;
+    if(Date.now()-last < FIVE_MIN_MS)return toast("You can update your display name once every 5 minutes.");
+    try{
+      await updateDoc(doc(db,"users",currentUser.uid),{
+        displayName:next,
+        lastDisplayNameChange:serverTimestamp()
+      });
+      profile=(await getDoc(doc(db,"users",currentUser.uid))).data();
+      showApp();
+      openSettingsModal("profile");
+      toast("Display name updated!");
+    }catch(e){toast("Could not update display name: "+e.message)}
+  };
+
   $("saveBio").onclick=async()=>{
     const bio=$("bioInput").value.trim();
     try{await updateDoc(doc(db,"users",currentUser.uid),{bio});profile.bio=bio;toast("Bio saved.")}
@@ -2561,7 +3036,7 @@ function openSettingsModal(initialTab = "profile"){
         tx.update(userRef,{username:next,usernameLower:lower,lastUsernameChange:serverTimestamp()});
       });
       profile=(await getDoc(doc(db,"users",currentUser.uid))).data();
-      showApp(); openSettingsModal("profile"); toast("Username updated.");
+      showApp(); openSettingsModal("profile"); toast("Handle updated.");
     }catch(e){toast(e.message)}
   };
 
@@ -2614,7 +3089,7 @@ async function openPfpEditor(file){
       <div class="modal" style="width:min(440px,100%)">
         <div class="row spread">
           <h2>Crop Avatar</h2>
-          <button type="button" class="secondary icon-btn" id="closePfpCrop">✕</button>
+          <button type="button" class="secondary icon-btn" id="closePfpCrop">X</button>
         </div>
         <div class="pfp-crop-wrap">
           <canvas id="pfpCropCanvas" width="512" height="512"></canvas>
@@ -2669,7 +3144,7 @@ async function renderAdmin(){
       <div class="card">
         <h3>User Lookup &amp; Moderation</h3>
         <div class="formrow">
-          <input id="adminUsername" placeholder="Exact username">
+          <input id="adminUsername" placeholder="Exact @username handle">
           <button id="findUser" style="flex:0 0 auto">Lookup</button>
         </div>
         <div id="userResult"></div>
@@ -2684,7 +3159,7 @@ async function renderAdmin(){
     </div>`;
 
   $("findUser").onclick=async()=>{
-    const name=$("adminUsername").value.trim().toLowerCase();
+    const name=$("adminUsername").value.trim().replace(/^@/,"").toLowerCase();
     const n=await getDoc(doc(db,"usernames",name));
     if(!n.exists())return $("userResult").textContent="User not found.";
     const uid=n.data().uid,u=await getDoc(doc(db,"users",uid));
@@ -2692,8 +3167,8 @@ async function renderAdmin(){
     $("userResult").innerHTML=`
       <div class="row spread" style="margin:12px 0;padding:12px;background:var(--surface-2);border-radius:10px">
         <div class="row">
-          ${avatarMarkup(d.username,d.photoURL)}
-          <div><strong>${esc(d.username)}</strong><div class="mono muted">${esc(uid)}</div></div>
+          ${avatarMarkup(getShownName(d),d.photoURL)}
+          <div><strong>${esc(getShownName(d))}</strong> <span class="small muted">@${esc(d.username)}</span><div class="mono muted">${esc(uid)}</div></div>
         </div>
         <button type="button" class="secondary xs" id="adminViewProf">Profile</button>
       </div>
