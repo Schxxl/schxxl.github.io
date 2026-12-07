@@ -8,27 +8,56 @@
 <link rel="icon" type="image/png" href="logo-small.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
+/* Custom Whitney Font Family (upload .otf files to same GitHub folder as index.html) */
+@font-face{
+  font-family:"Whitney";
+  src:url("whitneybook.otf") format("opentype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Whitney";
+  src:url("whitneymedium.otf") format("opentype");
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Whitney";
+  src:url("whitneysemibold.otf") format("opentype");
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Whitney";
+  src:url("whitneybold.otf") format("opentype");
+  font-weight:700 900;
+  font-style:normal;
+  font-display:swap;
+}
+
 :root{
   color-scheme:dark;
   --bg:#121215;
   --surface:#18181c;
   --surface-2:#202026;
-  --surface-3:#2a2a32;
+  --surface-3:#2b2b34;
   --text:#f4f4f6;
-  --muted:#9b9ca6;
-  --line:#2b2b34;
-  /* Matched directly to your logo's periwinkle speech bubble */
+  --muted:#a0a1ab;
+  --line:#2d2d36;
   --accent:#7986b8;
-  --accent-hover:#8b98ca;
+  --accent-hover:#8d9acc;
   --accent-ink:#111216;
-  --accent-soft:rgba(121,134,184,.16);
-  --accent-border:rgba(121,134,184,.38);
+  --accent-soft:rgba(121,134,184,.18);
+  --accent-border:rgba(121,134,184,.4);
   --online:#22c55e;
   --dnd:#ef4444;
   --danger:#ef4444;
-  --shadow:0 16px 40px rgba(0,0,0,.5);
+  --shadow:0 18px 44px rgba(0,0,0,.55);
   --ease:cubic-bezier(.22,1,.36,1);
 }
 [data-theme="light"]{
@@ -43,7 +72,7 @@
   --accent:#6674a8;
   --accent-hover:#556396;
   --accent-ink:#ffffff;
-  --accent-soft:rgba(102,116,168,.12);
+  --accent-soft:rgba(102,116,168,.13);
   --accent-border:rgba(102,116,168,.35);
   --shadow:0 14px 34px rgba(24,24,27,.08);
 }
@@ -54,7 +83,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font:14.5px/1.5 "Inter",system-ui,-apple-system,sans-serif;
+  font:400 16px/1.5 "Whitney","Inter",system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
   transition:background .2s var(--ease),color .2s var(--ease);
 }
@@ -68,15 +97,16 @@ button,input,select{font:inherit}
 button{
   border:1px solid transparent;
   cursor:pointer;
-  border-radius:8px;
-  padding:9px 14px;
+  border-radius:9px;
+  padding:10px 16px;
   background:var(--accent);
   color:var(--accent-ink);
   font-weight:700;
+  font-size:15px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:7px;
+  gap:8px;
   transition:transform .14s var(--ease),background .16s var(--ease),border-color .16s var(--ease),opacity .16s var(--ease);
 }
 button:hover:not(:disabled){
@@ -97,7 +127,7 @@ button.ghost{
   background:transparent;
   color:var(--muted);
   border-color:transparent;
-  padding:7px 9px;
+  padding:8px 10px;
 }
 button.ghost:hover:not(:disabled){
   background:var(--surface-2);
@@ -109,17 +139,18 @@ button.danger{
   color:#fff;
 }
 button.danger:hover:not(:disabled){background:#dc2626}
-button.icon-btn{padding:8px;border-radius:8px}
-button.xs{padding:4px 9px;font-size:12px;border-radius:6px}
+button.icon-btn{padding:9px;border-radius:9px}
+button.xs{padding:6px 11px;font-size:13.5px;border-radius:7px}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 
 input,select{
   width:100%;
-  padding:10px 12px;
+  padding:11px 14px;
   border:1.5px solid var(--line);
-  border-radius:8px;
+  border-radius:9px;
   background:var(--surface-2);
   color:var(--text);
+  font-size:15.5px;
   outline:none;
   transition:border-color .16s var(--ease),background .16s var(--ease);
 }
@@ -129,12 +160,12 @@ input:focus,select:focus{
 }
 
 .muted{color:var(--muted)}
-.small{font-size:12.5px}
-.mono{font-family:"JetBrains Mono",monospace;font-size:11.5px}
+.small{font-size:13.5px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12.5px}
 .hidden{display:none!important}
-.row{display:flex;align-items:center;gap:10px}
+.row{display:flex;align-items:center;gap:11px}
 .spread{justify-content:space-between}
-.stack{display:grid;gap:12px}
+.stack{display:grid;gap:14px}
 
 /* Auth Screen */
 #auth{
@@ -145,11 +176,11 @@ input:focus,select:focus{
   background:radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 55%), var(--bg);
 }
 .auth-card{
-  width:min(410px,100%);
+  width:min(440px,100%);
   background:var(--surface);
   border:1px solid var(--line);
-  padding:30px;
-  border-radius:14px;
+  padding:34px;
+  border-radius:16px;
   box-shadow:var(--shadow);
   animation:popIn .32s var(--ease);
 }
@@ -159,27 +190,35 @@ input:focus,select:focus{
   justify-content:center;
   background:#18181b;
   border:1px solid var(--line);
-  border-radius:10px;
-  padding:14px 18px;
+  border-radius:12px;
+  height:68px;
+  padding:8px 16px;
   margin-bottom:6px;
+  overflow:hidden;
 }
-.auth-logo-wrap img{max-height:46px;width:auto;display:block}
-.auth-card h1{margin:4px 0 0;font-size:21px;font-weight:800;letter-spacing:-.02em}
-.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+.auth-logo-wrap img{
+  height:56px;
+  width:auto;
+  transform:scale(1.22);
+  object-fit:contain;
+  display:block;
+}
+.auth-card h1{margin:4px 0 0;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
-.error{color:#f87171;min-height:18px;font-size:13px;font-weight:500}
+.error{color:#f87171;min-height:18px;font-size:14px;font-weight:500}
 
-/* Clean Human-Made 2-Column App Layout */
+/* Full-Scale 2-Column App Layout */
 #app{
   height:100vh;
   display:grid;
-  grid-template-columns:256px minmax(0,1fr);
+  grid-template-columns:284px minmax(0,1fr);
   overflow:hidden;
   transition:grid-template-columns .24s var(--ease);
 }
 #app.sidebar-collapsed{
-  grid-template-columns:72px minmax(0,1fr);
+  grid-template-columns:82px minmax(0,1fr);
 }
 
 /* Left Sidebar */
@@ -194,40 +233,48 @@ input:focus,select:focus{
 }
 
 .brand-header{
-  height:60px;
+  height:68px;
   padding:0 14px;
   border-bottom:1px solid var(--line);
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:8px;
+  justify-content:center;
   flex:none;
 }
 .logo-btn{
   background:#18181b;
   border:1px solid var(--line);
-  border-radius:9px;
-  padding:5px 10px;
-  height:40px;
+  border-radius:11px;
+  height:50px;
+  width:100%;
   display:flex;
   align-items:center;
   justify-content:center;
   cursor:pointer;
   overflow:hidden;
-  flex:1;
-  min-width:0;
-  transition:border-color .16s var(--ease),transform .16s var(--ease);
+  transition:border-color .16s var(--ease);
 }
-.logo-btn:hover{border-color:var(--accent);transform:none}
-.logo-btn img{
-  height:28px;
+.logo-btn:hover{border-color:var(--accent)}
+
+/* Zoomed-in Logo Sizing */
+.logo-btn img.logo-open{
+  height:44px;
   width:auto;
-  max-width:100%;
+  max-width:95%;
+  transform:scale(1.28);
   object-fit:contain;
   display:block;
 }
-#app.sidebar-collapsed .brand-header{padding:0 10px;justify-content:center}
-#app.sidebar-collapsed .logo-btn{padding:4px;width:44px;flex:none}
+.logo-btn img.logo-small{
+  height:42px;
+  width:42px;
+  transform:scale(1.22);
+  object-fit:contain;
+  display:block;
+}
+
+#app.sidebar-collapsed .brand-header{padding:0 12px}
+#app.sidebar-collapsed .logo-btn{width:54px;height:50px}
 #app.sidebar-collapsed .logo-open{display:none!important}
 #app:not(.sidebar-collapsed) .logo-small{display:none!important}
 #app.sidebar-collapsed .hide-collapsed{display:none!important}
@@ -235,17 +282,17 @@ input:focus,select:focus{
 .sidebar-scroll{
   flex:1;
   overflow-y:auto;
-  padding:12px 10px;
+  padding:14px 12px;
 }
-#app.sidebar-collapsed .sidebar-scroll{padding:12px 8px}
+#app.sidebar-collapsed .sidebar-scroll{padding:14px 10px}
 
 .sec-head{
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
   text-transform:uppercase;
   letter-spacing:.06em;
   color:var(--muted);
-  padding:14px 8px 6px;
+  padding:16px 10px 7px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -256,32 +303,32 @@ input:focus,select:focus{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
-  padding:8px 10px;
-  border-radius:8px;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:9px;
   color:var(--muted);
   font-weight:600;
-  font-size:14px;
+  font-size:15.5px;
   cursor:pointer;
-  margin:2px 0;
+  margin:3px 0;
   transition:background .14s var(--ease),color .14s var(--ease);
 }
 .nav-row:hover{background:var(--surface-2);color:var(--text)}
 .nav-row.active{background:var(--accent-soft);color:var(--text)}
-.nav-row-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.nav-row-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
 .nav-row-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nav-icon{width:18px;height:18px;display:grid;place-items:center;flex:none;color:var(--accent)}
+.nav-icon{width:20px;height:20px;display:grid;place-items:center;flex:none;color:var(--accent);font-size:17px}
 
-#app.sidebar-collapsed .nav-row{justify-content:center;padding:10px 0}
+#app.sidebar-collapsed .nav-row{justify-content:center;padding:12px 0}
 #app.sidebar-collapsed .nav-row-left{justify-content:center}
 
 .room-initial{
-  width:24px;height:24px;
-  border-radius:6px;
+  width:28px;height:28px;
+  border-radius:7px;
   background:var(--surface-3);
   color:var(--text);
-  font-size:12px;
-  font-weight:800;
+  font-size:13.5px;
+  font-weight:700;
   display:grid;place-items:center;
   flex:none;
 }
@@ -291,13 +338,13 @@ input:focus,select:focus{
 }
 
 .unread-dot{
-  min-width:18px;height:18px;
-  padding:0 5px;
+  min-width:20px;height:20px;
+  padding:0 6px;
   border-radius:99px;
   background:var(--accent);
   color:var(--accent-ink);
-  font-size:11px;
-  font-weight:800;
+  font-size:12px;
+  font-weight:700;
   display:inline-grid;
   place-items:center;
 }
@@ -307,9 +354,9 @@ input:focus,select:focus{
   background:transparent;
   color:var(--muted);
   border:0;
-  padding:2px 6px;
-  font-size:13px;
-  border-radius:5px;
+  padding:3px 7px;
+  font-size:14px;
+  border-radius:6px;
 }
 .nav-row:hover .ch-del-btn{opacity:1}
 .ch-del-btn:hover{background:var(--danger);color:#fff;transform:none}
@@ -318,20 +365,20 @@ input:focus,select:focus{
 .user-dock{
   border-top:1px solid var(--line);
   background:var(--surface-2);
-  padding:8px 10px;
+  padding:10px 12px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:6px;
+  gap:8px;
   position:relative;
   flex:none;
 }
 .user-dock-trigger{
   display:flex;
   align-items:center;
-  gap:9px;
-  padding:5px 7px;
-  border-radius:8px;
+  gap:10px;
+  padding:6px 8px;
+  border-radius:9px;
   cursor:pointer;
   min-width:0;
   flex:1;
@@ -342,7 +389,7 @@ input:focus,select:focus{
 .presence-dot{
   position:absolute;
   bottom:-1px;right:-1px;
-  width:11px;height:11px;
+  width:12px;height:12px;
   border-radius:50%;
   border:2px solid var(--surface-2);
   background:var(--online);
@@ -350,22 +397,22 @@ input:focus,select:focus{
 .presence-dot.dnd{background:var(--dnd)}
 
 .user-dock-info{min-width:0;flex:1}
-.user-dock-name{font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
-.user-dock-sub{font-size:11.5px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-dock-name{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.user-dock-sub{font-size:12.5px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-#app.sidebar-collapsed .user-dock{flex-direction:column;padding:8px 6px}
+#app.sidebar-collapsed .user-dock{flex-direction:column;padding:10px 6px}
 #app.sidebar-collapsed .user-dock-trigger{padding:4px;justify-content:center}
 
 /* User Status Popover */
 .status-popover{
   position:absolute;
-  bottom:62px;
-  left:10px;
-  width:236px;
+  bottom:70px;
+  left:12px;
+  width:256px;
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:12px;
-  padding:10px;
+  border-radius:13px;
+  padding:11px;
   box-shadow:var(--shadow);
   z-index:25;
   animation:popIn .18s var(--ease);
@@ -374,16 +421,16 @@ input:focus,select:focus{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:8px 10px;
+  padding:9px 11px;
   border-radius:8px;
   cursor:pointer;
-  font-size:13.5px;
+  font-size:14.5px;
   font-weight:600;
   transition:background .14s var(--ease);
 }
 .status-opt:hover{background:var(--surface-2)}
 .status-opt.active{background:var(--accent-soft)}
-.dot-inline{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot-inline{width:10px;height:10px;border-radius:50%;display:inline-block}
 
 /* Main Stage */
 .main{
@@ -394,23 +441,23 @@ input:focus,select:focus{
   background:var(--bg);
 }
 .topbar{
-  height:60px;
+  height:68px;
   background:var(--surface);
   border-bottom:1px solid var(--line);
-  padding:0 22px;
+  padding:0 24px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
   flex:none;
 }
-.topbar-left{display:flex;align-items:center;gap:10px;min-width:0}
-.topbar-title{font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
+.topbar-title{font-weight:700;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pill-tag{
   font-family:"JetBrains Mono",monospace;
-  font-size:11px;
-  padding:3px 8px;
-  border-radius:6px;
+  font-size:12px;
+  padding:4px 9px;
+  border-radius:7px;
   background:var(--accent-soft);
   color:var(--accent);
   font-weight:700;
@@ -427,60 +474,60 @@ input:focus,select:focus{
 .card{
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:12px;
-  padding:18px;
+  border-radius:13px;
+  padding:20px;
 }
-.card h3{margin:0 0 6px;font-size:15.5px}
+.card h3{margin:0 0 6px;font-size:17px}
 .cards-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:14px;
   margin-top:16px;
 }
-.formrow{display:flex;gap:8px;margin:10px 0;align-items:center}
+.formrow{display:flex;gap:10px;margin:10px 0;align-items:center}
 .formrow>*{flex:1;min-width:0}
 
 /* Avatars */
 .avatar{
-  width:34px;height:34px;
+  width:40px;height:40px;
   border-radius:50%;
   background:var(--accent);
   color:var(--accent-ink);
-  font-weight:800;
-  font-size:13.5px;
+  font-weight:700;
+  font-size:15.5px;
   display:grid;place-items:center;
   flex:none;overflow:hidden;
 }
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar.large{width:76px;height:76px;font-size:26px}
+.avatar.large{width:82px;height:82px;font-size:28px}
 
-/* Messages */
+/* Full-Width Natural Message Feed */
 .message-list{
   display:flex;
   flex-direction:column;
-  gap:8px;
-  max-width:840px;
+  gap:10px;
+  width:100%;
 }
 .message{
   display:flex;
-  gap:12px;
-  padding:10px 13px;
+  gap:14px;
+  padding:12px 16px;
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:11px;
+  border-radius:12px;
   animation:msgIn .18s var(--ease);
 }
 .message:hover{border-color:var(--surface-3)}
 .message-body{min-width:0;flex:1}
-.message-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
-.author-link{font-weight:700;cursor:pointer}
+.message-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.author-link{font-weight:700;font-size:15.5px;cursor:pointer}
 .author-link:hover{color:var(--accent);text-decoration:underline}
-.message-text{word-wrap:break-word;white-space:pre-wrap;line-height:1.45}
+.message-text{word-wrap:break-word;white-space:pre-wrap;line-height:1.48;font-size:15.5px}
 
 .msg-tools{
   display:flex;
   align-items:center;
-  gap:4px;
+  gap:5px;
   opacity:0;
   transition:opacity .14s var(--ease);
 }
@@ -492,25 +539,25 @@ input:focus,select:focus{
   background:var(--surface-2);
   border:1px solid var(--line);
   color:var(--text);
-  border-radius:6px;
-  padding:2px 6px;
-  font-size:12px;
+  border-radius:7px;
+  padding:3px 7px;
+  font-size:13.5px;
 }
 .react-pick:hover{border-color:var(--accent);background:var(--surface-3);transform:none}
 
 .reactions-bar{
   display:flex;
   flex-wrap:wrap;
-  gap:6px;
-  margin-top:8px;
+  gap:7px;
+  margin-top:9px;
 }
 .reaction-chip{
   display:inline-flex;
   align-items:center;
-  gap:5px;
-  padding:3px 8px;
+  gap:6px;
+  padding:4px 10px;
   border-radius:99px;
-  font-size:12.5px;
+  font-size:13.5px;
   font-weight:600;
   background:var(--surface-2);
   border:1px solid var(--line);
@@ -525,20 +572,20 @@ input:focus,select:focus{
 
 /* Interactive Polls inside Messages */
 .poll-card{
-  margin-top:8px;
-  padding:13px 14px;
+  margin-top:10px;
+  padding:15px 16px;
   background:var(--surface-2);
   border:1px solid var(--line);
-  border-left:3px solid var(--accent);
-  border-radius:10px;
-  max-width:460px;
+  border-left:4px solid var(--accent);
+  border-radius:11px;
+  max-width:520px;
 }
-.poll-q{font-weight:700;font-size:14.5px;margin-bottom:9px}
+.poll-q{font-weight:700;font-size:16px;margin-bottom:10px}
 .poll-opt{
   position:relative;
-  padding:8px 11px;
-  margin:6px 0;
-  border-radius:8px;
+  padding:10px 13px;
+  margin:7px 0;
+  border-radius:9px;
   border:1px solid var(--line);
   background:var(--surface);
   cursor:pointer;
@@ -547,7 +594,7 @@ input:focus,select:focus{
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  font-size:13.5px;
+  font-size:14.5px;
   font-weight:600;
   transition:border-color .15s var(--ease);
 }
@@ -566,41 +613,41 @@ input:focus,select:focus{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin-top:9px;
-  font-size:12px;
+  margin-top:10px;
+  font-size:13px;
   color:var(--muted);
 }
 
 /* Message Images */
-.msg-image-wrap{margin-top:8px;display:inline-block;max-width:min(400px,100%)}
+.msg-image-wrap{margin-top:9px;display:inline-block;max-width:min(440px,100%)}
 .msg-image{
-  display:block;max-width:100%;max-height:320px;
-  border-radius:9px;border:1px solid var(--line);cursor:zoom-in;
+  display:block;max-width:100%;max-height:340px;
+  border-radius:10px;border:1px solid var(--line);cursor:zoom-in;
 }
-.msg-expiry{margin-top:4px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+.msg-expiry{margin-top:5px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
 .expired-box{
-  margin-top:8px;padding:8px 11px;border-radius:8px;
-  border:1px dashed var(--line);background:var(--surface-2);color:var(--muted);font-size:12.5px;display:inline-block;
+  margin-top:9px;padding:9px 12px;border-radius:9px;
+  border:1px dashed var(--line);background:var(--surface-2);color:var(--muted);font-size:13.5px;display:inline-block;
 }
 
 /* Composer */
 .composer-wrap{
   background:var(--surface);
   border-top:1px solid var(--line);
-  padding:12px 22px 14px;
+  padding:14px 24px 16px;
   flex:none;
 }
 .pending-image-bar{
-  display:flex;align-items:center;gap:12px;padding:8px 12px;margin-bottom:10px;
-  background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;
+  display:flex;align-items:center;gap:12px;padding:9px 13px;margin-bottom:10px;
+  background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;
 }
-.pending-image-bar img{width:42px;height:42px;object-fit:cover;border-radius:6px}
-.composer{display:flex;gap:8px;align-items:center}
-.composer input:not([type]),.composer input[type="text"]{flex:1}
+.pending-image-bar img{width:46px;height:46px;object-fit:cover;border-radius:7px}
+.composer{display:flex;gap:10px;align-items:center}
+.composer input:not([type]),.composer input[type="text"]{flex:1;height:46px}
 .send-plane-btn{
-  width:42px;height:42px;
+  width:46px;height:46px;
   padding:0;
-  border-radius:10px;
+  border-radius:11px;
   flex:none;
 }
 
@@ -608,8 +655,8 @@ input:focus,select:focus{
 .upload-dropzone{
   border:1.5px dashed var(--accent-border);
   background:var(--surface-2);
-  border-radius:11px;
-  padding:16px;
+  border-radius:12px;
+  padding:18px;
   text-align:center;
   cursor:pointer;
   transition:border-color .16s var(--ease),background .16s var(--ease);
@@ -623,22 +670,22 @@ input:focus,select:focus{
 .call-banner{
   background:var(--surface-2);
   border-bottom:1px solid var(--line);
-  padding:14px 22px;
+  padding:16px 24px;
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:14px;
   animation:fadeIn .2s var(--ease);
 }
 .video-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:12px;
-  max-width:760px;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:14px;
+  max-width:820px;
 }
 .video-tile{
   background:#0d0d10;
   border:1px solid var(--line);
-  border-radius:10px;
+  border-radius:11px;
   overflow:hidden;
   aspect-ratio:16/10;
   position:relative;
@@ -646,65 +693,65 @@ input:focus,select:focus{
 .video-tile video{width:100%;height:100%;object-fit:cover;display:block}
 .video-label{
   position:absolute;bottom:8px;left:8px;
-  background:rgba(0,0,0,.65);color:#fff;padding:2px 8px;border-radius:5px;font-size:12px;font-weight:600;
+  background:rgba(0,0,0,.68);color:#fff;padding:3px 9px;border-radius:6px;font-size:13px;font-weight:600;
 }
 
 /* Modals & Toasts */
 .modal-backdrop{
   position:fixed;inset:0;
-  background:rgba(0,0,0,.72);
+  background:rgba(0,0,0,.74);
   backdrop-filter:blur(4px);
   display:grid;place-items:center;
-  padding:16px;z-index:30;
+  padding:18px;z-index:30;
 }
 .modal{
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:22px;
-  width:min(520px,100%);
+  border-radius:15px;
+  padding:24px;
+  width:min(540px,100%);
   max-height:88vh;
   overflow-y:auto;
   box-shadow:var(--shadow);
   animation:popIn .2s var(--ease);
 }
-.modal h2{margin:0;font-size:18px}
+.modal h2{margin:0;font-size:20px}
 
 /* Settings Modal Tabs */
 .settings-tabs{
-  display:flex;gap:6px;margin:14px 0 16px;
-  border-bottom:1px solid var(--line);padding-bottom:10px;flex-wrap:wrap;
+  display:flex;gap:8px;margin:14px 0 16px;
+  border-bottom:1px solid var(--line);padding-bottom:12px;flex-wrap:wrap;
 }
 .stab{
   background:transparent;color:var(--muted);border:1px solid transparent;
-  padding:6px 12px;border-radius:7px;font-size:13px;font-weight:600;
+  padding:7px 14px;border-radius:8px;font-size:14px;font-weight:600;
 }
 .stab:hover{background:var(--surface-2);color:var(--text);transform:none}
 .stab.active{background:var(--accent-soft);color:var(--text);border-color:var(--accent-border)}
 
 .toast{
-  position:fixed;bottom:20px;right:20px;
+  position:fixed;bottom:22px;right:22px;
   background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);
-  padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:40;max-width:90vw;font-weight:600;
+  padding:14px 18px;border-radius:11px;box-shadow:var(--shadow);z-index:40;max-width:90vw;font-weight:600;font-size:15px;
   animation:popIn .2s var(--ease);
 }
 
-.pfp-crop-wrap{display:grid;justify-items:center;gap:12px;margin-top:12px}
-#pfpCropCanvas{width:min(280px,70vw);aspect-ratio:1;border-radius:50%;background:#111;border:3px solid var(--accent);touch-action:none;cursor:grab}
+.pfp-crop-wrap{display:grid;justify-items:center;gap:14px;margin-top:14px}
+#pfpCropCanvas{width:min(290px,72vw);aspect-ratio:1;border-radius:50%;background:#111;border:3px solid var(--accent);touch-action:none;cursor:grab}
 #pfpCropCanvas:active{cursor:grabbing}
 
 .mobile-menu-btn{display:none}
 @media(max-width:760px){
   #app{grid-template-columns:minmax(0,1fr)!important}
   .sidebar{
-    position:fixed;inset:0 auto 0 0;width:265px;z-index:25;
+    position:fixed;inset:0 auto 0 0;width:280px;z-index:25;
     transform:translateX(-105%);transition:transform .22s var(--ease);
   }
   #app.mobile-open .sidebar{transform:translateX(0)}
   .mobile-menu-btn{display:inline-flex}
   .content{padding:16px}
-  .topbar{padding:0 14px}
-  .composer-wrap{padding:10px 14px}
+  .topbar{padding:0 16px}
+  .composer-wrap{padding:12px 16px}
 }
 </style>
 </head>
@@ -714,8 +761,8 @@ input:focus,select:focus{
   <div class="auth-card stack">
     <div class="auth-logo-wrap">
       <img src="logo-open.png" alt="Schxxl" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
-      <svg class="hidden" width="180" height="38" viewBox="0 0 260 54" fill="none">
-        <text x="10" y="39" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="38" letter-spacing="-2">SCHXXL</text>
+      <svg class="hidden" width="210" height="44" viewBox="0 0 260 54" fill="none">
+        <text x="10" y="39" fill="#ffffff" font-family="Whitney, Inter, sans-serif" font-weight="900" font-size="38" letter-spacing="-2">SCHXXL</text>
         <rect x="172" y="10" width="46" height="30" rx="15" fill="#7986b8"/>
         <polygon points="180,38 173,47 190,40" fill="#7986b8"/>
         <circle cx="186" cy="25" r="2.8" fill="#fff"/><circle cx="195" cy="25" r="2.8" fill="#fff"/><circle cx="204" cy="25" r="2.8" fill="#fff"/>
@@ -745,15 +792,15 @@ input:focus,select:focus{
     <div class="brand-header">
       <div class="logo-btn" id="collapseSidebarBtn" title="Toggle sidebar size">
         <img class="logo-open" src="logo-open.png" alt="Schxxl" onerror="this.style.display='none';document.getElementById('fallbackOpenSvg').classList.remove('hidden')">
-        <svg id="fallbackOpenSvg" class="logo-open hidden" width="150" height="30" viewBox="0 0 260 54" fill="none">
-          <text x="8" y="39" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="38" letter-spacing="-2">SCHXXL</text>
+        <svg id="fallbackOpenSvg" class="logo-open hidden" width="185" height="38" viewBox="0 0 260 54" fill="none">
+          <text x="8" y="39" fill="#ffffff" font-family="Whitney, Inter, sans-serif" font-weight="900" font-size="38" letter-spacing="-2">SCHXXL</text>
           <rect x="172" y="10" width="46" height="30" rx="15" fill="#7986b8"/>
           <polygon points="180,38 173,47 190,40" fill="#7986b8"/>
           <circle cx="186" cy="25" r="2.8" fill="#fff"/><circle cx="195" cy="25" r="2.8" fill="#fff"/><circle cx="204" cy="25" r="2.8" fill="#fff"/>
         </svg>
 
         <img class="logo-small" src="logo-small.png" alt="Schxxl" onerror="this.style.display='none';document.getElementById('fallbackSmallSvg').classList.remove('hidden')">
-        <svg id="fallbackSmallSvg" class="logo-small hidden" width="30" height="30" viewBox="0 0 64 64" fill="none">
+        <svg id="fallbackSmallSvg" class="logo-small hidden" width="38" height="38" viewBox="0 0 64 64" fill="none">
           <path d="M10 18H22L32 28L42 18H54L40 32L54 46H42L32 36L22 46H10L24 32L10 18Z" fill="#ffffff"/>
           <rect x="28" y="28" width="28" height="20" rx="10" fill="#7986b8"/>
           <polygon points="48,46 54,53 41,47" fill="#7986b8"/>
@@ -782,18 +829,18 @@ input:focus,select:focus{
       <div id="channelListWrap" class="hidden">
         <div class="sec-head hide-collapsed">
           <span id="sideRoomLabel">Channels</span>
-          <button type="button" class="secondary hidden" id="addChannelSidebar" style="padding:2px 7px;font-size:11px">+ Add</button>
+          <button type="button" class="secondary hidden" id="addChannelSidebar" style="padding:3px 8px;font-size:12px">+ Add</button>
         </div>
         <div id="channelList"></div>
       </div>
 
       <div class="sec-head hide-collapsed">
         <span>Classrooms</span>
-        <button type="button" class="secondary hidden" id="createServerIcon" style="padding:2px 7px;font-size:11px">+ New</button>
+        <button type="button" class="secondary hidden" id="createServerIcon" style="padding:3px 8px;font-size:12px">+ New</button>
       </div>
       <div id="myServers"></div>
 
-      <div id="ownerNav" class="nav-row hidden" data-view="admin" title="Staff Panel" style="margin-top:12px">
+      <div id="ownerNav" class="nav-row hidden" data-view="admin" title="Staff Panel" style="margin-top:14px">
         <div class="nav-row-left"><span class="nav-icon">★</span><span class="nav-row-label hide-collapsed">Staff Panel</span></div>
       </div>
     </div>
@@ -802,15 +849,15 @@ input:focus,select:focus{
     <div class="user-dock">
       <div class="status-popover hidden" id="statusPopover">
         <div style="padding:6px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:6px">
-          <strong id="popUsername" style="display:block;font-size:14px">User</strong>
+          <strong id="popUsername" style="display:block;font-size:15px">User</strong>
           <span class="small muted" id="popRole">Student</span>
         </div>
         <div class="status-opt" data-set-status="online">
-          <span class="row" style="gap:8px"><span class="dot-inline" style="background:var(--online)"></span> Online</span>
+          <span class="row" style="gap:9px"><span class="dot-inline" style="background:var(--online)"></span> Online</span>
           <span class="small muted" id="checkOnline">✓</span>
         </div>
         <div class="status-opt" data-set-status="dnd">
-          <span class="row" style="gap:8px"><span class="dot-inline" style="background:var(--dnd)"></span> Do Not Disturb</span>
+          <span class="row" style="gap:9px"><span class="dot-inline" style="background:var(--dnd)"></span> Do Not Disturb</span>
           <span class="small muted" id="checkDnd"></span>
         </div>
         <div style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px">
@@ -821,7 +868,7 @@ input:focus,select:focus{
 
       <div class="user-dock-trigger" id="userDockTrigger" title="Status &amp; Profile">
         <div class="avatar-status-wrap">
-          <div class="avatar" id="userAvatar" style="width:32px;height:32px;font-size:13px">?</div>
+          <div class="avatar" id="userAvatar" style="width:36px;height:36px;font-size:14.5px">?</div>
           <span class="presence-dot" id="myPresenceDot"></span>
         </div>
         <div class="user-dock-info hide-collapsed">
@@ -831,7 +878,7 @@ input:focus,select:focus{
       </div>
 
       <button type="button" class="ghost icon-btn" id="openSettingsModalBtn" title="User Settings">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
@@ -846,7 +893,7 @@ input:focus,select:focus{
         <span class="pill-tag" id="stageBadge">HOME</span>
         <span class="topbar-title" id="pageTitle">Home</span>
       </div>
-      <div class="row" style="gap:8px;flex:none">
+      <div class="row" style="gap:9px;flex:none">
         <button type="button" class="secondary xs hidden" id="startCallBtn">📞 Call</button>
         <button type="button" class="secondary xs hidden" id="dmHeaderProfileBtn">Profile</button>
         <button type="button" class="danger xs hidden" id="deleteServerBtn">Delete Room</button>
@@ -854,7 +901,7 @@ input:focus,select:focus{
       </div>
     </header>
 
-    <!-- Live WebRTC Call Bar (appears during incoming/active DM calls) -->
+    <!-- Live WebRTC Call Bar -->
     <div class="call-banner hidden" id="callBanner">
       <div class="row spread" style="flex-wrap:wrap;gap:10px">
         <div class="row">
@@ -880,21 +927,21 @@ input:focus,select:focus{
       <div class="pending-image-bar hidden" id="pendingImageBar">
         <img id="pendingImageThumb" alt="Preview">
         <div style="flex:1;min-width:0">
-          <div style="font-weight:700;font-size:13px" id="pendingImageName">image.webp</div>
+          <div style="font-weight:700;font-size:14px" id="pendingImageName">image.webp</div>
           <div class="small muted">Auto-expires after 3 days</div>
         </div>
         <button type="button" class="secondary xs" id="clearPendingImage">Remove</button>
       </div>
 
       <form class="composer" id="composer">
-        <button type="button" class="secondary xs" id="openPollModalBtn" title="Create a poll" style="height:40px;padding:0 11px">+ Poll</button>
+        <button type="button" class="secondary xs" id="openPollModalBtn" title="Create a poll" style="height:46px;padding:0 13px">+ Poll</button>
         <input type="file" id="chatImageInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
-        <button type="button" class="secondary icon-btn" id="attachImageBtn" title="Attach image (3-day limit)" style="width:40px;height:40px">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <button type="button" class="secondary icon-btn" id="attachImageBtn" title="Attach image (3-day limit)" style="width:46px;height:46px">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
         </button>
         <input id="messageInput" maxlength="2000" placeholder="Message...">
         <button type="submit" class="send-plane-btn" id="sendMsgBtn" title="Send">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 2L11 13"></path>
             <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
           </svg>
@@ -1175,7 +1222,7 @@ function listenServers(){
           <span class="room-initial">${esc(x.name.slice(0,1).toUpperCase())}</span>
           <span class="nav-row-label hide-collapsed">${esc(x.name)}</span>
         </div>
-      </div>`).join("") || `<div class="small muted hide-collapsed" style="padding:4px 8px">No rooms joined</div>`;
+      </div>`).join("") || `<div class="small muted hide-collapsed" style="padding:4px 10px">No rooms joined</div>`;
     document.querySelectorAll("[data-server]").forEach(el=>el.onclick=()=>{closeMobileSidebar();openServer(el.dataset.server)});
     syncActiveNav();
   });
@@ -1281,14 +1328,14 @@ function renderView(view){
 
   if(view==="home"){
     $("view").innerHTML=`
-      <div style="max-width:820px">
+      <div style="max-width:920px">
         <div class="card">
           <div class="row spread" style="flex-wrap:wrap;gap:12px">
             <div>
-              <h2 style="margin:0 0 4px;font-size:21px">Welcome back, ${esc(profile.username)}</h2>
+              <h2 style="margin:0 0 4px;font-size:23px">Welcome back, ${esc(profile.username)}</h2>
               <p class="muted small" style="margin:0">Jump into a classroom on the left, message a friend, or browse open rooms.</p>
             </div>
-            <div class="row" style="gap:8px">
+            <div class="row" style="gap:9px">
               ${isOwner()?`<button id="homeCreateRoom">+ Create Room</button>`:""}
               <button class="secondary" id="homeBrowseRooms">Browse Rooms</button>
               <button class="secondary" id="homeOpenDms">Direct Messages</button>
@@ -1299,17 +1346,17 @@ function renderView(view){
           <div class="card">
             <h3>Classrooms</h3>
             <p class="muted small">Join public classrooms to chat in period channels and vote in live class polls.</p>
-            <button class="secondary xs" id="cardRoomsBtn" style="margin-top:8px">Open Directory</button>
+            <button class="secondary xs" id="cardRoomsBtn" style="margin-top:10px">Open Directory</button>
           </div>
           <div class="card">
             <h3>Direct Messages &amp; Calls</h3>
             <p class="muted small">Chat 1-on-1 with accepted friends, react to messages, or start a quick voice/video call.</p>
-            <button class="secondary xs" id="cardDmsBtn" style="margin-top:8px">Open DMs</button>
+            <button class="secondary xs" id="cardDmsBtn" style="margin-top:10px">Open DMs</button>
           </div>
           <div class="card">
             <h3>Friends</h3>
             <p class="muted small">Look up classmates by handle to view their profile card and send friend requests.</p>
-            <button class="secondary xs" id="cardFriendsBtn" style="margin-top:8px">Find Friends</button>
+            <button class="secondary xs" id="cardFriendsBtn" style="margin-top:10px">Find Friends</button>
           </div>
         </div>
       </div>`;
@@ -1393,7 +1440,7 @@ async function deleteChannelById(serverId, channelId, channelName){
 
 async function renderDiscover(){
   $("view").innerHTML=`
-    <div style="max-width:780px">
+    <div style="max-width:860px">
       <div class="formrow">
         <input id="discoverSearch" placeholder="Search classrooms or teachers...">
         <button id="searchServers" style="flex:0 0 auto">Search</button>
@@ -1407,13 +1454,13 @@ async function renderDiscover(){
     $("discoverResults").innerHTML=items.map(s=>`
       <div class="card row spread" style="gap:12px">
         <div class="row" style="min-width:0">
-          <div class="avatar" style="border-radius:10px">${esc(s.name.slice(0,1).toUpperCase())}</div>
+          <div class="avatar" style="border-radius:11px">${esc(s.name.slice(0,1).toUpperCase())}</div>
           <div style="min-width:0">
-            <strong>${esc(s.name)}</strong>
+            <strong style="font-size:16.5px">${esc(s.name)}</strong>
             <div class="small muted">${esc(s.teacherName||"Classroom")} · ${s.memberIds?.length||0} members</div>
           </div>
         </div>
-        <div class="row" style="gap:7px;flex:none">
+        <div class="row" style="gap:8px;flex:none">
           <button class="xs" data-join="${s.id}" ${s.memberIds?.includes(currentUser.uid)?"disabled":""}>${s.memberIds?.includes(currentUser.uid)?"Joined":"Join"}</button>
           ${isOwner()?`<button type="button" class="danger xs" data-del-server="${s.id}" data-del-name="${esc(s.name)}">Delete</button>`:""}
         </div>
@@ -1609,7 +1656,6 @@ function buildMessageElement(collectionPathSegments, docId, m){
   const timeStr = m.createdAt?.toDate?.().toLocaleTimeString?.([],{hour:"2-digit",minute:"2-digit"}) || "Now";
   const msgRef = doc(db, ...collectionPathSegments, docId);
 
-  // Image HTML
   let imageHtml = "";
   if(m.imageUrl){
     const expiresMs = m.imageExpiresAt?.toMillis?.() || (typeof m.imageExpiresAt === "number" ? m.imageExpiresAt : 0);
@@ -1624,7 +1670,6 @@ function buildMessageElement(collectionPathSegments, docId, m){
     imageHtml = `<div class="expired-box">Image removed after 3-day limit</div>`;
   }
 
-  // Poll HTML
   let pollHtml = "";
   if(m.poll && Array.isArray(m.poll.options)){
     const totalVotes = m.poll.options.reduce((acc,o)=>acc+(o.votes?.length||0),0);
@@ -1654,7 +1699,6 @@ function buildMessageElement(collectionPathSegments, docId, m){
       </div>`;
   }
 
-  // Reactions HTML
   const reactions = m.reactions || {};
   const reactionEntries = Object.entries(reactions).filter(([,uids])=>Array.isArray(uids) && uids.length>0);
   const reactionsHtml = reactionEntries.length ? `
@@ -1669,7 +1713,7 @@ function buildMessageElement(collectionPathSegments, docId, m){
     ${avatarMarkup(m.username,m.photoURL)}
     <div class="message-body">
       <div class="message-meta">
-        <div class="row" style="gap:8px">
+        <div class="row" style="gap:9px">
           <span class="author-link" data-uid="${esc(m.uid||"")}">${esc(m.username||"Member")}</span>
           <span class="mono muted">${esc(timeStr)}</span>
         </div>
@@ -1684,11 +1728,9 @@ function buildMessageElement(collectionPathSegments, docId, m){
       ${reactionsHtml}
     </div>`;
 
-  // Event Listeners
   el.querySelector(".author-link")?.addEventListener("click",()=>{ if(m.uid) openUserProfileModal(m.uid); });
   el.querySelector(".msg-image")?.addEventListener("click",()=>openImageLightbox(m.imageUrl));
 
-  // Toggle Reaction
   el.querySelectorAll("[data-toggle-react]").forEach(btn=>{
     btn.onclick=async()=>{
       const emoji=btn.dataset.toggleReact;
@@ -1702,7 +1744,6 @@ function buildMessageElement(collectionPathSegments, docId, m){
     };
   });
 
-  // Vote on Poll
   el.querySelectorAll("[data-poll-opt]").forEach(optEl=>{
     optEl.onclick=async()=>{
       if(m.poll?.closed)return;
@@ -1718,7 +1759,6 @@ function buildMessageElement(collectionPathSegments, docId, m){
     };
   });
 
-  // End Poll (Creator or Owner)
   el.querySelector("[data-end-poll]")?.addEventListener("click",async()=>{
     try{
       await updateDoc(msgRef,{poll:{...m.poll,closed:true}});
@@ -1726,7 +1766,6 @@ function buildMessageElement(collectionPathSegments, docId, m){
     }catch(e){toast("Could not end poll: "+e.message)}
   });
 
-  // Delete Message
   el.querySelector("[data-del-msg]")?.addEventListener("click",async btn=>{
     const target=btn.currentTarget;
     target.disabled=true;
@@ -1818,7 +1857,7 @@ function openChannel(serverId,channelId,name){
 async function renderDmInbox(){
   const friendIds = profile?.friends || [];
   $("view").innerHTML=`
-    <div style="max-width:760px" class="stack">
+    <div style="max-width:860px" class="stack">
       ${dmThreads.length ? `
         <div class="stack">
           <div class="sec-head" style="padding:0 2px">Recent Conversations</div>
@@ -1833,11 +1872,11 @@ async function renderDmInbox(){
                 <div class="row" style="min-width:0">
                   ${avatarMarkup(name,meta.photoURL)}
                   <div style="min-width:0">
-                    <div class="row" style="gap:7px">
-                      <strong>${esc(name)}</strong>
+                    <div class="row" style="gap:8px">
+                      <strong style="font-size:16px">${esc(name)}</strong>
                       ${isUnread?`<span class="pill-tag">NEW</span>`:""}
                     </div>
-                    <div class="small muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px">${t.lastMessage ? esc(t.lastMessage) : "Tap to open chat"}</div>
+                    <div class="small muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:480px">${t.lastMessage ? esc(t.lastMessage) : "Tap to open chat"}</div>
                   </div>
                 </div>
                 <span class="mono muted">${esc(timeStr)}</span>
@@ -1859,7 +1898,7 @@ async function renderDmInbox(){
     const snaps=await Promise.all(friendIds.map(fid=>getDoc(doc(db,"users",fid))));
     const friends=snaps.filter(s=>s.exists()).map(s=>({uid:s.id,...s.data()}));
     $("dmFriendsQuickList").innerHTML=friends.map(f=>`
-      <div class="row spread" style="padding:8px 10px;background:var(--surface-2);border-radius:8px">
+      <div class="row spread" style="padding:10px 12px;background:var(--surface-2);border-radius:9px">
         <div class="row">
           ${avatarMarkup(f.username,f.photoURL)}
           <div>
@@ -2196,8 +2235,8 @@ async function openUserProfileModal(targetUid){
             <div class="row">
               ${avatarMarkup(u.username,u.photoURL,"large")}
               <div>
-                <div class="row" style="gap:7px">
-                  <h2 style="font-size:20px">${esc(u.username)}</h2>
+                <div class="row" style="gap:8px">
+                  <h2 style="font-size:21px">${esc(u.username)}</h2>
                   <span class="pill-tag">${esc(roleLabel)}</span>
                 </div>
                 <div class="small muted" style="margin-top:3px">${u.status==="dnd"?"🔴 Do Not Disturb":"🟢 Online"}</div>
@@ -2205,7 +2244,7 @@ async function openUserProfileModal(targetUid){
             </div>
             <button type="button" class="secondary icon-btn" id="closeProfModal">✕</button>
           </div>
-          <p style="margin:14px 0;padding:12px;background:var(--surface-2);border-radius:9px">${u.bio ? esc(u.bio) : `<span class="muted">No bio set.</span>`}</p>
+          <p style="margin:14px 0;padding:13px;background:var(--surface-2);border-radius:10px">${u.bio ? esc(u.bio) : `<span class="muted">No bio set.</span>`}</p>
           <div class="row" style="justify-content:flex-end;gap:8px">${actionHtml}</div>
         </div>
       </div>`;
@@ -2259,7 +2298,7 @@ async function removeFriend(friendUid, friendName){
 async function renderFriends(){
   const friendIds = profile?.friends || [];
   $("view").innerHTML=`
-    <div style="max-width:760px" class="stack">
+    <div style="max-width:860px" class="stack">
       <div class="card">
         <h3>Find a Classmate</h3>
         <div class="formrow">
@@ -2274,12 +2313,12 @@ async function renderFriends(){
           <h3>Friend Requests (${incomingRequests.length})</h3>
           <div class="stack" style="margin-top:10px">
             ${incomingRequests.map(r=>`
-              <div class="row spread" style="padding:8px 10px;background:var(--surface-2);border-radius:8px">
+              <div class="row spread" style="padding:10px 12px;background:var(--surface-2);border-radius:9px">
                 <div class="row">
                   ${avatarMarkup(r.fromUsername,r.fromPhotoURL)}
                   <strong class="author-link" data-open-prof="${esc(r.fromUid)}">${esc(r.fromUsername)}</strong>
                 </div>
-                <div class="row" style="gap:7px">
+                <div class="row" style="gap:8px">
                   <button type="button" class="xs" data-accept-req="${esc(r.id)}" data-from-uid="${esc(r.fromUid)}">Accept</button>
                   <button type="button" class="secondary xs" data-decline-req="${esc(r.id)}">Decline</button>
                 </div>
@@ -2321,7 +2360,7 @@ async function renderFriends(){
               <div class="small muted">${u.bio?esc(u.bio):"No bio"}</div>
             </div>
           </div>
-          <div class="row" style="gap:7px">
+          <div class="row" style="gap:8px">
             <button type="button" class="secondary xs" id="viewFullProfBtn">Profile</button>
             ${isMe ? "" : alreadyFriend
               ? `<button type="button" class="xs" id="lookupDmBtn">Message</button>`
@@ -2343,7 +2382,7 @@ async function renderFriends(){
     const snaps=await Promise.all(friendIds.map(fid=>getDoc(doc(db,"users",fid))));
     const friends=snaps.filter(s=>s.exists()).map(s=>({uid:s.id,...s.data()}));
     $("friendsListWrap").innerHTML=friends.map(f=>`
-      <div class="row spread" style="padding:8px 10px;background:var(--surface-2);border-radius:8px">
+      <div class="row spread" style="padding:10px 12px;background:var(--surface-2);border-radius:9px">
         <div class="row">
           ${avatarMarkup(f.username,f.photoURL)}
           <div>
@@ -2351,7 +2390,7 @@ async function renderFriends(){
             <div class="small muted">${f.status==="dnd"?"Do Not Disturb":"Online"}</div>
           </div>
         </div>
-        <div class="row" style="gap:7px">
+        <div class="row" style="gap:8px">
           <button type="button" class="xs" data-friend-dm="${esc(f.uid)}">Message</button>
           <button type="button" class="secondary xs" data-friend-prof="${esc(f.uid)}">Profile</button>
         </div>
@@ -2361,7 +2400,7 @@ async function renderFriends(){
   }
 }
 
-/* Discord-Style Settings Popup Modal (Profile, Modern Image Upload, Passwords, Delete Account) */
+/* Discord-Style Settings Popup Modal */
 function openSettingsModal(initialTab = "profile"){
   const changed=profile.lastUsernameChange?.toMillis?.()||0;
   const remaining=Math.max(0,32*60*60*1000-(Date.now()-changed));
@@ -2369,7 +2408,7 @@ function openSettingsModal(initialTab = "profile"){
 
   $("modalRoot").innerHTML=`
     <div class="modal-backdrop" id="settingsBg">
-      <div class="modal" style="width:min(540px,100%)">
+      <div class="modal" style="width:min(560px,100%)">
         <div class="row spread">
           <h2>User Settings</h2>
           <button type="button" class="secondary icon-btn" id="closeSettingsModal">✕</button>
@@ -2381,40 +2420,38 @@ function openSettingsModal(initialTab = "profile"){
           <button type="button" class="stab ${initialTab==="appearance"?"active":""}" data-stab="appearance">Appearance</button>
         </div>
 
-        <!-- Tab 1: Profile & Modern Avatar Upload -->
         <div id="stab-profile" class="stack ${initialTab==="profile"?"":"hidden"}">
           <div class="row" style="gap:14px">
             ${avatarMarkup(profile.username,profile.photoURL,"large")}
             <div style="flex:1">
-              <strong style="font-size:16px">${esc(profile.username)}</strong>
+              <strong style="font-size:17px">${esc(profile.username)}</strong>
               <div class="small muted">${esc(currentUser.email || "Guest account")}</div>
             </div>
           </div>
 
           <div class="upload-dropzone" id="avatarDropzone">
             <input id="pfpFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
-            <div style="font-weight:700;font-size:14px">Click or drop an image to change avatar</div>
+            <div style="font-weight:700;font-size:15px">Click or drop an image to change avatar</div>
             <div class="small muted" style="margin-top:3px">Opens cropper · Auto-compressed under 2 MB</div>
           </div>
-          <div class="row" style="gap:8px">
+          <div class="row" style="gap:9px">
             <button type="button" id="uploadPfp" style="flex:1">Save New Avatar</button>
             <button type="button" class="secondary" id="removePfp" ${profile.photoURL?"":"disabled"}>Remove</button>
           </div>
           <div class="small muted" id="pfpStatus"></div>
 
           <label class="small" style="font-weight:700">Bio
-            <input id="bioInput" maxlength="160" placeholder="About you..." value="${esc(profile.bio||"")}" style="margin-top:4px">
+            <input id="bioInput" maxlength="160" placeholder="About you..." value="${esc(profile.bio||"")}" style="margin-top:5px">
           </label>
           <button type="button" class="secondary" id="saveBio">Save Bio</button>
 
           <label class="small" style="font-weight:700">Username
-            <input id="usernameInput" maxlength="24" value="${esc(profile.username)}" style="margin-top:4px">
+            <input id="usernameInput" maxlength="24" value="${esc(profile.username)}" style="margin-top:5px">
           </label>
           <div class="small muted">${remaining?`Next handle change available in ${Math.ceil(remaining/3600000)}h.`:"You can change your handle now."}</div>
           <button type="button" id="saveUsername" ${remaining?"disabled":""}>Update Username</button>
         </div>
 
-        <!-- Tab 2: Password Set / Reset & Delete Account -->
         <div id="stab-security" class="stack ${initialTab==="security"?"":"hidden"}">
           <div class="card" style="background:var(--surface-2)">
             <h3>${hasPasswordProvider ? "Change Password" : "Set a Password"}</h3>
@@ -2438,7 +2475,6 @@ function openSettingsModal(initialTab = "profile"){
           </div>
         </div>
 
-        <!-- Tab 3: Appearance -->
         <div id="stab-appearance" class="stack ${initialTab==="appearance"?"":"hidden"}">
           <div class="card" style="background:var(--surface-2)">
             <h3>Color Theme</h3>
@@ -2451,7 +2487,6 @@ function openSettingsModal(initialTab = "profile"){
 
   $("settingsBg").onclick=e=>{if(e.target.id==="settingsBg"||e.target.id==="closeSettingsModal")$("modalRoot").innerHTML=""};
 
-  // Switch modal tabs
   document.querySelectorAll("[data-stab]").forEach(btn=>{
     btn.onclick=()=>{
       document.querySelectorAll("[data-stab]").forEach(b=>b.classList.remove("active"));
@@ -2460,7 +2495,6 @@ function openSettingsModal(initialTab = "profile"){
     };
   });
 
-  // Modern Dropzone + Cropper
   const fileInput=$("pfpFile"), dropzone=$("avatarDropzone"), status=$("pfpStatus"), uploadButton=$("uploadPfp");
   selectedPfpFile=null;
 
@@ -2531,7 +2565,6 @@ function openSettingsModal(initialTab = "profile"){
     }catch(e){toast(e.message)}
   };
 
-  // Password Set / Update
   $("setNewPasswordBtn").onclick=async()=>{
     const pw=$("newPasswordInput").value;
     if(pw.length<6)return toast("Password must be at least 6 characters.");
@@ -2544,7 +2577,6 @@ function openSettingsModal(initialTab = "profile"){
     }
   };
 
-  // Password Reset Email
   $("sendResetEmailBtn").onclick=async()=>{
     if(!currentUser.email)return;
     try{
@@ -2553,7 +2585,6 @@ function openSettingsModal(initialTab = "profile"){
     }catch(e){toast("Could not send reset email: "+e.message)}
   };
 
-  // Delete Account
   $("deleteAccountBtn").onclick=async()=>{
     if(!confirm("Are you sure you want to permanently delete your account? This cannot be undone."))return;
     try{
@@ -2572,7 +2603,7 @@ function openSettingsModal(initialTab = "profile"){
   $("modalToggleTheme").onclick=()=>$("themeBtn").click();
 }
 
-/* Avatar Cropper (re-opens Settings Modal when done) */
+/* Avatar Cropper */
 async function openPfpEditor(file){
   let bitmap;
   try{bitmap=await createImageBitmap(file)}
@@ -2580,14 +2611,14 @@ async function openPfpEditor(file){
   const size=512;
   $("modalRoot").innerHTML=`
     <div class="modal-backdrop">
-      <div class="modal" style="width:min(420px,100%)">
+      <div class="modal" style="width:min(440px,100%)">
         <div class="row spread">
           <h2>Crop Avatar</h2>
           <button type="button" class="secondary icon-btn" id="closePfpCrop">✕</button>
         </div>
         <div class="pfp-crop-wrap">
           <canvas id="pfpCropCanvas" width="512" height="512"></canvas>
-          <label class="small" style="width:100%;max-width:280px;font-weight:700">Zoom <input id="pfpZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+          <label class="small" style="width:100%;max-width:290px;font-weight:700">Zoom <input id="pfpZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
         </div>
         <div class="formrow" style="margin-top:14px">
           <button type="button" id="applyPfpCrop">Use Crop</button>
@@ -2634,7 +2665,7 @@ async function openPfpEditor(file){
 async function renderAdmin(){
   if(!isStaff())return renderView("home");
   $("view").innerHTML=`
-    <div style="max-width:680px" class="stack">
+    <div style="max-width:740px" class="stack">
       <div class="card">
         <h3>User Lookup &amp; Moderation</h3>
         <div class="formrow">
