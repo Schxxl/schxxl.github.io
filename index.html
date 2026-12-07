@@ -10,7 +10,7 @@
 [data-theme="light"]{color-scheme:light;--bg:#fff;--panel:#f2f3f5;--panel2:#e3e5e8;--text:#242428;--muted:#62646a;--line:#d8dadd;--accent:#5865f2;--input:#e9eaed;--danger:#d83c3e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{border:0;cursor:pointer;border-radius:7px;padding:10px 14px;background:var(--accent);color:white;font-weight:650}button.secondary{background:var(--input);color:var(--text)}button.danger{background:var(--danger)}button:disabled{opacity:.5;cursor:not-allowed}input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:7px;background:var(--input);color:var(--text);outline:none}input:focus{border-color:var(--accent)}.muted{color:var(--muted)}.small{font-size:12px}.hidden{display:none!important}
 #auth{min-height:100vh;display:grid;place-items:center;padding:20px}.auth-card{width:min(420px,100%);background:var(--panel);padding:28px;border-radius:16px;box-shadow:0 12px 40px #0003}.brand{font-size:30px;font-weight:850;letter-spacing:-1.5px}.brand span{color:var(--accent)}.stack{display:grid;gap:12px}.auth-card h1{margin:8px 0 0}.auth-card p{margin:0 0 12px}.row{display:flex;align-items:center;gap:9px}.spread{justify-content:space-between}.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.error{color:#ff777a;min-height:18px;font-size:13px}
-#app{height:100vh;display:grid;grid-template-columns:72px 230px minmax(0,1fr)}#servers{background:var(--panel2);padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:auto}.server-icon{width:48px;height:48px;border-radius:16px;background:var(--panel);color:var(--text);display:grid;place-items:center;font-weight:800;font-size:18px;padding:0}.server-icon.active{background:var(--accent);color:white;border-radius:14px}.server-icon.add{color:#3ba55d;font-size:25px}.side{background:var(--panel);display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line)}.side-head{padding:17px 15px;border-bottom:1px solid var(--line);font-weight:800}.side-content{padding:12px;overflow:auto;flex:1}.section-label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.6px;margin:12px 6px 7px}.navitem{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:6px;color:var(--muted);cursor:pointer;margin:2px 0}.navitem:hover,.navitem.active{background:var(--input);color:var(--text)}.userbar{border-top:1px solid var(--line);padding:11px;display:flex;align-items:center;gap:9px}.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:white;font-weight:800;flex:none;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;display:block}.avatar.large{width:88px;height:88px;font-size:30px}.usertext{min-width:0;flex:1}.usertext strong{display:block;overflow:hidden;text-overflow:ellipsis}.usertext span{font-size:11px;color:var(--muted)}.main{display:flex;flex-direction:column;min-width:0}.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-weight:750}.content{padding:22px;overflow:auto;flex:1}.welcome{max-width:760px;margin:4vh auto}.welcome h1{font-size:28px;margin:0 0 6px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.card h3{margin:0 0 5px}.formrow{display:flex;gap:8px;margin:10px 0}.formrow>*{flex:1;min-width:0}.channel-list .navitem{padding-left:12px}.message-list{display:flex;flex-direction:column;gap:12px;max-width:900px}.message{display:flex;gap:10px}.message-body{min-width:0}.message-body strong{margin-right:8px}.composer{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}.composer input{flex:1}.pill{font-size:11px;padding:3px 7px;border-radius:20px;background:#5865f233;color:var(--accent)}.modal-backdrop{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px;z-index:5}.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(480px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 14px}.modal .stack{margin-top:12px}.server-card{display:flex;align-items:center;gap:12px}.server-card .avatar{border-radius:12px}.toast{position:fixed;bottom:18px;right:18px;background:var(--panel2);border:1px solid var(--line);padding:12px 16px;border-radius:9px;z-index:10;max-width:90vw}
+#app{height:100vh;display:grid;grid-template-columns:72px 230px minmax(0,1fr)}#servers{background:var(--panel2);padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:auto}.server-icon{width:48px;height:48px;border-radius:16px;background:var(--panel);color:var(--text);display:grid;place-items:center;font-weight:800;font-size:18px;padding:0}.server-icon.active{background:var(--accent);color:white;border-radius:14px}.server-icon.add{color:#3ba55d;font-size:25px}.side{background:var(--panel);display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line)}.side-head{padding:17px 15px;border-bottom:1px solid var(--line);font-weight:800}.side-content{padding:12px;overflow:auto;flex:1}select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:7px;background:var(--input);color:var(--text);font:inherit;outline:none}select:focus{border-color:var(--accent)}.section-label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.6px;margin:12px 6px 7px}.navitem{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:6px;color:var(--muted);cursor:pointer;margin:2px 0}.navitem:hover,.navitem.active{background:var(--input);color:var(--text)}.userbar{border-top:1px solid var(--line);padding:11px;display:flex;align-items:center;gap:9px}.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:white;font-weight:800;flex:none;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;display:block}.avatar.large{width:88px;height:88px;font-size:30px}.usertext{min-width:0;flex:1}.usertext strong{display:block;overflow:hidden;text-overflow:ellipsis}.usertext span{font-size:11px;color:var(--muted)}.main{display:flex;flex-direction:column;min-width:0}.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-weight:750}.content{padding:22px;overflow:auto;flex:1}.welcome{max-width:760px;margin:4vh auto}.welcome h1{font-size:28px;margin:0 0 6px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.card h3{margin:0 0 5px}.formrow{display:flex;gap:8px;margin:10px 0}.formrow>*{flex:1;min-width:0}.channel-list .navitem{padding-left:12px}.message-list{display:flex;flex-direction:column;gap:12px;max-width:900px}.message{display:flex;gap:10px}.message-body{min-width:0}.message-body strong{margin-right:8px}.composer{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}.composer input{flex:1}.pill{font-size:11px;padding:3px 7px;border-radius:20px;background:#5865f233;color:var(--accent)}.modal-backdrop{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px;z-index:5}.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(480px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 14px}.modal .stack{margin-top:12px}.server-card{display:flex;align-items:center;gap:12px}.server-card .avatar{border-radius:12px}.toast{position:fixed;bottom:18px;right:18px;background:var(--panel2);border:1px solid var(--line);padding:12px 16px;border-radius:9px;z-index:10;max-width:90vw}
 @media(max-width:700px){#app{grid-template-columns:58px minmax(0,1fr)}.side{display:none}#app.show-side{grid-template-columns:58px 190px minmax(0,1fr)}#app.show-side .side{display:flex}.content{padding:15px}.topbar{padding:0 12px}.composer{padding:10px}}
 
 .pfp-crop-wrap{display:grid;justify-items:center;gap:12px;margin-top:12px}
@@ -41,7 +41,7 @@
    <div class="navitem active" data-view="home">⌂ <span>Home</span></div>
    <div class="navitem" data-view="discover">⌕ <span>Discover servers</span></div>
    <div class="navitem" data-view="dms">✉ <span>Direct messages</span></div>
-   <div class="section-label">YOUR CLASSROOMS</div><div id="myServers" class="channel-list"></div>
+   <div class="section-label">YOUR CLASSROOMS</div><div id="myServers" class="channel-list"></div><div id="channelPickerWrap" class="hidden"><div class="section-label">PERIODS &amp; CHANNELS</div><select id="channelPicker" aria-label="Switch period or channel"></select><button type="button" class="secondary" id="addChannelSidebar" style="width:100%;margin-top:8px">+ Add channel</button></div>
    <div class="section-label">ACCOUNT</div>
    <div class="navitem" data-view="settings">⚙ <span>Settings</span></div>
    <div id="ownerNav" class="navitem hidden" data-view="admin">♜ <span>Platform administration</span></div>
@@ -202,18 +202,25 @@ function listenServers(){
  stopServers=onSnapshot(q,s=>{const servers=s.docs.map(d=>({id:d.id,...d.data()}));$("myServers").innerHTML=servers.map(x=>`<div class="navitem" data-server="${x.id}">▦ <span>${esc(x.name)}</span></div>`).join("");$("serverIcons").innerHTML=servers.map(x=>`<button class="server-icon" data-server="${x.id}" title="${esc(x.name)}">${esc(x.name.slice(0,1).toUpperCase())}</button>`).join("");document.querySelectorAll("[data-server]").forEach(el=>el.onclick=()=>openServer(el.dataset.server));});
 }
 function renderView(view){
- activeView=view;activeServer=null;activeChannel=null;if(stopMessages){stopMessages();stopMessages=null}
- $("composer").classList.add("hidden");$("pageTitle").textContent=({home:"Home",discover:"Discover servers",dms:"Direct messages",settings:"Settings",admin:"Platform administration"})[view]||view;
- document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===view));
- if(view==="home")$("view").innerHTML=`<div class="welcome"><h1>Welcome to Schxxl, ${esc(profile.username)}!</h1><p class="muted">Your school. Your conversations.</p><div class="cards"><div class="card"><h3>Discover classrooms</h3><p class="muted">Find public classroom spaces shared by their creators.</p><button id="goDiscover">Discover servers</button></div><div class="card"><h3>Create a classroom</h3><p class="muted">Set up a server with eight periods and a general chat.</p><button id="goCreate">Create server</button></div><div class="card"><h3>Your account</h3><p class="muted">Your username is ${esc(profile.username)}.</p><button class="secondary" id="goSettings">Open settings</button></div></div></div>`;
- else if(view==="discover")renderDiscover();
- else if(view==="settings")renderSettings();
- else if(view==="admin")renderAdmin();
- else if(view==="dms")$("view").innerHTML=`<h2>Direct messages</h2><p class="muted">DMs and group chats are planned for the next build. For safety, we'll add user search, message requests, blocking, and reporting together.</p>`;
- $("goDiscover")?.addEventListener("click",()=>renderView("discover"));$("goCreate")?.addEventListener("click",createServerModal);$("goSettings")?.addEventListener("click",()=>renderView("settings"));
+  activeView=view;activeServer=null;activeChannel=null;
+  if(stopMessages){stopMessages();stopMessages=null}
+  $("composer").classList.add("hidden");
+  $("channelPickerWrap").classList.add("hidden");
+  $("sideTitle").textContent="Schxxl";
+  $("pageTitle").textContent=({home:"Home",discover:"Discover servers",dms:"Direct messages",settings:"Settings",admin:"Platform administration"})[view]||view;
+  document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===view));
+  if(view==="home")$("view").innerHTML=`<div class="welcome"><h1>Welcome to Schxxl, ${esc(profile.username)}!</h1><p class="muted">Your school. Your conversations.</p><div class="cards"><div class="card"><h3>Discover classrooms</h3><p class="muted">Find public classroom spaces shared by their creators.</p><button id="goDiscover">Discover servers</button></div><div class="card"><h3>Create a classroom</h3><p class="muted">Set up a server with eight periods and a general chat.</p><button id="goCreate">Create server</button></div><div class="card"><h3>Your account</h3><p class="muted">Your username is ${esc(profile.username)}.</p><button class="secondary" id="goSettings">Open settings</button></div></div></div>`;
+  else if(view==="discover")renderDiscover();
+  else if(view==="settings")renderSettings();
+  else if(view==="admin")renderAdmin();
+  else if(view==="dms")$("view").innerHTML=`<h2>Direct messages</h2><p class="muted">DMs and group chats are planned for the next build. For safety, we'll add user search, message requests, blocking, and reporting together.</p>`;
+  $("goDiscover")?.addEventListener("click",()=>renderView("discover"));
+  $("goCreate")?.addEventListener("click",createServerModal);
+  $("goSettings")?.addEventListener("click",()=>renderView("settings"));
 }
 document.querySelectorAll("[data-view]").forEach(x=>x.onclick=()=>renderView(x.dataset.view));
-$("homeServer").onclick=()=>renderView("home");$("createServerIcon").onclick=createServerModal;
+$("homeServer").onclick=()=>renderView("home");
+$("createServerIcon").onclick=createServerModal;
 
 async function renderDiscover(){
  $("view").innerHTML=`<h2>Discover servers</h2><p class="muted">Find public classrooms. Only join spaces you recognize and are allowed to use.</p><div class="formrow"><input id="discoverSearch" placeholder="Search classroom names or teacher names..."><button id="searchServers">Search</button></div><div id="discoverResults" class="stack"></div>`;
@@ -226,23 +233,54 @@ function createServerModal(){
  $("closeModal").onclick=()=>$("modalRoot").innerHTML="";$("confirmCreate").onclick=async()=>{const name=$("newServerName").value.trim();if(!name)return toast("Enter a classroom name.");try{const server=await addDoc(collection(db,"servers"),{name,teacherName:$("teacherName").value.trim(),ownerId:currentUser.uid,memberIds:[currentUser.uid],discoverable:$("discoverable").checked,createdAt:serverTimestamp()});const names=[...Array(8)].map((_,i)=>"Period "+(i+1)).concat("General Chat");for(let i=0;i<names.length;i++)await setDoc(doc(db,"servers",server.id,"channels","ch"+(i+1)),{name:names[i],position:i,createdAt:serverTimestamp()});$("modalRoot").innerHTML="";toast("Classroom created.");openServer(server.id)}catch(e){toast("Could not create classroom: "+e.message)}};
 }
 async function openServer(id){
- activeServer=id;if(stopMessages){stopMessages();stopMessages=null}
- const snap=await getDoc(doc(db,"servers",id));if(!snap.exists())return toast("Classroom not found.");const s=snap.data();if(!s.memberIds?.includes(currentUser.uid))return toast("Join this classroom first.");
- const ch=await getDocs(query(collection(db,"servers",id,"channels"),orderBy("position")));const channels=ch.docs.map(d=>({id:d.id,...d.data()}));
- $("sideTitle").textContent=s.name;$("pageTitle").textContent=s.name;$("view").innerHTML=`<div class="section-label">CHANNELS</div><div id="channelNav" class="channel-list">${channels.map(c=>`<div class="navitem" data-channel="${c.id}"># <span>${esc(c.name)}</span></div>`).join("")}</div>${s.ownerId===currentUser.uid||isStaff()?`<button class="secondary" id="addChannel">+ Add channel</button>`:""}`;
- document.querySelectorAll("[data-channel]").forEach(el=>el.onclick=()=>openChannel(id,el.dataset.channel,channels.find(c=>c.id===el.dataset.channel)?.name));
- $("addChannel")?.addEventListener("click",()=>addChannelModal(id,channels.length));
- if(channels[0])openChannel(id,channels[0].id,channels[0].name);
+  activeServer=id;
+  if(stopMessages){stopMessages();stopMessages=null}
+  $("composer").classList.add("hidden");
+  const snap=await getDoc(doc(db,"servers",id));
+  if(!snap.exists())return toast("Classroom not found.");
+  const server=snap.data();
+  if(!server.memberIds?.includes(currentUser.uid))return toast("Join this classroom first.");
+
+  const channelSnap=await getDocs(query(
+    collection(db,"servers",id,"channels"),
+    orderBy("position")
+  ));
+  const channels=channelSnap.docs.map(d=>({id:d.id,...d.data()}));
+
+  $("sideTitle").textContent=server.name;
+  $("pageTitle").textContent=server.name;
+  $("channelPicker").innerHTML=channels.map(c=>
+    `<option value="${esc(c.id)}">${esc(c.name)}</option>`
+  ).join("");
+  $("channelPickerWrap").classList.remove("hidden");
+
+  $("channelPicker").onchange=()=>{
+    const selected=channels.find(c=>c.id===$("channelPicker").value);
+    if(selected)openChannel(id,selected.id,selected.name);
+  };
+
+  $("addChannelSidebar").classList.toggle("hidden",
+    !(server.ownerId===currentUser.uid||isStaff()));
+  $("addChannelSidebar").onclick=()=>addChannelModal(id,channels.length);
+
+  if(channels.length){
+    $("channelPicker").value=channels[0].id;
+    openChannel(id,channels[0].id,channels[0].name);
+  }else{
+    $("view").innerHTML='<p class="muted">This classroom has no channels yet.</p>';
+  }
 }
 function addChannelModal(serverId,position){
  $("modalRoot").innerHTML=`<div class="modal-backdrop"><div class="modal"><h2>Add channel</h2><input id="channelName" maxlength="40" placeholder="Channel name"><div class="formrow"><button id="saveChannel">Add channel</button><button class="secondary" id="cancelChannel">Cancel</button></div></div></div>`;
  $("cancelChannel").onclick=()=>$("modalRoot").innerHTML="";$("saveChannel").onclick=async()=>{const name=$("channelName").value.trim();if(!name)return;try{const snap=await getDoc(doc(db,"servers",serverId));if(snap.data()?.ownerId!==currentUser.uid&&!isStaff())throw Error("Only classroom owners or moderators can add channels.");await addDoc(collection(db,"servers",serverId,"channels"),{name,position,createdAt:serverTimestamp()});$("modalRoot").innerHTML="";openServer(serverId)}catch(e){toast(e.message)}};
 }
 function openChannel(serverId,channelId,name){
- activeChannel=channelId;$("pageTitle").textContent="# "+name;$("composer").classList.remove("hidden");$("messageInput").placeholder="Message #"+name;
+ activeServer=serverId;
+ activeChannel=channelId;
+ if($("channelPicker") && $("channelPicker").value!==channelId)$("channelPicker").value=channelId;$("pageTitle").textContent="# "+name;$("composer").classList.remove("hidden");$("messageInput").placeholder="Message #"+name;
  document.querySelectorAll("[data-channel]").forEach(x=>x.classList.toggle("active",x.dataset.channel===channelId));
  const q=query(collection(db,"servers",serverId,"channels",channelId,"messages"),orderBy("createdAt"),limit(100));
- if(stopMessages)stopMessages();stopMessages=onSnapshot(q,s=>{$("view").innerHTML=`<div class="message-list" id="messages">${s.docs.map(d=>{const m=d.data();return `<div class="message">${avatarMarkup(m.username,m.photoURL)}<div class="message-body"><strong>${esc(m.username||"Member")}</strong><span class="small muted">${m.createdAt?.toDate?.().toLocaleString?.()||""}</span><div>${esc(m.text)}</div></div></div>`}).join("")}</div>`;const box=$("messages");if(box)box.scrollTop=box.scrollHeight;});
+ if(stopMessages)stopMessages();stopMessages=onSnapshot(q,s=>{if(activeServer!==serverId||activeChannel!==channelId)return;$("view").innerHTML=`<div class="message-list" id="messages">${s.docs.map(d=>{const m=d.data();return `<div class="message">${avatarMarkup(m.username,m.photoURL)}<div class="message-body"><strong>${esc(m.username||"Member")}</strong><span class="small muted">${m.createdAt?.toDate?.().toLocaleString?.()||""}</span><div>${esc(m.text)}</div></div></div>`}).join("")}</div>`;const box=$("messages");if(box)box.scrollTop=box.scrollHeight;});
 }
 $("composer").onsubmit=async e=>{e.preventDefault();const text=$("messageInput").value.trim();if(!text||!activeServer||!activeChannel)return;if(profile.timeoutUntil?.toMillis&&profile.timeoutUntil.toMillis()>Date.now())return toast("You are timed out and cannot send messages yet.");try{await addDoc(collection(db,"servers",activeServer,"channels",activeChannel,"messages"),{uid:currentUser.uid,username:profile.username,photoURL:profile.photoURL||null,text,createdAt:serverTimestamp()});$("messageInput").value=""}catch(e){toast("Message not sent: "+e.message)}};
 
