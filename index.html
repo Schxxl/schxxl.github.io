@@ -23,6 +23,7 @@
   --accent-soft:rgba(225,29,72,.14);
   --accent-glow:rgba(225,29,72,.28);
   --danger:#ef4444;
+  --ok:#22c55e;
   --shadow:0 16px 40px rgba(0,0,0,.45);
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -40,6 +41,7 @@
   --accent-soft:rgba(220,38,38,.1);
   --accent-glow:rgba(220,38,38,.22);
   --danger:#dc2626;
+  --ok:#16a34a;
   --shadow:0 14px 34px rgba(25,22,23,.08);
 }
 
@@ -54,7 +56,6 @@ body{
   transition:background .25s var(--ease),color .25s var(--ease);
 }
 
-/* Keyframes */
 @keyframes fadeSlideUp{
   from{opacity:0;transform:translateY(10px)}
   to{opacity:1;transform:translateY(0)}
@@ -68,8 +69,8 @@ body{
   to{opacity:1}
 }
 @keyframes msgIn{
-  from{opacity:0;transform:translateX(-8px)}
-  to{opacity:1;transform:translateX(0)}
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
 }
 @keyframes pulseDot{
   0%,100%{transform:scale(1);opacity:1}
@@ -78,7 +79,6 @@ body{
 
 button,input,select{font:inherit}
 
-/* Crimson Tactile Buttons */
 button{
   border:1px solid transparent;
   cursor:pointer;
@@ -121,6 +121,11 @@ button.danger{
 button.icon-btn{
   padding:8px 10px;
   border-radius:8px;
+}
+button.xs{
+  padding:4px 9px;
+  font-size:12px;
+  border-radius:6px;
 }
 button:disabled{opacity:.48;cursor:not-allowed;transform:none}
 
@@ -200,7 +205,7 @@ input:focus,select:focus{
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
 .error{color:#f87171;min-height:18px;font-size:13px;font-weight:500}
 
-/* App Shell — Top Bar + 2-Column Academic Layout */
+/* App Shell */
 #app{
   height:100vh;
   display:flex;
@@ -249,7 +254,6 @@ input:focus,select:focus{
 }
 .brand-word span{color:var(--accent)}
 
-/* Horizontal Classroom Strip */
 .room-strip{
   display:flex;
   align-items:center;
@@ -271,7 +275,6 @@ input:focus,select:focus{
   font-size:13.5px;
   font-weight:600;
   white-space:nowrap;
-  position:relative;
 }
 .room-tab:hover{
   background:var(--surface-2);
@@ -312,7 +315,6 @@ input:focus,select:focus{
 }
 .user-chip:hover{border-color:var(--accent);background:var(--surface-3)}
 
-/* Workspace Body */
 .workspace{
   flex:1;
   display:grid;
@@ -375,6 +377,15 @@ input:focus,select:focus{
   font-size:11px;
   color:var(--accent);
 }
+.badge-pill{
+  font-family:"JetBrains Mono",monospace;
+  font-size:11px;
+  padding:1px 7px;
+  border-radius:99px;
+  background:var(--accent);
+  color:#fff;
+  font-weight:700;
+}
 
 .roster-footer{
   border-top:1px solid var(--line);
@@ -394,11 +405,10 @@ input:focus,select:focus{
 }
 .status-dot{
   width:8px;height:8px;border-radius:50%;
-  background:#22c55e;
+  background:var(--ok);
   animation:pulseDot 2.4s infinite ease-in-out;
 }
 
-/* Main Content Stage */
 .main{
   display:flex;
   flex-direction:column;
@@ -413,6 +423,7 @@ input:focus,select:focus{
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:12px;
   padding:0 24px;
   flex:none;
 }
@@ -423,6 +434,12 @@ input:focus,select:focus{
   font-weight:800;
   font-size:16px;
   letter-spacing:-.01em;
+  min-width:0;
+}
+.stage-title span:last-child{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 .period-badge{
   font-family:"JetBrains Mono",monospace;
@@ -431,18 +448,18 @@ input:focus,select:focus{
   border-radius:6px;
   background:var(--accent);
   color:#fff;
+  flex:none;
 }
 
 .content{
-  padding:26px 28px;
+  padding:24px 28px;
   overflow-y:auto;
   flex:1;
 }
 .view-animate{
-  animation:fadeSlideUp .28s var(--ease);
+  animation:fadeSlideUp .26s var(--ease);
 }
 
-/* Home / Hallway View */
 .hallway{max-width:860px;margin:0 auto}
 .hero-banner{
   background:var(--surface);
@@ -474,23 +491,17 @@ input:focus,select:focus{
   border-radius:12px;
   padding:18px;
   transition:transform .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease);
-  animation:fadeSlideUp .32s var(--ease) backwards;
 }
-.card:nth-child(2){animation-delay:.05s}
-.card:nth-child(3){animation-delay:.1s}
 .card:hover{
-  transform:translateY(-2px);
   border-color:rgba(225,29,72,.45);
-  box-shadow:var(--shadow);
 }
 .card h3{margin:0 0 6px;font-size:16px}
 
-.formrow{display:flex;gap:9px;margin:12px 0}
+.formrow{display:flex;gap:9px;margin:12px 0;align-items:center}
 .formrow>*{flex:1;min-width:0}
 
-/* Avatars */
 .avatar{
-  width:34px;height:34px;
+  width:36px;height:36px;
   border-radius:9px;
   background:var(--accent);
   display:grid;place-items:center;
@@ -501,7 +512,7 @@ input:focus,select:focus{
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar.large{width:84px;height:84px;font-size:28px;border-radius:16px}
 
-/* Messages — Notebook Bulletin Style */
+/* Messages */
 .message-list{
   display:flex;
   flex-direction:column;
@@ -515,36 +526,133 @@ input:focus,select:focus{
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:11px;
-  animation:msgIn .22s var(--ease);
+  animation:msgIn .2s var(--ease);
   transition:border-color .16s var(--ease);
+  position:relative;
 }
 .message:hover{border-color:var(--surface-3)}
 .message-body{min-width:0;flex:1}
-.message-meta{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
+.message-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.author-link{
+  font-weight:700;
+  cursor:pointer;
+  transition:color .15s var(--ease);
+}
+.author-link:hover{color:var(--accent);text-decoration:underline}
 .message-text{word-wrap:break-word;white-space:pre-wrap;line-height:1.48}
+.msg-actions{
+  opacity:0;
+  transition:opacity .15s var(--ease);
+}
+.message:hover .msg-actions,
+.message:focus-within .msg-actions{opacity:1}
+@media(hover:none){.msg-actions{opacity:1}}
 
-/* Composer */
-.composer{
-  display:flex;
-  gap:10px;
-  padding:14px 24px;
+.msg-image-wrap{
+  margin-top:8px;
+  display:inline-block;
+  max-width:min(420px,100%);
+}
+.msg-image{
+  display:block;
+  max-width:100%;
+  max-height:340px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  cursor:zoom-in;
+  background:var(--surface-2);
+}
+.msg-expiry{
+  margin-top:4px;
+  font-family:"JetBrains Mono",monospace;
+  font-size:11px;
+  color:var(--muted);
+}
+.expired-box{
+  margin-top:8px;
+  padding:9px 12px;
+  border-radius:8px;
+  border:1px dashed var(--line);
+  background:var(--surface-2);
+  color:var(--muted);
+  font-size:12.5px;
+  display:inline-block;
+}
+
+/* Composer + Pending Image Preview */
+.composer-wrap{
   background:var(--surface);
   border-top:1px solid var(--line);
+  padding:12px 24px 14px;
   flex:none;
 }
-.composer input{flex:1}
+.pending-image-bar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 12px;
+  margin-bottom:10px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  border-radius:9px;
+  animation:fadeSlideUp .18s var(--ease);
+}
+.pending-image-bar img{
+  width:46px;height:46px;
+  object-fit:cover;
+  border-radius:6px;
+  border:1px solid var(--line);
+}
+.composer{
+  display:flex;
+  gap:9px;
+  align-items:center;
+}
+.composer input[type="text"],
+.composer input:not([type]){flex:1}
 
-/* Server Cards in Directory */
 .server-card{
   display:flex;
   align-items:center;
   gap:14px;
 }
 
+/* Profile Card in Modal */
+.profile-banner{
+  height:68px;
+  margin:-22px -22px 0;
+  background:linear-gradient(120deg, var(--accent), #7f1d1d);
+  border-radius:11px 11px 0 0;
+}
+.profile-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:-36px;
+  margin-bottom:14px;
+}
+.profile-avatar-ring{
+  padding:4px;
+  background:var(--surface);
+  border-radius:20px;
+  display:inline-block;
+}
+.role-tag{
+  font-family:"JetBrains Mono",monospace;
+  font-size:11px;
+  padding:3px 8px;
+  border-radius:6px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:700;
+}
+
 /* Modals & Toasts */
 .modal-backdrop{
   position:fixed;inset:0;
-  background:rgba(0,0,0,.68);
+  background:rgba(0,0,0,.72);
   backdrop-filter:blur(4px);
   display:grid;place-items:center;
   padding:18px;z-index:20;
@@ -580,7 +688,6 @@ input:focus,select:focus{
   animation:popIn .22s var(--ease);
 }
 
-/* PFP Cropper */
 .pfp-crop-wrap{display:grid;justify-items:center;gap:12px;margin-top:12px}
 #pfpCropCanvas{
   width:min(300px,70vw);
@@ -596,7 +703,6 @@ input:focus,select:focus{
 .pfp-zoom{width:100%;max-width:300px}
 .pfp-crop-hint{max-width:330px;text-align:center}
 
-/* Responsive Mobile Drawer */
 .mobile-toggle{display:none}
 @media(max-width:780px){
   .mobile-toggle{display:inline-flex}
@@ -613,7 +719,7 @@ input:focus,select:focus{
   .workspace.drawer-open .roster-side{transform:translateX(0)}
   .content{padding:16px}
   .stage-header{padding:0 14px}
-  .composer{padding:10px 14px}
+  .composer-wrap{padding:10px 14px}
   .topbar-nav{padding:0 12px;gap:8px}
 }
 </style>
@@ -654,6 +760,7 @@ input:focus,select:focus{
     <nav class="room-strip" id="roomStrip" aria-label="Your classrooms">
       <button type="button" class="room-tab active" data-view="home">Hallway</button>
       <button type="button" class="room-tab" data-view="discover">Directory</button>
+      <button type="button" class="room-tab" data-view="friends">Friends</button>
       <div id="serverTabs" style="display:contents"></div>
       <button type="button" class="room-tab new-room" id="createServerIcon">+ New Room</button>
     </nav>
@@ -673,7 +780,7 @@ input:focus,select:focus{
         <div class="section-label"><span>Navigation</span></div>
         <div class="navitem active" data-view="home"><span>Hallway</span><span class="tag">HOME</span></div>
         <div class="navitem" data-view="discover"><span>Room Directory</span><span class="tag">FIND</span></div>
-        <div class="navitem" data-view="dms"><span>Direct Notes</span><span class="tag">SOON</span></div>
+        <div class="navitem" data-view="friends"><span>People &amp; Friends</span><span id="friendReqBadge" class="badge-pill hidden">0</span></div>
 
         <div id="channelListWrap" class="hidden">
           <div class="section-label">
@@ -692,7 +799,7 @@ input:focus,select:focus{
       </div>
 
       <div class="roster-footer">
-        <div class="status-pill"><span class="status-dot"></span><span id="myRole">Member</span></div>
+        <div class="status-pill"><span class="status-dot"></span><span id="myRole">Student</span></div>
         <button type="button" class="secondary icon-btn" id="logoutBtn" title="Sign out" style="padding:6px 10px;font-size:12px">Sign out</button>
       </div>
     </aside>
@@ -703,15 +810,31 @@ input:focus,select:focus{
           <span class="period-badge" id="stageBadge">HALLWAY</span>
           <span id="pageTitle">Hallway</span>
         </div>
-        <span class="mono muted" id="statusText">LIVE</span>
+        <div class="row" style="gap:8px;flex:none">
+          <button type="button" class="danger xs hidden" id="deleteServerBtn" title="Owner: Delete this entire classroom">Delete room</button>
+          <span class="mono muted" id="statusText">LIVE</span>
+        </div>
       </header>
 
       <div class="content" id="view"></div>
 
-      <form class="composer hidden" id="composer">
-        <input id="messageInput" maxlength="2000" placeholder="Write a message to the class...">
-        <button type="submit">Post</button>
-      </form>
+      <div class="composer-wrap hidden" id="composerWrap">
+        <div class="pending-image-bar hidden" id="pendingImageBar">
+          <img id="pendingImageThumb" alt="Selected upload preview">
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700;font-size:13px" id="pendingImageName">image.webp</div>
+            <div class="small muted">Uploads to Cloudinary · Automatically expires after 3 days</div>
+          </div>
+          <button type="button" class="secondary xs" id="clearPendingImage">Remove</button>
+        </div>
+
+        <form class="composer" id="composer">
+          <input type="file" id="chatImageInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
+          <button type="button" class="secondary icon-btn" id="attachImageBtn" title="Attach an image (auto-deletes after 3 days)">+ Image</button>
+          <input id="messageInput" maxlength="2000" placeholder="Write a message to the class...">
+          <button type="submit" id="sendMsgBtn">Post</button>
+        </form>
+      </div>
     </main>
   </div>
 </section>
@@ -722,7 +845,7 @@ input:focus,select:focus{
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signInAnonymously, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp, Timestamp, runTransaction, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp, Timestamp, runTransaction, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB_JkzcXsBxDPrpZd7zoVkiww6P-tVfvpE",
@@ -740,25 +863,28 @@ const CLOUDINARY_CLOUD_NAME = "rcw48pzs";
 const CLOUDINARY_UPLOAD_PRESET = "rcw48pzs";
 const PFP_MAX_BYTES = 2 * 1024 * 1024;
 const PFP_MAX_DIMENSION = 512;
+const CHAT_IMG_MAX_BYTES = 4 * 1024 * 1024;
+const CHAT_IMG_MAX_DIMENSION = 1440;
+const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
 
-async function compressPfp(file) {
+async function compressImage(file, maxDimension = PFP_MAX_DIMENSION, maxBytes = PFP_MAX_BYTES, outName = "schxxl-upload.webp") {
   if (!file || !file.type.startsWith("image/")) throw new Error("Choose an image file.");
-  if (file.size > 20 * 1024 * 1024) throw new Error("That image is too large to process (20 MB maximum before compression).");
+  if (file.size > 20 * 1024 * 1024) throw new Error("Image is too large to process (20 MB max).");
 
   let bitmap;
   try {
     bitmap = await createImageBitmap(file);
   } catch {
-    throw new Error("This image could not be opened. Try a JPG, PNG, or WebP image.");
+    throw new Error("Could not open that image. Try JPG, PNG, or WebP.");
   }
 
   try {
-    const scale = Math.min(1, PFP_MAX_DIMENSION / Math.max(bitmap.width, bitmap.height));
+    const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
     let width = Math.max(1, Math.round(bitmap.width * scale));
     let height = Math.max(1, Math.round(bitmap.height * scale));
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("Your browser could not prepare this image.");
+    if (!ctx) throw new Error("Browser could not prepare image.");
 
     for (let attempt = 0; attempt < 9; attempt++) {
       canvas.width = width;
@@ -766,21 +892,36 @@ async function compressPfp(file) {
       ctx.clearRect(0, 0, width, height);
       ctx.drawImage(bitmap, 0, 0, width, height);
 
-      const quality = Math.max(0.42, 0.86 - attempt * 0.055);
+      const quality = Math.max(0.45, 0.88 - attempt * 0.055);
       const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", quality));
-      if (!blob) throw new Error("Image compression failed in this browser.");
-      if (blob.type !== "image/webp") throw new Error("Your browser does not support WebP image compression.");
+      if (!blob) throw new Error("Image compression failed.");
 
-      if (blob.size <= PFP_MAX_BYTES) {
-        return new File([blob], "schxxl-profile.webp", { type: "image/webp" });
+      if (blob.size <= maxBytes) {
+        return new File([blob], outName, { type: "image/webp" });
       }
-      width = Math.max(96, Math.round(width * 0.82));
-      height = Math.max(96, Math.round(height * 0.82));
+      width = Math.max(160, Math.round(width * 0.82));
+      height = Math.max(160, Math.round(height * 0.82));
     }
-    throw new Error("This image couldn't be compressed below 2 MB. Please choose another image.");
+    throw new Error("Could not compress image under limit. Pick a smaller file.");
   } finally {
     bitmap.close?.();
   }
+}
+
+async function uploadToCloudinary(file, tags = "") {
+  const body = new FormData();
+  body.append("file", file);
+  body.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  if (tags) body.append("tags", tags);
+
+  const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+    method: "POST",
+    body
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error?.message || `Cloudinary error (${response.status})`);
+  if (!result.secure_url) throw new Error("Cloudinary did not return an image URL.");
+  return result;
 }
 
 function avatarMarkup(username, photoURL, extraClass = "") {
@@ -789,8 +930,11 @@ function avatarMarkup(username, photoURL, extraClass = "") {
 }
 
 const $ = id => document.getElementById(id);
-let currentUser=null, profile=null, activeServer=null, activeChannel=null, stopMessages=null, stopServers=null, activeView="home";
-let selectedPfpFile=null;
+let currentUser = null, profile = null, activeServer = null, activeChannel = null;
+let stopMessages = null, stopServers = null, stopFriendReqs = null, activeView = "home";
+let selectedPfpFile = null;
+let pendingChatImageFile = null, pendingChatImagePreviewUrl = null;
+let incomingRequests = [];
 
 const adjectives=["Pancake","Velvet","Cloudy","Pixel","Cosmic","Mango","Sunny","Waffle","Misty","Clever","Bouncy","Golden","Pepper","Marble","Sleepy","Turbo","Lucky","Fuzzy","Lunar","Jolly"];
 const nouns=["Yellow","Tiger","Penguin","Mango","Comet","Panda","Waffle","Otter","Falcon","Cookie","Clover","Koala","Planet","Biscuit","Fox","Daisy","Rocket","Badger","Peach","Turtle"];
@@ -798,8 +942,8 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const makeUsername=()=>pick(adjectives)+pick(nouns)+String(Math.floor(Math.random()*90+10));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>{$("toastRoot").innerHTML=`<div class="toast">${esc(m)}</div>`;setTimeout(()=>$("toastRoot").innerHTML="",3200)};
-const owner=()=>!!currentUser && currentUser.uid===OWNER_UID && OWNER_UID!=="PASTE_YOUR_FIREBASE_AUTH_UID_HERE";
-const isStaff=()=>owner()||profile?.role==="moderator";
+const isOwner=()=>!!currentUser && currentUser.uid===OWNER_UID && OWNER_UID!=="PASTE_YOUR_FIREBASE_AUTH_UID_HERE";
+const isStaff=()=>isOwner()||profile?.role==="moderator";
 const setError=m=>$("authError").textContent=m;
 
 function animateStage(){
@@ -831,7 +975,20 @@ async function ensureProfile(user){
     const nameRef=doc(db,"usernames",lower), nameSnap=await tx.get(nameRef);
     if(nameSnap.exists()) throw new Error("Username collision. Please sign out and sign in again.");
     tx.set(nameRef,{uid:user.uid,createdAt:serverTimestamp()});
-    tx.set(ref,{uid:user.uid,username,usernameLower:lower,createdAt:serverTimestamp(),lastUsernameChange:null,photoURL:null,role:"member",banned:false,timeoutUntil:null,anonymous:user.isAnonymous});
+    tx.set(ref,{
+      uid:user.uid,
+      username,
+      usernameLower:lower,
+      createdAt:serverTimestamp(),
+      lastUsernameChange:null,
+      photoURL:null,
+      bio:"",
+      friends:[],
+      role:"member",
+      banned:false,
+      timeoutUntil:null,
+      anonymous:user.isAnonymous
+    });
   });
   profile=(await getDoc(ref)).data();
 }
@@ -847,9 +1004,10 @@ function showApp(){
       ? `<img src="${esc(profile.photoURL)}" alt="" referrerpolicy="no-referrer">`
       : esc((profile?.username||"?")[0].toUpperCase());
   }
-  $("myRole").textContent=owner()?"Platform owner":profile?.role==="moderator"?"Moderator":"Student";
+  $("myRole").textContent=isOwner()?"Platform owner":profile?.role==="moderator"?"Moderator":"Student";
   $("ownerNav").classList.toggle("hidden",!isStaff());
   listenServers();
+  listenFriendRequests();
   renderView("home");
 }
 
@@ -892,13 +1050,65 @@ function listenServers(){
   });
 }
 
+function listenFriendRequests(){
+  if(stopFriendReqs)stopFriendReqs();
+  const q=query(collection(db,"friendRequests"),where("toUid","==",currentUser.uid),where("status","==","pending"));
+  stopFriendReqs=onSnapshot(q,s=>{
+    incomingRequests=s.docs.map(d=>({id:d.id,...d.data()}));
+    const badge=$("friendReqBadge");
+    if(badge){
+      badge.textContent=incomingRequests.length;
+      badge.classList.toggle("hidden",incomingRequests.length===0);
+    }
+    if(activeView==="friends" && !activeServer) renderFriends();
+  });
+}
+
+function clearPendingChatImage(){
+  pendingChatImageFile=null;
+  if(pendingChatImagePreviewUrl){
+    URL.revokeObjectURL(pendingChatImagePreviewUrl);
+    pendingChatImagePreviewUrl=null;
+  }
+  $("chatImageInput").value="";
+  $("pendingImageBar").classList.add("hidden");
+}
+
+function setPendingChatImage(file){
+  if(!file || !file.type.startsWith("image/"))return toast("Please choose an image file.");
+  clearPendingChatImage();
+  pendingChatImageFile=file;
+  pendingChatImagePreviewUrl=URL.createObjectURL(file);
+  $("pendingImageThumb").src=pendingChatImagePreviewUrl;
+  $("pendingImageName").textContent=file.name || "pasted-image.png";
+  $("pendingImageBar").classList.remove("hidden");
+}
+
+$("attachImageBtn").onclick=()=>$("chatImageInput").click();
+$("chatImageInput").onchange=e=>{
+  const file=e.target.files?.[0];
+  if(file)setPendingChatImage(file);
+};
+$("clearPendingImage").onclick=clearPendingChatImage;
+
+$("messageInput").addEventListener("paste",e=>{
+  const item=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/"));
+  if(item){
+    const file=item.getAsFile();
+    if(file){e.preventDefault();setPendingChatImage(file)}
+  }
+});
+
 function renderView(view){
   activeView=view;activeServer=null;activeChannel=null;
   if(stopMessages){stopMessages();stopMessages=null}
-  $("composer").classList.add("hidden");
+  clearPendingChatImage();
+  $("composerWrap").classList.add("hidden");
   $("channelListWrap").classList.add("hidden");
-  const titles={home:"Hallway",discover:"Room Directory",dms:"Direct Notes",settings:"Profile & Settings",admin:"Staff Desk"};
-  const badges={home:"HALLWAY",discover:"DIRECTORY",dms:"NOTES",settings:"ACCOUNT",admin:"ADMIN"};
+  $("deleteServerBtn").classList.add("hidden");
+
+  const titles={home:"Hallway",discover:"Room Directory",friends:"People & Friends",settings:"Profile & Settings",admin:"Staff Desk"};
+  const badges={home:"HALLWAY",discover:"DIRECTORY",friends:"SOCIAL",settings:"ACCOUNT",admin:"ADMIN"};
   $("pageTitle").textContent=titles[view]||view;
   $("stageBadge").textContent=badges[view]||"CAMPUS";
   syncActiveNav();
@@ -910,7 +1120,7 @@ function renderView(view){
         <div class="hero-banner">
           <div>
             <h1>Hey, ${esc(profile.username)}</h1>
-            <p class="muted" style="margin:0">Pick a classroom from the top bar or jump into your period channels.</p>
+            <p class="muted" style="margin:0">Pick a classroom from the top bar, find classmates, or jump into your period channels.</p>
           </div>
           <div class="row">
             <button id="goCreate">+ Create room</button>
@@ -924,33 +1134,54 @@ function renderView(view){
             <button class="secondary" id="cardDiscover" style="margin-top:8px">Open directory</button>
           </div>
           <div class="card">
-            <h3>Start a period board</h3>
-            <p class="muted small">Automatically sets up Periods 1–8 plus a General board for your class.</p>
-            <button id="cardCreate" style="margin-top:8px">New classroom</button>
+            <h3>People &amp; Friends</h3>
+            <p class="muted small">Look up any student handle to inspect their profile card and send a friend request.</p>
+            <button class="secondary" id="cardFriends" style="margin-top:8px">Find people</button>
           </div>
           <div class="card">
             <h3>Student ID &amp; avatar</h3>
-            <p class="muted small">Signed in as <strong>${esc(profile.username)}</strong>. Crop a custom avatar or update your handle.</p>
+            <p class="muted small">Signed in as <strong>${esc(profile.username)}</strong>. Crop a custom avatar or update your bio.</p>
             <button class="secondary" id="goSettings" style="margin-top:8px">Edit profile</button>
           </div>
         </div>
       </div>`;
   }
   else if(view==="discover") renderDiscover();
+  else if(view==="friends") renderFriends();
   else if(view==="settings") renderSettings();
   else if(view==="admin") renderAdmin();
-  else if(view==="dms") $("view").innerHTML=`<div class="card" style="max-width:620px"><h3>Direct Notes</h3><p class="muted">1-on-1 study notes and group threads are being built with safety controls, message requests, and blocking.</p></div>`;
 
   $("goDiscover")?.addEventListener("click",()=>renderView("discover"));
   $("cardDiscover")?.addEventListener("click",()=>renderView("discover"));
+  $("cardFriends")?.addEventListener("click",()=>renderView("friends"));
   $("goCreate")?.addEventListener("click",createServerModal);
-  $("cardCreate")?.addEventListener("click",createServerModal);
   $("goSettings")?.addEventListener("click",()=>renderView("settings"));
 }
 
 document.querySelectorAll("[data-view]").forEach(x=>x.onclick=()=>{closeDrawer();renderView(x.dataset.view)});
 $("homeServer").onclick=()=>{closeDrawer();renderView("home")};
 $("createServerIcon").onclick=createServerModal;
+
+/* Owner Delete Server Helper */
+async function deleteServerById(serverId, serverName){
+  if(!isOwner())return toast("Only the platform owner can delete classrooms.");
+  if(!confirm(`Delete classroom "${serverName}" and all its channels permanently?`))return;
+  try{
+    const chSnap=await getDocs(collection(db,"servers",serverId,"channels"));
+    for(const ch of chSnap.docs){
+      const msgSnap=await getDocs(collection(db,"servers",serverId,"channels",ch.id,"messages"));
+      for(const m of msgSnap.docs) await deleteDoc(m.ref);
+      await deleteDoc(ch.ref);
+    }
+    await deleteDoc(doc(db,"servers",serverId));
+    toast(`Deleted "${serverName}".`);
+    if(activeServer===serverId) renderView("home");
+    else if(activeView==="discover") renderDiscover();
+  }catch(e){
+    console.error(e);
+    toast("Could not delete room: "+e.message);
+  }
+}
 
 async function renderDiscover(){
   $("view").innerHTML=`
@@ -974,9 +1205,13 @@ async function renderDiscover(){
           <strong>${esc(s.name)}</strong>
           <div class="small muted">${esc(s.teacherName||"Classroom")} · <span class="mono">${s.memberIds?.length||0} members</span></div>
         </div>
-        <button data-join="${s.id}" ${s.memberIds?.includes(currentUser.uid)?"disabled":""}>${s.memberIds?.includes(currentUser.uid)?"Enrolled":"Join room"}</button>
+        <div class="row" style="gap:7px">
+          <button data-join="${s.id}" ${s.memberIds?.includes(currentUser.uid)?"disabled":""}>${s.memberIds?.includes(currentUser.uid)?"Enrolled":"Join room"}</button>
+          ${isOwner()?`<button type="button" class="danger xs" data-del-server="${s.id}" data-del-name="${esc(s.name)}">Delete</button>`:""}
+        </div>
       </div>`).join("")||`<p class="muted">No matching classrooms found.</p>`;
     document.querySelectorAll("[data-join]").forEach(b=>b.onclick=()=>joinServer(b.dataset.join));
+    document.querySelectorAll("[data-del-server]").forEach(b=>b.onclick=()=>deleteServerById(b.dataset.delServer,b.dataset.delName));
   };
   $("searchServers").onclick=run;
   $("discoverSearch").onkeydown=e=>{if(e.key==="Enter")run()};
@@ -1026,13 +1261,18 @@ function createServerModal(){
 async function openServer(id){
   activeServer=id;
   if(stopMessages){stopMessages();stopMessages=null}
-  $("composer").classList.add("hidden");
+  clearPendingChatImage();
+  $("composerWrap").classList.add("hidden");
   syncActiveNav();
 
   const snap=await getDoc(doc(db,"servers",id));
   if(!snap.exists())return toast("Classroom not found.");
   const server=snap.data();
-  if(!server.memberIds?.includes(currentUser.uid))return toast("Join this classroom first.");
+  if(!server.memberIds?.includes(currentUser.uid) && !isOwner())return toast("Join this classroom first.");
+
+  const delBtn=$("deleteServerBtn");
+  delBtn.classList.toggle("hidden",!isOwner());
+  delBtn.onclick=()=>deleteServerById(id,server.name);
 
   const channelSnap=await getDocs(query(collection(db,"servers",id,"channels"),orderBy("position")));
   const channels=channelSnap.docs.map(d=>({id:d.id,...d.data()}));
@@ -1094,49 +1334,470 @@ function addChannelModal(serverId,position){
   };
 }
 
+function formatExpiryRemaining(expiresMs){
+  const diff=expiresMs-Date.now();
+  if(diff<=0)return "Expired";
+  const hrs=Math.floor(diff/3600000);
+  if(hrs>=24){
+    const days=Math.floor(hrs/24);
+    const remH=hrs%24;
+    return `Auto-deletes in ${days}d ${remH}h`;
+  }
+  const mins=Math.max(1,Math.floor((diff%3600000)/60000));
+  return hrs>0?`Auto-deletes in ${hrs}h ${mins}m`:`Auto-deletes in ${mins}m`;
+}
+
+function buildMessageElement(serverId, channelId, docId, m){
+  const el=document.createElement("div");
+  el.className="message";
+  el.dataset.msgId=docId;
+
+  const canDelete = (m.uid === currentUser.uid) || isOwner();
+  const timeStr = m.createdAt?.toDate?.().toLocaleTimeString?.([],{hour:"2-digit",minute:"2-digit"}) || "Just now";
+
+  let imageHtml = "";
+  if(m.imageUrl){
+    const expiresMs = m.imageExpiresAt?.toMillis?.() || (typeof m.imageExpiresAt === "number" ? m.imageExpiresAt : 0);
+    if(expiresMs && Date.now() > expiresMs){
+      imageHtml = `<div class="expired-box">Image removed after 3-day limit</div>`;
+      // Clean up expired image reference from Firestore document automatically
+      updateDoc(doc(db,"servers",serverId,"channels",channelId,"messages",docId),{imageUrl:null,imageExpired:true}).catch(()=>{});
+    } else {
+      const label = expiresMs ? formatExpiryRemaining(expiresMs) : "Expires 3 days after upload";
+      imageHtml = `
+        <div class="msg-image-wrap">
+          <img class="msg-image" src="${esc(m.imageUrl)}" alt="Attached image" loading="lazy" referrerpolicy="no-referrer">
+          <div class="msg-expiry">${esc(label)}</div>
+        </div>`;
+    }
+  } else if(m.imageExpired){
+    imageHtml = `<div class="expired-box">Image removed after 3-day limit</div>`;
+  }
+
+  el.innerHTML=`
+    ${avatarMarkup(m.username,m.photoURL)}
+    <div class="message-body">
+      <div class="message-meta">
+        <div class="row" style="gap:8px">
+          <span class="author-link" data-uid="${esc(m.uid||"")}">${esc(m.username||"Member")}</span>
+          <span class="mono muted">${esc(timeStr)}</span>
+        </div>
+        ${canDelete ? `<div class="msg-actions"><button type="button" class="danger xs" data-del-msg="${esc(docId)}">Delete</button></div>` : ""}
+      </div>
+      ${m.text ? `<div class="message-text">${esc(m.text)}</div>` : ""}
+      ${imageHtml}
+    </div>`;
+
+  el.querySelector(".author-link")?.addEventListener("click",()=>{
+    if(m.uid) openUserProfileModal(m.uid);
+  });
+
+  el.querySelector(".msg-image")?.addEventListener("click",()=>{
+    openImageLightbox(m.imageUrl);
+  });
+
+  el.querySelector("[data-del-msg]")?.addEventListener("click",async btn=>{
+    const target=btn.currentTarget;
+    target.disabled=true;
+    target.textContent="Deleting...";
+    try{
+      await deleteDoc(doc(db,"servers",serverId,"channels",channelId,"messages",docId));
+      toast("Message deleted.");
+    }catch(e){
+      target.disabled=false;
+      target.textContent="Delete";
+      toast("Could not delete message: "+e.message);
+    }
+  });
+
+  return el;
+}
+
+function openImageLightbox(url){
+  $("modalRoot").innerHTML=`
+    <div class="modal-backdrop" id="lightboxBg">
+      <div style="position:relative;max-width:92vw;max-height:90vh;animation:popIn .2s var(--ease)">
+        <img src="${esc(url)}" style="max-width:92vw;max-height:85vh;border-radius:12px;border:1px solid var(--line);display:block;box-shadow:var(--shadow)" referrerpolicy="no-referrer">
+        <div class="row spread" style="margin-top:8px">
+          <a href="${esc(url)}" target="_blank" rel="noopener" class="small" style="color:#fff;font-weight:700">Open full size ↗</a>
+          <button type="button" class="secondary xs" id="closeLightbox">Close</button>
+        </div>
+      </div>
+    </div>`;
+  $("lightboxBg").onclick=e=>{if(e.target.id==="lightboxBg"||e.target.id==="closeLightbox")$("modalRoot").innerHTML=""};
+}
+
+/* Flicker-free Incremental Message Stream */
 function openChannel(serverId,channelId,name){
   activeServer=serverId;
   activeChannel=channelId;
+  clearPendingChatImage();
   $("pageTitle").textContent=name;
-  $("composer").classList.remove("hidden");
-  $("messageInput").placeholder="Post in "+name+"...";
+  $("composerWrap").classList.remove("hidden");
+  $("messageInput").placeholder="Post in "+name+" (or paste an image)...";
   document.querySelectorAll("[data-channel]").forEach(x=>x.classList.toggle("active",x.dataset.channel===channelId));
   animateStage();
 
+  // Initialize persistent message container once per channel switch
+  $("view").innerHTML=`<div class="message-list" id="messages"><div class="muted small" id="emptyMsgState" style="padding:12px 0">Loading messages...</div></div>`;
+  const renderedNodes = new Map();
+
   const q=query(collection(db,"servers",serverId,"channels",channelId,"messages"),orderBy("createdAt"),limit(100));
   if(stopMessages)stopMessages();
-  stopMessages=onSnapshot(q,s=>{
+
+  stopMessages=onSnapshot(q,snapshot=>{
     if(activeServer!==serverId||activeChannel!==channelId)return;
-    const html=s.docs.map(d=>{
-      const m=d.data();
-      return `
-        <div class="message">
-          ${avatarMarkup(m.username,m.photoURL)}
-          <div class="message-body">
-            <div class="message-meta">
-              <strong>${esc(m.username||"Member")}</strong>
-              <span class="mono muted">${m.createdAt?.toDate?.().toLocaleTimeString?.([],{hour:"2-digit",minute:"2-digit"})||""}</span>
-            </div>
-            <div class="message-text">${esc(m.text)}</div>
-          </div>
-        </div>`;
-    }).join("");
-    $("view").innerHTML=`<div class="message-list" id="messages">${html || `<div class="muted small" style="padding:12px 0">No posts in ${esc(name)} yet. Start the thread below.</div>`}</div>`;
-    const box=$("view");
-    if(box)box.scrollTop=box.scrollHeight;
+    const list=$("messages");
+    if(!list)return;
+
+    const emptyState=$("emptyMsgState");
+    if(snapshot.empty){
+      renderedNodes.forEach(node=>node.remove());
+      renderedNodes.clear();
+      if(emptyState){
+        emptyState.textContent=`No posts in ${name} yet. Start the thread below.`;
+        emptyState.classList.remove("hidden");
+      }
+      return;
+    }
+    if(emptyState) emptyState.classList.add("hidden");
+
+    const viewBox=$("view");
+    const wasNearBottom = (viewBox.scrollHeight - viewBox.scrollTop - viewBox.clientHeight) < 120;
+    let hadAdditions = false;
+
+    snapshot.docChanges().forEach(change=>{
+      const id=change.doc.id;
+      const data=change.doc.data();
+
+      if(change.type==="added"){
+        const node=buildMessageElement(serverId,channelId,id,data);
+        const refNode=list.children[change.newIndex+1] || null; // +1 offsets hidden #emptyMsgState
+        list.insertBefore(node,refNode);
+        renderedNodes.set(id,node);
+        hadAdditions=true;
+      } else if(change.type==="modified"){
+        const oldNode=renderedNodes.get(id);
+        const newNode=buildMessageElement(serverId,channelId,id,data);
+        newNode.style.animation="none"; // Avoid re-animating edited/timestamp-resolved messages
+        if(oldNode && oldNode.parentNode===list){
+          list.replaceChild(newNode,oldNode);
+        }else{
+          list.appendChild(newNode);
+        }
+        renderedNodes.set(id,newNode);
+      } else if(change.type==="removed"){
+        const oldNode=renderedNodes.get(id);
+        if(oldNode) oldNode.remove();
+        renderedNodes.delete(id);
+      }
+    });
+
+    if(hadAdditions && wasNearBottom){
+      viewBox.scrollTop=viewBox.scrollHeight;
+    }
   });
 }
 
 $("composer").onsubmit=async e=>{
   e.preventDefault();
   const text=$("messageInput").value.trim();
-  if(!text||!activeServer||!activeChannel)return;
+  const imageFile=pendingChatImageFile;
+  if((!text && !imageFile)||!activeServer||!activeChannel)return;
   if(profile.timeoutUntil?.toMillis&&profile.timeoutUntil.toMillis()>Date.now())return toast("You are timed out and cannot send messages yet.");
+
+  const sendBtn=$("sendMsgBtn");
+  sendBtn.disabled=true;
+  sendBtn.textContent=imageFile?"Uploading...":"Posting...";
+
   try{
-    await addDoc(collection(db,"servers",activeServer,"channels",activeChannel,"messages"),{uid:currentUser.uid,username:profile.username,photoURL:profile.photoURL||null,text,createdAt:serverTimestamp()});
+    let imageUrl=null;
+    let imageExpiresAt=null;
+
+    if(imageFile){
+      const compressed=await compressImage(imageFile,CHAT_IMG_MAX_DIMENSION,CHAT_IMG_MAX_BYTES,"schxxl-chat.webp");
+      const uploaded=await uploadToCloudinary(compressed,"schxxl-chat,ttl-3d");
+      imageUrl=uploaded.secure_url;
+      imageExpiresAt=Timestamp.fromMillis(Date.now()+THREE_DAYS_MS);
+    }
+
     $("messageInput").value="";
-  }catch(e){toast("Message not sent: "+e.message)}
+    clearPendingChatImage();
+
+    await addDoc(collection(db,"servers",activeServer,"channels",activeChannel,"messages"),{
+      uid:currentUser.uid,
+      username:profile.username,
+      photoURL:profile.photoURL||null,
+      text,
+      imageUrl,
+      imageExpiresAt,
+      createdAt:serverTimestamp()
+    });
+  }catch(err){
+    toast("Post failed: "+(err?.message||String(err)));
+  }finally{
+    sendBtn.disabled=false;
+    sendBtn.textContent="Post";
+  }
 };
+
+/* User Profile Lookup Modal + Add Friend System */
+async function openUserProfileModal(targetUid){
+  $("modalRoot").innerHTML=`
+    <div class="modal-backdrop" id="profBackdrop">
+      <div class="modal"><p class="muted">Loading student profile...</p></div>
+    </div>`;
+  $("profBackdrop").onclick=e=>{if(e.target.id==="profBackdrop")$("modalRoot").innerHTML=""};
+
+  try{
+    const snap=await getDoc(doc(db,"users",targetUid));
+    if(!snap.exists()){
+      $("modalRoot").innerHTML="";
+      return toast("User profile not found.");
+    }
+    const u=snap.data();
+    const isMe = targetUid === currentUser.uid;
+    const isFriend = (profile.friends || []).includes(targetUid);
+    const reqId = `${currentUser.uid}_${targetUid}`;
+    const reverseReqId = `${targetUid}_${currentUser.uid}`;
+
+    let reqState = "none";
+    if(!isMe && !isFriend){
+      const [outSnap, inSnap] = await Promise.all([
+        getDoc(doc(db,"friendRequests",reqId)),
+        getDoc(doc(db,"friendRequests",reverseReqId))
+      ]);
+      if(outSnap.exists() && outSnap.data().status==="pending") reqState="sent";
+      else if(inSnap.exists() && inSnap.data().status==="pending") reqState="incoming";
+    }
+
+    const joinedDate = u.createdAt?.toDate?.().toLocaleDateString?.([],{month:"short",day:"numeric",year:"numeric"}) || "Campus member";
+    const roleLabel = targetUid===OWNER_UID ? "Platform Owner" : u.role==="moderator" ? "Moderator" : "Student";
+
+    let actionHtml = "";
+    if(isMe){
+      actionHtml = `<button type="button" class="secondary xs" id="modalEditSelf">Edit my profile</button>`;
+    } else if(isFriend){
+      actionHtml = `<button type="button" class="secondary xs" id="removeFriendBtn">✓ Friends (Remove)</button>`;
+    } else if(reqState==="sent"){
+      actionHtml = `<button type="button" class="secondary xs" disabled>Request sent</button>`;
+    } else if(reqState==="incoming"){
+      actionHtml = `<button type="button" class="xs" id="acceptFriendModalBtn">Accept friend request</button>`;
+    } else {
+      actionHtml = `<button type="button" class="xs" id="addFriendModalBtn">+ Add Friend</button>`;
+    }
+
+    $("modalRoot").innerHTML=`
+      <div class="modal-backdrop" id="profBackdrop">
+        <div class="modal" style="overflow:hidden">
+          <div class="profile-banner"></div>
+          <div class="profile-head">
+            <div class="profile-avatar-ring">
+              ${avatarMarkup(u.username,u.photoURL,"large")}
+            </div>
+            <div class="row" style="gap:7px;margin-bottom:6px">
+              ${actionHtml}
+              <button type="button" class="secondary icon-btn" id="closeProfModal">✕</button>
+            </div>
+          </div>
+          <div>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <h2 style="font-size:21px">${esc(u.username)}</h2>
+              <span class="role-tag">${esc(roleLabel)}</span>
+            </div>
+            <div class="mono muted" style="margin-top:3px">Joined ${esc(joinedDate)}</div>
+            <p style="margin:12px 0 0;line-height:1.5">${u.bio ? esc(u.bio) : `<span class="muted">No bio written yet.</span>`}</p>
+          </div>
+        </div>
+      </div>`;
+
+    $("profBackdrop").onclick=e=>{if(e.target.id==="profBackdrop")$("modalRoot").innerHTML=""};
+    $("closeProfModal").onclick=()=>$("modalRoot").innerHTML="";
+    $("modalEditSelf")?.addEventListener("click",()=>{$("modalRoot").innerHTML="";renderView("settings")});
+    $("addFriendModalBtn")?.addEventListener("click",async()=>{
+      await sendFriendRequest(targetUid,u.username);
+      openUserProfileModal(targetUid);
+    });
+    $("acceptFriendModalBtn")?.addEventListener("click",async()=>{
+      await acceptFriendRequest(reverseReqId,targetUid);
+      openUserProfileModal(targetUid);
+    });
+    $("removeFriendBtn")?.addEventListener("click",async()=>{
+      await removeFriend(targetUid,u.username);
+      openUserProfileModal(targetUid);
+    });
+  }catch(e){
+    toast("Could not load profile: "+e.message);
+  }
+}
+
+async function sendFriendRequest(toUid, toUsername){
+  if(toUid===currentUser.uid)return;
+  try{
+    const reqId=`${currentUser.uid}_${toUid}`;
+    await setDoc(doc(db,"friendRequests",reqId),{
+      fromUid:currentUser.uid,
+      fromUsername:profile.username,
+      fromPhotoURL:profile.photoURL||null,
+      toUid,
+      toUsername,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+    toast(`Friend request sent to ${toUsername}!`);
+  }catch(e){toast("Could not send request: "+e.message)}
+}
+
+async function acceptFriendRequest(reqId, fromUid){
+  try{
+    await updateDoc(doc(db,"friendRequests",reqId),{status:"accepted"});
+    await updateDoc(doc(db,"users",currentUser.uid),{friends:arrayUnion(fromUid)});
+    await updateDoc(doc(db,"users",fromUid),{friends:arrayUnion(currentUser.uid)});
+    profile=(await getDoc(doc(db,"users",currentUser.uid))).data();
+    toast("Friend added!");
+    if(activeView==="friends") renderFriends();
+  }catch(e){toast("Could not accept request: "+e.message)}
+}
+
+async function declineFriendRequest(reqId){
+  try{
+    await deleteDoc(doc(db,"friendRequests",reqId));
+    toast("Request declined.");
+  }catch(e){toast("Could not decline: "+e.message)}
+}
+
+async function removeFriend(friendUid, friendName){
+  try{
+    await updateDoc(doc(db,"users",currentUser.uid),{friends:arrayRemove(friendUid)});
+    await updateDoc(doc(db,"users",friendUid),{friends:arrayRemove(currentUser.uid)});
+    profile=(await getDoc(doc(db,"users",currentUser.uid))).data();
+    toast(`Removed ${friendName} from friends.`);
+    if(activeView==="friends") renderFriends();
+  }catch(e){toast("Could not remove friend: "+e.message)}
+}
+
+async function renderFriends(){
+  const friendIds = profile?.friends || [];
+  $("view").innerHTML=`
+    <div style="max-width:780px" class="stack">
+      <div class="card">
+        <h3>Find a Student</h3>
+        <p class="small muted">Look up anyone by their Schxxl username to view their profile and add them as a friend.</p>
+        <div class="formrow">
+          <input id="friendLookupInput" placeholder="Enter exact username (e.g. MangoTiger42)">
+          <button id="friendLookupBtn" style="flex:0 0 auto">Look up</button>
+        </div>
+        <div id="friendLookupResult"></div>
+      </div>
+
+      ${incomingRequests.length ? `
+        <div class="card">
+          <h3>Incoming Friend Requests (${incomingRequests.length})</h3>
+          <div class="stack" style="margin-top:10px">
+            ${incomingRequests.map(r=>`
+              <div class="row spread" style="padding:8px 10px;background:var(--surface-2);border-radius:9px">
+                <div class="row">
+                  ${avatarMarkup(r.fromUsername,r.fromPhotoURL)}
+                  <div>
+                    <strong class="author-link" data-open-prof="${esc(r.fromUid)}">${esc(r.fromUsername)}</strong>
+                    <div class="small muted">Wants to connect</div>
+                  </div>
+                </div>
+                <div class="row" style="gap:7px">
+                  <button type="button" class="xs" data-accept-req="${esc(r.id)}" data-from-uid="${esc(r.fromUid)}">Accept</button>
+                  <button type="button" class="secondary xs" data-decline-req="${esc(r.id)}">Decline</button>
+                </div>
+              </div>`).join("")}
+          </div>
+        </div>` : ""}
+
+      <div class="card">
+        <h3>Your Friends (${friendIds.length})</h3>
+        <div id="friendsListWrap" class="stack" style="margin-top:10px">
+          <p class="small muted">${friendIds.length ? "Loading friends..." : "You haven't added any friends yet. Look up a classmate above!"}</p>
+        </div>
+      </div>
+    </div>`;
+
+  document.querySelectorAll("[data-open-prof]").forEach(el=>el.onclick=()=>openUserProfileModal(el.dataset.openProf));
+  document.querySelectorAll("[data-accept-req]").forEach(b=>b.onclick=()=>acceptFriendRequest(b.dataset.acceptReq,b.dataset.fromUid));
+  document.querySelectorAll("[data-decline-req]").forEach(b=>b.onclick=()=>declineFriendRequest(b.dataset.declineReq));
+
+  const runLookup=async()=>{
+    const raw=$("friendLookupInput").value.trim().toLowerCase();
+    const out=$("friendLookupResult");
+    if(!raw)return;
+    out.innerHTML=`<p class="small muted">Searching...</p>`;
+    try{
+      const nameSnap=await getDoc(doc(db,"usernames",raw));
+      if(!nameSnap.exists()){
+        out.innerHTML=`<p class="small muted">No user found with handle "${esc($("friendLookupInput").value.trim())}".</p>`;
+        return;
+      }
+      const uid=nameSnap.data().uid;
+      const uSnap=await getDoc(doc(db,"users",uid));
+      if(!uSnap.exists()){
+        out.innerHTML=`<p class="small muted">Profile unavailable.</p>`;
+        return;
+      }
+      const u=uSnap.data();
+      const alreadyFriend=(profile.friends||[]).includes(uid);
+      const isMe=uid===currentUser.uid;
+      const roleLabel=uid===OWNER_UID?"Platform Owner":u.role==="moderator"?"Moderator":"Student";
+
+      out.innerHTML=`
+        <div class="card" style="margin-top:10px;background:var(--surface-2)">
+          <div class="row spread" style="flex-wrap:wrap;gap:12px">
+            <div class="row">
+              ${avatarMarkup(u.username,u.photoURL,"large")}
+              <div>
+                <div class="row" style="gap:8px">
+                  <strong style="font-size:17px">${esc(u.username)}</strong>
+                  <span class="role-tag">${esc(roleLabel)}</span>
+                </div>
+                <div class="small muted" style="margin-top:3px">${u.bio?esc(u.bio):"No bio set"}</div>
+              </div>
+            </div>
+            <div class="row" style="gap:8px">
+              <button type="button" class="secondary xs" id="viewFullProfBtn">View profile</button>
+              ${isMe ? "" : alreadyFriend
+                ? `<button type="button" class="secondary xs" disabled>✓ Friends</button>`
+                : `<button type="button" class="xs" id="quickAddFriendBtn">+ Add Friend</button>`}
+            </div>
+          </div>
+        </div>`;
+
+      $("viewFullProfBtn")?.addEventListener("click",()=>openUserProfileModal(uid));
+      $("quickAddFriendBtn")?.addEventListener("click",async btn=>{
+        btn.currentTarget.disabled=true;
+        btn.currentTarget.textContent="Sent";
+        await sendFriendRequest(uid,u.username);
+      });
+    }catch(e){
+      out.innerHTML=`<p class="small error">${esc(e.message)}</p>`;
+    }
+  };
+
+  $("friendLookupBtn").onclick=runLookup;
+  $("friendLookupInput").onkeydown=e=>{if(e.key==="Enter")runLookup()};
+
+  if(friendIds.length){
+    const snaps=await Promise.all(friendIds.map(fid=>getDoc(doc(db,"users",fid))));
+    const friends=snaps.filter(s=>s.exists()).map(s=>({uid:s.id,...s.data()}));
+    $("friendsListWrap").innerHTML=friends.map(f=>`
+      <div class="row spread" style="padding:9px 11px;background:var(--surface-2);border-radius:9px">
+        <div class="row">
+          ${avatarMarkup(f.username,f.photoURL)}
+          <div>
+            <strong class="author-link" data-friend-prof="${esc(f.uid)}">${esc(f.username)}</strong>
+            <div class="small muted">${f.bio?esc(f.bio):"Campus friend"}</div>
+          </div>
+        </div>
+        <button type="button" class="secondary xs" data-friend-prof="${esc(f.uid)}">Profile</button>
+      </div>`).join("") || `<p class="small muted">No friends to show.</p>`;
+    document.querySelectorAll("[data-friend-prof]").forEach(el=>el.onclick=()=>openUserProfileModal(el.dataset.friendProf));
+  }
+}
 
 async function openPfpEditor(file){
   let bitmap;
@@ -1222,7 +1883,7 @@ function renderSettings(){
           ${avatarMarkup(profile.username,profile.photoURL,"large")}
           <div>
             <strong style="font-size:17px">${esc(profile.username)}</strong>
-            <div class="small muted">Shown next to your posts in class channels</div>
+            <div class="small muted">Shown on your profile card and next to your posts</div>
           </div>
         </div>
         <input id="pfpFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
@@ -1232,6 +1893,13 @@ function renderSettings(){
           <button class="secondary" id="removePfp" ${profile.photoURL?"":"disabled"}>Remove</button>
         </div>
         <div class="small muted" id="pfpStatus"></div>
+      </div>
+
+      <div class="card">
+        <h3>Profile Bio</h3>
+        <p class="small muted">Shown when classmates look up your profile.</p>
+        <input id="bioInput" maxlength="160" placeholder="Grade, favorite classes, or status..." value="${esc(profile.bio||"")}">
+        <div style="margin-top:10px"><button type="button" id="saveBio">Save bio</button></div>
       </div>
 
       <div class="card">
@@ -1273,16 +1941,9 @@ function renderSettings(){
     uploadButton.disabled=true;
     status.textContent="Compressing...";
     try{
-      const compressed=await compressPfp(file);
+      const compressed=await compressImage(file,PFP_MAX_DIMENSION,PFP_MAX_BYTES,"schxxl-profile.webp");
       status.textContent="Uploading...";
-      const body=new FormData();
-      body.append("file",compressed);
-      body.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
-
-      const response=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:"POST",body});
-      const result=await response.json();
-      if(!response.ok)throw new Error(result.error?.message||`Cloudinary error (${response.status})`);
-      if(!result.secure_url)throw new Error("Cloudinary did not return an image URL.");
+      const result=await uploadToCloudinary(compressed,"schxxl-avatar");
 
       status.textContent="Saving profile...";
       await updateDoc(doc(db,"users",currentUser.uid),{photoURL:result.secure_url});
@@ -1313,10 +1974,19 @@ function renderSettings(){
     }
   };
 
+  $("saveBio").onclick=async()=>{
+    const bio=$("bioInput").value.trim();
+    try{
+      await updateDoc(doc(db,"users",currentUser.uid),{bio});
+      profile.bio=bio;
+      toast("Bio saved.");
+    }catch(e){toast("Could not save bio: "+e.message)}
+  };
+
   $("saveUsername").onclick=async()=>{
     const next=$("usernameInput").value.trim(),lower=next.toLowerCase();
     if(!/^[A-Za-z][A-Za-z0-9_]{2,23}$/.test(next))return toast("Use 3–24 letters, numbers, or underscores; start with a letter.");
-    if(lower==="schxxl"&&!owner())return toast("That handle is reserved.");
+    if(lower==="schxxl"&&!isOwner())return toast("That handle is reserved.");
     try{
       await runTransaction(db,async tx=>{
         const userRef=doc(db,"users",currentUser.uid),oldRef=doc(db,"usernames",profile.usernameLower),newRef=doc(db,"usernames",lower);
@@ -1355,7 +2025,7 @@ async function renderAdmin(){
         <p class="small muted">Only the platform owner can appoint moderators.</p>
         <div class="formrow">
           <input id="modUid" placeholder="Firebase Auth UID">
-          <button id="makeMod" style="flex:0 0 auto" ${owner()?"":"disabled"}>Appoint</button>
+          <button id="makeMod" style="flex:0 0 auto" ${isOwner()?"":"disabled"}>Appoint</button>
         </div>
       </div>
     </div>`;
@@ -1368,18 +2038,29 @@ async function renderAdmin(){
     if(!u.exists())return $("userResult").textContent="Profile not found.";
     const d=u.data();
     $("userResult").innerHTML=`
-      <p><strong>${esc(d.username)}</strong> <span class="mono muted">${esc(uid)}</span></p>
+      <div class="row spread" style="margin:12px 0;padding:12px;background:var(--surface-2);border-radius:10px">
+        <div class="row">
+          ${avatarMarkup(d.username,d.photoURL,"large")}
+          <div>
+            <strong>${esc(d.username)}</strong>
+            <div class="mono muted">${esc(uid)}</div>
+            <div class="small muted">${d.bio?esc(d.bio):"No bio"}</div>
+          </div>
+        </div>
+        <button type="button" class="secondary xs" id="adminViewProf">Open profile</button>
+      </div>
       <div class="formrow">
         <button class="danger" id="banUser">${d.banned?"Unban":"Ban"}</button>
         <button class="secondary" id="timeoutUser">Timeout 10m</button>
         <button class="secondary" id="clearTimeout">Clear timeout</button>
       </div>`;
+    $("adminViewProf").onclick=()=>openUserProfileModal(uid);
     $("banUser").onclick=()=>moderate(uid,{banned:!d.banned,bannedBy:currentUser.uid});
     $("timeoutUser").onclick=()=>moderate(uid,{timeoutUntil:Timestamp.fromMillis(Date.now()+10*60*1000),timeoutBy:currentUser.uid});
     $("clearTimeout").onclick=()=>moderate(uid,{timeoutUntil:null,timeoutBy:null});
   };
   $("makeMod").onclick=async()=>{
-    if(!owner())return;
+    if(!isOwner())return;
     const uid=$("modUid").value.trim();
     if(!uid)return;
     try{await updateDoc(doc(db,"users",uid),{role:"moderator"});toast("Moderator appointed.")}catch(e){toast(e.message)}
