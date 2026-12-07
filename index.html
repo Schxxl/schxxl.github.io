@@ -837,6 +837,24 @@ input:focus,select:focus{
   background:rgba(0,0,0,.68);color:#fff;padding:3px 9px;border-radius:6px;font-size:13px;font-weight:600;
 }
 
+/* Invite Copy Box */
+.invite-link-box{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  background:var(--surface-2);
+  border:1.5px solid var(--line);
+  border-radius:10px;
+}
+.invite-link-box input{
+  border:0;
+  background:transparent;
+  padding:4px 6px;
+  font-family:"JetBrains Mono",monospace;
+  font-size:13px;
+}
+
 /* Modals & Toasts */
 .modal-backdrop{
   position:fixed;inset:0;
@@ -916,6 +934,9 @@ input:focus,select:focus{
       <h1>Sign in to Schxxl</h1>
       <p class="muted small" style="margin:3px 0 0">Classrooms, polls, and direct chats with friends.</p>
     </div>
+    <div id="pendingInviteBanner" class="hidden" style="padding:10px 12px;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:9px;font-size:13.5px;font-weight:600">
+      Sign in to accept your classroom invite link.
+    </div>
     <div class="stack">
       <input id="email" type="email" placeholder="Email address" autocomplete="email">
       <input id="password" type="password" placeholder="Password" autocomplete="current-password">
@@ -933,7 +954,6 @@ input:focus,select:focus{
 
 <section id="app" class="hidden">
   <aside class="sidebar">
-    <!-- Brand Header separated clearly from Menu & Classrooms -->
     <div class="brand-header">
       <button type="button" class="logo-btn" id="collapseSidebarBtn" title="Toggle sidebar size">
         <img class="logo-open" src="logo-open.png" alt="Schxxl" onerror="this.style.display='none';document.getElementById('fallbackOpenSvg').classList.remove('hidden')">
@@ -1029,7 +1049,6 @@ input:focus,select:focus{
       </div>
     </div>
 
-    <!-- Bottom Discord-style Profile Dock + Status Popover + Settings Gear -->
     <div class="user-dock">
       <div class="status-popover hidden" id="statusPopover">
         <div style="padding:6px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:6px">
@@ -1085,6 +1104,10 @@ input:focus,select:focus{
           Call
         </button>
         <button type="button" class="secondary xs hidden" id="dmHeaderProfileBtn">Profile</button>
+        <button type="button" class="secondary xs hidden" id="inviteServerBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Invite
+        </button>
         <button type="button" class="secondary xs hidden" id="leaveServerBtn">Leave Room</button>
         <button type="button" class="danger xs hidden" id="deleteServerBtn">Delete Room</button>
         <button type="button" class="ghost icon-btn" id="themeBtn" title="Toggle Light/Dark">
@@ -1093,7 +1116,6 @@ input:focus,select:focus{
       </div>
     </header>
 
-    <!-- Live WebRTC Call Bar -->
     <div class="call-banner hidden" id="callBanner">
       <div class="row spread" style="flex-wrap:wrap;gap:10px">
         <div class="row">
@@ -1147,13 +1169,11 @@ input:focus,select:focus{
         </div>
       </div>
 
-      <!-- Room Member List (visible when inside a room) -->
       <aside class="members-rail hidden" id="membersRail">
         <div class="members-rail-head" id="membersRailCount">Members</div>
         <div class="members-rail-list" id="membersRailList"></div>
       </aside>
 
-      <!-- On-Site Inline Member Profile Drawer -->
       <div class="site-profile-drawer hidden" id="siteProfileDrawer"></div>
     </div>
   </main>
@@ -1165,7 +1185,7 @@ input:focus,select:focus{
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signInAnonymously, signOut, updatePassword, sendPasswordResetEmail, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp, Timestamp, runTransaction, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp, Timestamp, runTransaction, arrayUnion, arrayRemove, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB_JkzcXsBxDPrpZd7zoVkiww6P-tVfvpE",
@@ -1257,6 +1277,31 @@ let dmThreads = [];
 let unreadDmSenders = new Set();
 let initialDmSyncDone = false;
 let initialMsgSyncDone = false;
+
+/* Capture ?invite=CODE immediately on page load so it survives login */
+(function captureInviteFromUrl(){
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("invite")?.trim().toUpperCase();
+  if(code && /^[A-Z0-9]{4,12}$/.test(code)){
+    sessionStorage.setItem("schxxl-pending-invite", code);
+    const cleanUrl = window.location.origin + window.location.pathname;
+    window.history.replaceState({}, document.title, cleanUrl);
+  }
+  if(sessionStorage.getItem("schxxl-pending-invite")){
+    $("pendingInviteBanner")?.classList.remove("hidden");
+  }
+})();
+
+function makeInviteCode(len = 6){
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let out = "";
+  for(let i=0;i<len;i++) out += chars[Math.floor(Math.random()*chars.length)];
+  return out;
+}
+
+function buildInviteUrl(code){
+  return `${window.location.origin}${window.location.pathname}?invite=${encodeURIComponent(code)}`;
+}
 
 const adjectives=["Pancake","Velvet","Cloudy","Pixel","Cosmic","Mango","Sunny","Waffle","Misty","Clever","Bouncy","Golden","Pepper","Marble","Sleepy","Turbo","Lucky","Fuzzy","Lunar","Jolly"];
 const nouns=["Yellow","Tiger","Penguin","Mango","Comet","Panda","Waffle","Otter","Falcon","Cookie","Clover","Koala","Planet","Biscuit","Fox","Daisy","Rocket","Badger","Peach","Turtle"];
@@ -1465,6 +1510,154 @@ function showApp(){
   listenDmThreads();
   listenIncomingCalls();
   renderView("home");
+  checkPendingInvite();
+}
+
+/* Pending Invite Link Prompt */
+async function checkPendingInvite(){
+  const code = sessionStorage.getItem("schxxl-pending-invite");
+  if(!code) return;
+  sessionStorage.removeItem("schxxl-pending-invite");
+  $("pendingInviteBanner")?.classList.add("hidden");
+
+  try{
+    const invSnap = await getDoc(doc(db,"invites",code));
+    if(!invSnap.exists()) return toast("That invite link is invalid or has been deleted.");
+    const inv = invSnap.data();
+
+    if(inv.expiresAt?.toMillis && inv.expiresAt.toMillis() < Date.now()){
+      return toast("That invite link has expired.");
+    }
+    if(inv.maxUses && (inv.uses || 0) >= inv.maxUses){
+      return toast("That invite link has reached its maximum uses.");
+    }
+
+    const serverSnap = await getDoc(doc(db,"servers",inv.serverId));
+    if(!serverSnap.exists()) return toast("That classroom no longer exists.");
+    const server = serverSnap.data();
+
+    if(server.memberIds?.includes(currentUser.uid)){
+      toast(`You're already in "${server.name}".`);
+      return openServer(inv.serverId);
+    }
+
+    $("modalRoot").innerHTML=`
+      <div class="modal-backdrop" id="inviteAcceptBg">
+        <div class="modal" style="width:min(440px,100%)">
+          <div class="row spread">
+            <h2>Classroom Invite</h2>
+            <button type="button" class="secondary icon-btn" id="closeInviteAccept">X</button>
+          </div>
+          <div class="card" style="margin:14px 0;background:var(--surface-2)">
+            <div class="row">
+              <div class="avatar" style="border-radius:11px">${esc((server.name||"R")[0].toUpperCase())}</div>
+              <div>
+                <strong style="font-size:18px;display:block">${esc(server.name)}</strong>
+                <span class="small muted">${esc(server.teacherName||"Classroom")} · ${server.memberIds?.length||0} members</span>
+              </div>
+            </div>
+          </div>
+          <div class="formrow">
+            <button type="button" id="confirmJoinInviteBtn">Join Classroom</button>
+            <button type="button" class="secondary" id="declineJoinInviteBtn">Decline</button>
+          </div>
+        </div>
+      </div>`;
+
+    $("inviteAcceptBg").onclick=e=>{
+      if(e.target.id==="inviteAcceptBg"||e.target.id==="closeInviteAccept"||e.target.id==="declineJoinInviteBtn"){
+        $("modalRoot").innerHTML="";
+      }
+    };
+
+    $("confirmJoinInviteBtn").onclick=async btn=>{
+      btn.currentTarget.disabled=true;
+      try{
+        await updateDoc(doc(db,"servers",inv.serverId),{
+          memberIds:arrayUnion(currentUser.uid),
+          lastInviteCode:code
+        });
+        updateDoc(doc(db,"invites",code),{uses:increment(1)}).catch(()=>{});
+        $("modalRoot").innerHTML="";
+        toast(`Joined "${server.name}"!`);
+        openServer(inv.serverId);
+      }catch(err){
+        btn.currentTarget.disabled=false;
+        toast("Could not join via invite: "+err.message);
+      }
+    };
+  }catch(e){
+    toast("Could not check invite link: "+e.message);
+  }
+}
+
+/* Generate & Copy Room Invite Link Modal */
+async function openCreateInviteModal(serverId, serverName){
+  const code = makeInviteCode(6);
+  const url = buildInviteUrl(code);
+
+  $("modalRoot").innerHTML=`
+    <div class="modal-backdrop" id="genInviteBg">
+      <div class="modal" style="width:min(470px,100%)">
+        <div class="row spread">
+          <h2>Invite to ${esc(serverName)}</h2>
+          <button type="button" class="secondary icon-btn" id="closeGenInvite">X</button>
+        </div>
+        <p class="small muted" style="margin:8px 0 14px">Share this link with classmates so they can join directly—even if the room is unlisted.</p>
+
+        <div class="stack">
+          <label class="small" style="font-weight:700">Link Expiration
+            <select id="inviteExpirySelect" style="margin-top:5px">
+              <option value="86400000">24 hours</option>
+              <option value="604800000" selected>7 days</option>
+              <option value="0">Never expires</option>
+            </select>
+          </label>
+
+          <div class="invite-link-box">
+            <input id="generatedInviteInput" readonly value="${esc(url)}">
+            <button type="button" class="xs" id="copyInviteBtn" style="flex:none">Create &amp; Copy</button>
+          </div>
+          <div class="small muted" id="inviteModalStatus"></div>
+        </div>
+      </div>
+    </div>`;
+
+  $("genInviteBg").onclick=e=>{
+    if(e.target.id==="genInviteBg"||e.target.id==="closeGenInvite") $("modalRoot").innerHTML="";
+  };
+
+  let created = false;
+  $("copyInviteBtn").onclick=async btn=>{
+    const target=btn.currentTarget;
+    target.disabled=true;
+    try{
+      if(!created){
+        const ttlMs = Number($("inviteExpirySelect").value);
+        const expiresAt = ttlMs > 0 ? Timestamp.fromMillis(Date.now() + ttlMs) : null;
+        await setDoc(doc(db,"invites",code),{
+          code,
+          serverId,
+          serverName,
+          createdBy:currentUser.uid,
+          expiresAt,
+          maxUses:null,
+          uses:0,
+          createdAt:serverTimestamp()
+        });
+        created = true;
+        $("inviteExpirySelect").disabled = true;
+      }
+      await navigator.clipboard.writeText(url);
+      target.textContent="Copied!";
+      $("inviteModalStatus").textContent="Invite link saved and copied to clipboard.";
+      toast("Invite link copied!");
+    }catch(err){
+      $("inviteModalStatus").textContent="Error: "+err.message;
+    }finally{
+      target.disabled=false;
+    }
+  };
 }
 
 onAuthStateChanged(auth,async user=>{
@@ -1601,6 +1794,7 @@ function renderView(view){
   clearPendingChatImage();
   $("composerWrap").classList.add("hidden");
   $("channelListWrap").classList.add("hidden");
+  $("inviteServerBtn").classList.add("hidden");
   $("leaveServerBtn").classList.add("hidden");
   $("deleteServerBtn").classList.add("hidden");
   $("dmHeaderProfileBtn").classList.add("hidden");
@@ -1632,7 +1826,7 @@ function renderView(view){
         <div class="cards-grid">
           <div class="card">
             <h3>Classrooms &amp; Member Lists</h3>
-            <p class="muted small">Join classrooms, see everyone in the room on the right, and click any member to view their profile.</p>
+            <p class="muted small">Join classrooms, invite friends via link, and click any member on the right to view their profile.</p>
             <button class="secondary xs" id="cardRoomsBtn" style="margin-top:10px">Open Directory</button>
           </div>
           <div class="card">
@@ -1919,6 +2113,10 @@ async function openServer(id){
   if(!isMember && !isOwner())return toast("Join this room first.");
 
   listenRoomMembers(id);
+
+  const inviteBtn=$("inviteServerBtn");
+  inviteBtn.classList.toggle("hidden", !isMember && !isOwner());
+  inviteBtn.onclick=()=>openCreateInviteModal(id,server.name);
 
   const leaveBtn=$("leaveServerBtn");
   leaveBtn.classList.toggle("hidden", !isMember || isOwner());
@@ -2372,6 +2570,7 @@ async function openDmWithUser(friendUid){
   clearPendingChatImage();
 
   $("channelListWrap").classList.add("hidden");
+  $("inviteServerBtn").classList.add("hidden");
   $("leaveServerBtn").classList.add("hidden");
   $("deleteServerBtn").classList.add("hidden");
   syncActiveNav();
