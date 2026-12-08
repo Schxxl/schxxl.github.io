@@ -10,70 +10,48 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-@font-face{
-  font-family:"Whitney";
-  src:url("whitneybook.otf") format("opentype");
-  font-weight:400;
-  font-style:normal;
-  font-display:swap;
-}
-@font-face{
-  font-family:"Whitney";
-  src:url("whitneymedium.otf") format("opentype");
-  font-weight:500;
-  font-style:normal;
-  font-display:swap;
-}
-@font-face{
-  font-family:"Whitney";
-  src:url("whitneysemibold.otf") format("opentype");
-  font-weight:600;
-  font-style:normal;
-  font-display:swap;
-}
-@font-face{
-  font-family:"Whitney";
-  src:url("whitneybold.otf") format("opentype");
-  font-weight:700 900;
-  font-style:normal;
-  font-display:swap;
-}
+@font-face{font-family:"Whitney";src:url("whitneybook.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Whitney";src:url("whitneymedium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Whitney";src:url("whitneysemibold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Whitney";src:url("whitneybold.otf") format("opentype");font-weight:700 900;font-style:normal;font-display:swap}
 
 :root{
   color-scheme:dark;
-  --bg:#121215;
-  --surface:#18181c;
-  --surface-2:#202026;
-  --surface-3:#2b2b34;
-  --text:#f4f4f6;
-  --muted:#a0a1ab;
-  --line:#2d2d36;
+  --bg:#141418;
+  --surface:#1b1b20;
+  --surface-2:#23232a;
+  --surface-3:#2e2e38;
+  --hover-row:rgba(255,255,255,.04);
+  --text:#f2f3f5;
+  --muted:#9496a1;
+  --line:#2b2b34;
   --accent:#7986b8;
   --accent-hover:#8d9acc;
   --accent-ink:#111216;
-  --accent-soft:rgba(121,134,184,.18);
+  --accent-soft:rgba(121,134,184,.16);
   --accent-border:rgba(121,134,184,.45);
-  --online:#22c55e;
-  --dnd:#ef4444;
+  --online:#23a55a;
+  --dnd:#f23f43;
   --danger:#ef4444;
-  --shadow:0 18px 44px rgba(0,0,0,.55);
+  --shadow:0 16px 40px rgba(0,0,0,.55);
   --ease:cubic-bezier(.22,1,.36,1);
 }
 [data-theme="light"]{
   color-scheme:light;
-  --bg:#f5f5f7;
-  --surface:#ffffff;
-  --surface-2:#ededf1;
-  --surface-3:#e2e2e8;
+  --bg:#ffffff;
+  --surface:#f6f6f8;
+  --surface-2:#ececf0;
+  --surface-3:#e1e1e8;
+  --hover-row:rgba(0,0,0,.035);
   --text:#18181b;
-  --muted:#63646e;
-  --line:#dcdce3;
-  --accent:#6674a8;
-  --accent-hover:#556396;
+  --muted:#60626c;
+  --line:#e0e0e6;
+  --accent:#5e6da3;
+  --accent-hover:#4f5d91;
   --accent-ink:#ffffff;
-  --accent-soft:rgba(102,116,168,.13);
-  --accent-border:rgba(102,116,168,.4);
-  --shadow:0 14px 34px rgba(24,24,27,.08);
+  --accent-soft:rgba(94,109,163,.12);
+  --accent-border:rgba(94,109,163,.4);
+  --shadow:0 12px 32px rgba(24,24,27,.1);
 }
 
 *{box-sizing:border-box}
@@ -82,94 +60,72 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font:400 16px/1.5 "Whitney","Inter",system-ui,-apple-system,sans-serif;
+  font:400 15.5px/1.45 "Whitney","Inter",system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
-  transition:background .2s var(--ease),color .2s var(--ease);
 }
 
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes msgIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-@keyframes slideDrawer{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(4px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes slideDrawer{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulseDot{0%,80%,100%{transform:scale(.7);opacity:.45}40%{transform:scale(1);opacity:1}}
 
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 
 button{
-  border:1.5px solid transparent;
+  border:1px solid transparent;
   cursor:pointer;
-  border-radius:9px;
-  padding:10px 16px;
+  border-radius:8px;
+  padding:9px 15px;
   background:var(--accent);
   color:var(--accent-ink);
   font-weight:700;
-  font-size:15px;
+  font-size:14.5px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  transition:transform .14s var(--ease),background .16s var(--ease),border-color .16s var(--ease),box-shadow .16s var(--ease),opacity .16s var(--ease);
+  gap:7px;
+  transition:background .14s var(--ease),border-color .14s var(--ease),transform .1s var(--ease),opacity .14s var(--ease);
 }
-button:hover:not(:disabled){
-  background:var(--accent-hover);
-  transform:translateY(-1px);
-}
-button:active:not(:disabled){
-  transform:translateY(0) scale(.98);
-  border-color:#ffffff;
-  box-shadow:0 0 0 3px var(--accent-soft);
-}
+button:hover:not(:disabled){background:var(--accent-hover)}
+button:active:not(:disabled){transform:scale(.98)}
 button.secondary{
   background:var(--surface-2);
   color:var(--text);
   border-color:var(--line);
 }
-button.secondary:hover:not(:disabled){
-  background:var(--surface-3);
-  border-color:var(--accent);
-}
+button.secondary:hover:not(:disabled){background:var(--surface-3);border-color:var(--accent-border)}
 button.ghost{
   background:transparent;
   color:var(--muted);
-  border-color:transparent;
-  padding:8px 10px;
+  padding:7px 9px;
 }
-button.ghost:hover:not(:disabled){
-  background:var(--surface-2);
-  color:var(--text);
-  transform:none;
-}
-button.danger{
-  background:var(--danger);
-  color:#fff;
-}
+button.ghost:hover:not(:disabled){background:var(--surface-2);color:var(--text)}
+button.danger{background:var(--danger);color:#fff}
 button.danger:hover:not(:disabled){background:#dc2626}
-button.icon-btn{padding:9px;border-radius:9px}
-button.xs{padding:6px 11px;font-size:13.5px;border-radius:7px}
-button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.icon-btn{padding:8px;border-radius:8px}
+button.xs{padding:5px 10px;font-size:13px;border-radius:7px}
+button:disabled{opacity:.45;cursor:not-allowed}
 
-input,select{
+input,select,textarea{
   width:100%;
-  padding:11px 14px;
-  border:1.5px solid var(--line);
-  border-radius:9px;
+  padding:10px 13px;
+  border:1px solid var(--line);
+  border-radius:8px;
   background:var(--surface-2);
   color:var(--text);
-  font-size:15.5px;
+  font-size:15px;
   outline:none;
-  transition:border-color .16s var(--ease),background .16s var(--ease);
+  transition:border-color .14s var(--ease),background .14s var(--ease);
 }
-input:focus,select:focus{
-  border-color:var(--accent);
-  background:var(--surface);
-}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);background:var(--bg)}
 
 .muted{color:var(--muted)}
-.small{font-size:13.5px}
-.mono{font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.small{font-size:13px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px}
 .hidden{display:none!important}
-.row{display:flex;align-items:center;gap:11px}
+.row{display:flex;align-items:center;gap:10px}
 .spread{justify-content:space-between}
-.stack{display:grid;gap:14px}
+.stack{display:grid;gap:12px}
 
 /* Auth Screen */
 #auth{
@@ -180,50 +136,35 @@ input:focus,select:focus{
   background:radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 55%), var(--bg);
 }
 .auth-card{
-  width:min(440px,100%);
+  width:min(420px,100%);
   background:var(--surface);
   border:1px solid var(--line);
-  padding:34px;
-  border-radius:16px;
+  padding:32px;
+  border-radius:14px;
   box-shadow:var(--shadow);
-  animation:popIn .32s var(--ease);
+  animation:popIn .28s var(--ease);
 }
 .auth-logo-wrap{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#18181b;
-  border:1.5px solid var(--line);
-  border-radius:12px;
-  height:76px;
-  padding:8px 16px;
-  margin-bottom:6px;
-  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:#18181b;border:1px solid var(--line);border-radius:10px;
+  height:72px;padding:8px 16px;margin-bottom:4px;overflow:hidden;
 }
-.auth-logo-wrap img{
-  height:64px;
-  width:auto;
-  transform:scale(1.45);
-  object-fit:contain;
-  display:block;
-}
-.auth-card h1{margin:4px 0 0;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.auth-logo-wrap img{height:60px;width:auto;transform:scale(1.45);object-fit:contain;display:block}
+.auth-card h1{margin:4px 0 0;font-size:23px;font-weight:700;letter-spacing:-.02em}
 .auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
-.error{color:#f87171;min-height:18px;font-size:14px;font-weight:500}
+.error{color:#f87171;min-height:18px;font-size:13.5px;font-weight:500}
 
-/* Full-Scale 2-Column App Layout */
+/* App Shell */
 #app{
   height:100vh;
   display:grid;
-  grid-template-columns:288px minmax(0,1fr);
+  grid-template-columns:272px minmax(0,1fr);
   overflow:hidden;
-  transition:grid-template-columns .24s var(--ease);
+  transition:grid-template-columns .22s var(--ease);
 }
-#app.sidebar-collapsed{
-  grid-template-columns:86px minmax(0,1fr);
-}
+#app.sidebar-collapsed{grid-template-columns:78px minmax(0,1fr)}
 
 /* Left Sidebar */
 .sidebar{
@@ -235,12 +176,10 @@ input:focus,select:focus{
   position:relative;
   user-select:none;
 }
-
-/* Brand Logo Header separated by clear line */
 .brand-header{
-  height:74px;
-  padding:10px 14px;
-  border-bottom:2px solid var(--line);
+  height:62px;
+  padding:8px 12px;
+  border-bottom:1px solid var(--line);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -248,69 +187,37 @@ input:focus,select:focus{
 }
 .logo-btn{
   background:#18181b;
-  border:1.5px solid var(--line);
-  border-radius:12px;
-  height:54px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  height:46px;
   width:100%;
   display:flex;
   align-items:center;
   justify-content:center;
   cursor:pointer;
   overflow:hidden;
-  transition:border-color .16s var(--ease),box-shadow .16s var(--ease),transform .12s var(--ease);
 }
-.logo-btn:hover{
-  border-color:var(--accent);
-}
-.logo-btn:active,
-.logo-btn.logo-clicked{
-  border-color:var(--accent);
-  box-shadow:0 0 0 3px var(--accent-soft);
-}
+.logo-btn:hover{border-color:var(--accent)}
+.logo-btn img.logo-open{height:46px;width:auto;max-width:96%;transform:scale(1.5);object-fit:contain;display:block}
+.logo-btn img.logo-small{height:38px;width:38px;transform:scale(1.2);object-fit:contain;display:block}
 
-/* Large Open Logo & Small Collapsed Logo */
-.logo-btn img.logo-open{
-  height:52px;
-  width:auto;
-  max-width:96%;
-  transform:scale(1.55);
-  object-fit:contain;
-  display:block;
-}
-.logo-btn img.logo-small{
-  height:44px;
-  width:44px;
-  transform:scale(1.22);
-  object-fit:contain;
-  display:block;
-}
-
-#app.sidebar-collapsed .brand-header{padding:10px}
-#app.sidebar-collapsed .logo-btn{width:58px;height:54px}
+#app.sidebar-collapsed .brand-header{padding:8px}
+#app.sidebar-collapsed .logo-btn{width:52px;height:46px}
 #app.sidebar-collapsed .logo-open{display:none!important}
 #app:not(.sidebar-collapsed) .logo-small{display:none!important}
 #app.sidebar-collapsed .hide-collapsed{display:none!important}
 
-.sidebar-scroll{
-  flex:1;
-  overflow-y:auto;
-  padding:14px 12px;
-}
-#app.sidebar-collapsed .sidebar-scroll{padding:14px 10px}
-
-.sidebar-divider{
-  height:1px;
-  background:var(--line);
-  margin:14px 6px;
-}
+.sidebar-scroll{flex:1;overflow-y:auto;padding:12px 10px}
+#app.sidebar-collapsed .sidebar-scroll{padding:12px 8px}
+.sidebar-divider{height:1px;background:var(--line);margin:12px 6px}
 
 .sec-head{
-  font-size:12px;
+  font-size:11.5px;
   font-weight:700;
   text-transform:uppercase;
   letter-spacing:.06em;
   color:var(--muted);
-  padding:6px 10px 7px;
+  padding:4px 8px 6px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -320,600 +227,437 @@ input:focus,select:focus{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
-  padding:10px 12px;
-  border-radius:10px;
-  border:1.5px solid transparent;
+  gap:9px;
+  padding:8px 10px;
+  border-radius:8px;
   color:var(--muted);
   font-weight:600;
-  font-size:15.5px;
+  font-size:15px;
   cursor:pointer;
-  margin:3px 0;
-  transition:background .14s var(--ease),color .14s var(--ease),border-color .14s var(--ease);
+  margin:2px 0;
+  transition:background .12s var(--ease),color .12s var(--ease);
 }
 .nav-row:hover{background:var(--surface-2);color:var(--text)}
-.nav-row:active{border-color:var(--accent)}
-.nav-row.active{
-  background:var(--accent-soft);
-  color:var(--text);
-  border-color:var(--accent-border);
-}
-.nav-row-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.nav-row.active{background:var(--surface-3);color:var(--text)}
+.nav-row-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .nav-row-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* Larger 22px Sidebar Vector Icons */
-.nav-icon{
-  width:24px;height:24px;
-  display:grid;place-items:center;
-  flex:none;
-  color:var(--accent);
-}
-.nav-icon svg{width:21px;height:21px}
+.nav-icon{width:22px;height:22px;display:grid;place-items:center;flex:none;color:var(--muted)}
+.nav-row.active .nav-icon,.nav-row:hover .nav-icon{color:var(--text)}
+.nav-icon svg{width:19px;height:19px}
 
-#app.sidebar-collapsed .nav-row{justify-content:center;padding:12px 0}
+#app.sidebar-collapsed .nav-row{justify-content:center;padding:10px 0}
 #app.sidebar-collapsed .nav-row-left{justify-content:center}
-#app.sidebar-collapsed .nav-icon{width:28px;height:28px}
-#app.sidebar-collapsed .nav-icon svg{width:24px;height:24px}
 
 .room-initial{
-  width:30px;height:30px;
-  border-radius:8px;
-  background:var(--surface-3);
-  color:var(--text);
-  font-size:14px;
-  font-weight:700;
-  display:grid;place-items:center;
-  flex:none;
+  width:28px;height:28px;border-radius:8px;background:var(--surface-2);color:var(--text);
+  font-size:13.5px;font-weight:700;display:grid;place-items:center;flex:none;border:1px solid var(--line);
 }
-.nav-row.active .room-initial{
-  background:var(--accent);
-  color:var(--accent-ink);
-}
+.nav-row.active .room-initial{background:var(--accent);color:var(--accent-ink);border-color:transparent}
 
 .unread-dot{
-  min-width:21px;height:21px;
-  padding:0 6px;
-  border-radius:99px;
-  background:var(--accent);
-  color:var(--accent-ink);
-  font-size:12px;
-  font-weight:700;
-  display:inline-grid;
-  place-items:center;
+  min-width:19px;height:19px;padding:0 5px;border-radius:99px;
+  background:var(--dnd);color:#fff;font-size:11.5px;font-weight:700;display:inline-grid;place-items:center;
 }
 
-.ch-del-btn{
-  opacity:0;
-  background:transparent;
-  color:var(--muted);
-  border:0;
-  padding:4px 7px;
-  font-size:14px;
-  border-radius:6px;
-}
+.ch-del-btn{opacity:0;background:transparent;color:var(--muted);border:0;padding:3px 6px;font-size:13px;border-radius:5px}
 .nav-row:hover .ch-del-btn{opacity:1}
-.ch-del-btn:hover{background:var(--danger);color:#fff;transform:none}
+.ch-del-btn:hover{background:var(--danger);color:#fff}
 
-/* Notify Button in Sidebar */
-.notify-sidebar-btn{
-  width:100%;
-  justify-content:flex-start;
-  padding:10px 12px;
-  margin-top:6px;
-  font-size:14.5px;
-}
-#app.sidebar-collapsed .notify-sidebar-btn{
-  justify-content:center;
-  padding:11px 0;
-}
+.notify-sidebar-btn{width:100%;justify-content:flex-start;padding:8px 10px;margin-top:6px;font-size:14px}
+#app.sidebar-collapsed .notify-sidebar-btn{justify-content:center;padding:10px 0}
 
-/* Discord-style Bottom User Dock */
+/* Bottom User Dock */
 .user-dock{
   border-top:1px solid var(--line);
   background:var(--surface-2);
-  padding:10px 12px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  position:relative;
-  flex:none;
+  padding:8px 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  position:relative;flex:none;
 }
 .user-dock-trigger{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:6px 8px;
-  border-radius:9px;
-  border:1.5px solid transparent;
-  cursor:pointer;
-  min-width:0;
-  flex:1;
-  transition:background .15s var(--ease),border-color .15s var(--ease);
+  display:flex;align-items:center;gap:9px;padding:5px 7px;border-radius:8px;
+  cursor:pointer;min-width:0;flex:1;
 }
 .user-dock-trigger:hover{background:var(--surface-3)}
-.user-dock-trigger:active{border-color:var(--accent)}
 
 .avatar-status-wrap{position:relative;flex:none}
 .presence-dot{
-  position:absolute;
-  bottom:-1px;right:-1px;
-  width:12px;height:12px;
-  border-radius:50%;
-  border:2px solid var(--surface-2);
-  background:var(--online);
+  position:absolute;bottom:-1px;right:-1px;width:11px;height:11px;border-radius:50%;
+  border:2px solid var(--surface-2);background:var(--online);
 }
 .presence-dot.dnd{background:var(--dnd)}
 
 .user-dock-info{min-width:0;flex:1}
-.user-dock-name{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
-.user-dock-sub{font-size:12.5px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-dock-name{font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.user-dock-sub{font-size:12px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-#app.sidebar-collapsed .user-dock{flex-direction:column;padding:10px 6px}
+#app.sidebar-collapsed .user-dock{flex-direction:column;padding:8px 4px}
 #app.sidebar-collapsed .user-dock-trigger{padding:4px;justify-content:center}
 
-/* User Status Popover */
 .status-popover{
-  position:absolute;
-  bottom:72px;
-  left:12px;
-  width:260px;
-  background:var(--surface);
-  border:1.5px solid var(--line);
-  border-radius:13px;
-  padding:11px;
-  box-shadow:var(--shadow);
-  z-index:25;
-  animation:popIn .18s var(--ease);
+  position:absolute;bottom:64px;left:10px;width:250px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;
+  box-shadow:var(--shadow);z-index:25;animation:popIn .16s var(--ease);
 }
 .status-opt{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:9px 11px;
-  border-radius:8px;
-  border:1px solid transparent;
-  cursor:pointer;
-  font-size:14.5px;
-  font-weight:600;
-  transition:background .14s var(--ease),border-color .14s var(--ease);
+  display:flex;align-items:center;justify-content:space-between;padding:8px 10px;
+  border-radius:7px;cursor:pointer;font-size:14px;font-weight:600;
 }
 .status-opt:hover{background:var(--surface-2)}
-.status-opt:active{border-color:var(--accent)}
-.status-opt.active{background:var(--accent-soft)}
-.dot-inline{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot-inline{width:9px;height:9px;border-radius:50%;display:inline-block}
 
-/* Main Stage + Optional Room Members Sidebar */
-.main{
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  min-height:0;
-  background:var(--bg);
-}
+/* Main Stage */
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg)}
 .topbar{
-  height:74px;
-  background:var(--surface);
-  border-bottom:2px solid var(--line);
-  padding:0 24px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex:none;
+  height:62px;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+  padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;
 }
-.topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
-.topbar-title{font-weight:700;font-size:18.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+.topbar-title{font-weight:700;font-size:17.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pill-tag{
-  font-family:"JetBrains Mono",monospace;
-  font-size:12px;
-  padding:4px 9px;
-  border-radius:7px;
-  background:var(--accent-soft);
-  color:var(--accent);
-  font-weight:700;
-  flex:none;
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;padding:3px 8px;
+  border-radius:6px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);font-weight:700;flex:none;
 }
 
-.stage-body{
-  flex:1;
-  display:flex;
-  min-height:0;
-  min-width:0;
-  position:relative;
+.chat-search-box{
+  display:flex;align-items:center;gap:6px;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:7px;padding:0 8px;height:32px;width:190px;
 }
-.stage-center{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  min-height:0;
-}
-.content{
-  flex:1;
-  overflow-y:auto;
-  padding:22px 26px;
-}
-.view-animate{animation:fadeIn .22s var(--ease)}
+.chat-search-box:focus-within{border-color:var(--accent);width:230px}
+.chat-search-box input{border:0;background:transparent;padding:0;font-size:13.5px;height:100%}
 
-/* Right-Side Room Member List */
+.stage-body{flex:1;display:flex;min-height:0;min-width:0;position:relative}
+.stage-center{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.content{flex:1;overflow-y:auto;padding:16px 0}
+.content.padded-view{padding:22px 26px}
+.view-animate{animation:fadeIn .18s var(--ease)}
+
+/* Right Members Rail */
 .members-rail{
-  width:248px;
-  background:var(--surface);
-  border-left:1px solid var(--line);
-  display:flex;
-  flex-direction:column;
-  min-height:0;
-  flex:none;
+  width:240px;background:var(--surface);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;min-height:0;flex:none;
 }
 .members-rail-head{
-  padding:14px 16px 10px;
-  font-size:12px;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.06em;
-  color:var(--muted);
-  border-bottom:1px solid var(--line);
+  padding:14px 14px 10px;font-size:11.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--muted);
 }
-.members-rail-list{
-  flex:1;
-  overflow-y:auto;
-  padding:10px;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
+.members-rail-list{flex:1;overflow-y:auto;padding:4px 8px 12px;display:flex;flex-direction:column;gap:2px}
 .member-item{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:8px 10px;
-  border-radius:9px;
-  border:1.5px solid transparent;
-  cursor:pointer;
-  transition:background .14s var(--ease),border-color .14s var(--ease);
+  display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;cursor:pointer;
 }
 .member-item:hover{background:var(--surface-2)}
-.member-item:active,.member-item.selected{
-  background:var(--accent-soft);
-  border-color:var(--accent-border);
-}
+.member-item.selected{background:var(--surface-3)}
 .member-item-info{min-width:0;flex:1}
-.member-item-name{font-weight:700;font-size:14.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-item-name{font-weight:600;font-size:14.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .member-item-handle{font-size:12px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* On-Site Inline Profile Drawer */
-.site-profile-drawer{
-  position:absolute;
-  top:14px;
-  right:262px;
-  width:320px;
-  max-width:calc(100vw - 32px);
-  background:var(--surface);
-  border:1.5px solid var(--accent-border);
-  border-radius:14px;
-  padding:18px;
-  box-shadow:var(--shadow);
-  z-index:20;
-  animation:slideDrawer .2s var(--ease);
+/* Inline Profile Drawer & Pinned Drawer */
+.site-profile-drawer,.pins-drawer{
+  position:absolute;top:12px;right:16px;width:340px;max-width:calc(100vw - 32px);
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;
+  box-shadow:var(--shadow);z-index:20;animation:slideDrawer .18s var(--ease);
+  max-height:78vh;overflow-y:auto;
 }
+.members-rail:not(.hidden) ~ .site-profile-drawer,
+.members-rail:not(.hidden) ~ .pins-drawer{right:254px}
 
-.card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:20px;
-}
-.card h3{margin:0 0 6px;font-size:17px}
-.cards-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:14px;
-  margin-top:16px;
-}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
 .formrow{display:flex;gap:10px;margin:10px 0;align-items:center}
 .formrow>*{flex:1;min-width:0}
 
 /* Avatars */
 .avatar{
-  width:40px;height:40px;
-  border-radius:50%;
-  background:var(--accent);
-  color:var(--accent-ink);
-  font-weight:700;
-  font-size:15.5px;
-  display:grid;place-items:center;
-  flex:none;overflow:hidden;
+  width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+  font-weight:700;font-size:15px;display:grid;place-items:center;flex:none;overflow:hidden;
 }
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar.large{width:76px;height:76px;font-size:26px}
+.avatar.large{width:72px;height:72px;font-size:25px}
 
-/* Full-Width Natural Message Feed */
-.message-list{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  width:100%;
+/* Real Chat Feed (Grouped, Borderless, Clean) */
+.message-list{display:flex;flex-direction:column;width:100%;padding-bottom:8px}
+
+.date-divider{
+  display:flex;align-items:center;gap:12px;margin:18px 22px 8px;
+  color:var(--muted);font-size:12px;font-weight:700;
 }
+.date-divider::before,.date-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
 .message{
+  position:relative;
   display:flex;
   gap:14px;
-  padding:12px 16px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  animation:msgIn .18s var(--ease);
+  padding:4px 22px;
+  margin-top:12px;
+  transition:background .1s ease;
 }
+.message.compact{
+  margin-top:0;
+  padding-top:2px;
+  padding-bottom:2px;
+}
+.message:hover{background:var(--hover-row)}
 .message.mentioned{
-  border-color:var(--accent);
-  background:linear-gradient(90deg, var(--accent-soft), var(--surface) 45%);
+  background:rgba(121,134,184,.11);
+  border-left:3px solid var(--accent);
+  padding-left:19px;
 }
-.message:hover{border-color:var(--surface-3)}
+.message.pinned-msg{
+  background:rgba(245,158,11,.06);
+  border-left:3px solid #f59e0b;
+  padding-left:19px;
+}
+.message.flash-highlight{
+  background:var(--accent-soft)!important;
+  transition:background .6s ease;
+}
+
+.msg-gutter{
+  width:38px;
+  flex:none;
+  display:flex;
+  justify-content:center;
+}
+.compact-time{
+  opacity:0;
+  font-family:"JetBrains Mono",monospace;
+  font-size:10.5px;
+  color:var(--muted);
+  line-height:22px;
+  user-select:none;
+}
+.message:hover .compact-time{opacity:1}
+
 .message-body{min-width:0;flex:1}
-.message-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
-.author-link{font-weight:700;font-size:15.5px;cursor:pointer}
-.author-link:hover{color:var(--accent);text-decoration:underline}
-.message-text{word-wrap:break-word;white-space:pre-wrap;line-height:1.48;font-size:15.5px}
+.message-header{display:flex;align-items:baseline;gap:8px;margin-bottom:2px;flex-wrap:wrap}
+.author-link{font-weight:700;font-size:15.5px;cursor:pointer;color:var(--text)}
+.author-link:hover{text-decoration:underline;color:var(--accent)}
+.role-chip{
+  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);
+}
+.msg-time{font-size:12px;color:var(--muted)}
+.edited-tag{font-size:11.5px;color:var(--muted);margin-left:4px}
+
+.message-text{word-wrap:break-word;white-space:pre-wrap;line-height:1.45;font-size:15.5px}
+.message-text code{
+  font-family:"JetBrains Mono",monospace;font-size:13px;
+  background:var(--surface-2);border:1px solid var(--line);padding:1px 5px;border-radius:5px;
+}
+.message-text a{color:var(--accent);text-decoration:underline}
+
+/* Reply Quote Strip above message */
+.reply-ref{
+  display:flex;align-items:center;gap:6px;
+  font-size:12.5px;color:var(--muted);
+  margin-bottom:4px;padding-left:8px;
+  border-left:2px solid var(--accent);
+  cursor:pointer;max-width:100%;overflow:hidden;
+}
+.reply-ref:hover{color:var(--text)}
+.reply-ref-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .mention-chip{
-  display:inline-block;
-  padding:0 6px;
-  border-radius:6px;
-  background:var(--accent-soft);
-  color:var(--accent);
-  font-weight:700;
+  display:inline-block;padding:0 5px;border-radius:5px;
+  background:var(--accent-soft);color:var(--accent);font-weight:600;
 }
 
-.msg-tools{
+/* Floating Discord-style Hover Toolbar */
+.msg-floating-bar{
+  position:absolute;
+  top:-14px;
+  right:22px;
   display:flex;
   align-items:center;
-  gap:5px;
-  opacity:0;
-  transition:opacity .14s var(--ease);
-}
-.message:hover .msg-tools,
-.message:focus-within .msg-tools{opacity:1}
-@media(hover:none){.msg-tools{opacity:1}}
-
-.react-pick{
-  background:var(--surface-2);
-  border:1px solid var(--line);
-  color:var(--text);
-  border-radius:7px;
-  padding:4px 8px;
-  font-size:12.5px;
-  font-weight:700;
-}
-.react-pick:hover{border-color:var(--accent);background:var(--surface-3);transform:none}
-
-.reactions-bar{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-top:9px;
-}
-.reaction-chip{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:4px 10px;
-  border-radius:99px;
-  font-size:13px;
-  font-weight:700;
-  background:var(--surface-2);
-  border:1px solid var(--line);
-  color:var(--text);
-  cursor:pointer;
-}
-.reaction-chip:hover{border-color:var(--accent);transform:none}
-.reaction-chip.mine{
-  background:var(--accent-soft);
-  border-color:var(--accent);
-}
-
-/* Interactive Polls inside Messages */
-.poll-card{
-  margin-top:10px;
-  padding:15px 16px;
-  background:var(--surface-2);
-  border:1px solid var(--line);
-  border-left:4px solid var(--accent);
-  border-radius:11px;
-  max-width:520px;
-}
-.poll-q{font-weight:700;font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.poll-opt{
-  position:relative;
-  padding:10px 13px;
-  margin:7px 0;
-  border-radius:9px;
-  border:1.5px solid var(--line);
+  gap:2px;
   background:var(--surface);
-  cursor:pointer;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  font-size:14.5px;
-  font-weight:600;
-  transition:border-color .15s var(--ease);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:3px;
+  box-shadow:0 4px 14px rgba(0,0,0,.28);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(2px);
+  transition:opacity .12s ease,transform .12s ease;
+  z-index:5;
+}
+.message:hover .msg-floating-bar,
+.message:focus-within .msg-floating-bar{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+@media(hover:none){
+  .msg-floating-bar{position:static;opacity:1;pointer-events:auto;box-shadow:none;background:transparent;border:0;padding:4px 0 0;margin-top:4px;flex-wrap:wrap}
+}
+
+.tool-btn{
+  background:transparent;border:0;color:var(--muted);
+  padding:4px 7px;border-radius:6px;font-size:13px;font-weight:600;
+}
+.tool-btn:hover{background:var(--surface-2);color:var(--text)}
+.tool-btn.danger-txt:hover{background:rgba(239,68,68,.15);color:var(--danger)}
+
+.reactions-bar{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.reaction-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:7px;
+  font-size:13px;font-weight:600;background:var(--surface-2);border:1px solid var(--line);color:var(--text);
+}
+.reaction-chip:hover{border-color:var(--accent)}
+.reaction-chip.mine{background:var(--accent-soft);border-color:var(--accent-border)}
+
+/* Inline Edit Box */
+.inline-edit-wrap{margin-top:4px;display:grid;gap:6px;max-width:680px}
+.inline-edit-wrap input{background:var(--surface-2);padding:8px 11px}
+
+/* Polls */
+.poll-card{
+  margin-top:8px;padding:14px 15px;background:var(--surface);
+  border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;max-width:480px;
+}
+.poll-q{font-weight:700;font-size:15.5px;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.poll-opt{
+  position:relative;padding:9px 12px;margin:6px 0;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);cursor:pointer;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;
 }
 .poll-opt:hover:not(.locked){border-color:var(--accent)}
 .poll-opt.voted{border-color:var(--accent)}
 .poll-opt.locked{cursor:default}
-.poll-fill{
-  position:absolute;
-  inset:0 auto 0 0;
-  background:var(--accent-soft);
-  z-index:0;
-  transition:width .3s var(--ease);
-}
+.poll-fill{position:absolute;inset:0 auto 0 0;background:var(--accent-soft);z-index:0;transition:width .28s var(--ease)}
 .poll-opt span{position:relative;z-index:1}
-.poll-foot{
+.poll-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:12.5px;color:var(--muted)}
+
+/* Images */
+.msg-image-wrap{margin-top:7px;display:inline-block;max-width:min(420px,100%)}
+.msg-image{display:block;max-width:100%;max-height:320px;border-radius:9px;border:1px solid var(--line);cursor:zoom-in}
+.msg-expiry{margin-top:4px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted)}
+.expired-box{margin-top:7px;padding:8px 11px;border-radius:8px;border:1px dashed var(--line);background:var(--surface);color:var(--muted);font-size:13px;display:inline-block}
+
+/* Composer + Reply Bar + Typing Indicator + Mention Autocomplete */
+.composer-wrap{
+  position:relative;
+  background:var(--bg);
+  padding:6px 22px 16px;
+  flex:none;
+}
+.typing-bar{
+  height:20px;
+  font-size:12.5px;
+  color:var(--muted);
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  margin-top:10px;
-  font-size:13px;
-  color:var(--muted);
+  gap:6px;
+  padding:0 4px 4px;
 }
+.typing-dots span{
+  display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);
+  margin-right:2px;animation:pulseDot 1.2s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
 
-/* Message Images */
-.msg-image-wrap{margin-top:9px;display:inline-block;max-width:min(440px,100%)}
-.msg-image{
-  display:block;max-width:100%;max-height:340px;
-  border-radius:10px;border:1px solid var(--line);cursor:zoom-in;
+.reply-banner,.pending-image-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 12px;margin-bottom:6px;
+  background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;
+  font-size:13.5px;
 }
-.msg-expiry{margin-top:5px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
-.expired-box{
-  margin-top:9px;padding:9px 12px;border-radius:9px;
-  border:1px dashed var(--line);background:var(--surface-2);color:var(--muted);font-size:13.5px;display:inline-block;
-}
+.pending-image-bar img{width:40px;height:40px;object-fit:cover;border-radius:6px}
 
-/* Composer */
-.composer-wrap{
+.mention-popup{
+  position:absolute;
+  bottom:72px;
+  left:22px;
+  width:280px;
   background:var(--surface);
-  border-top:1px solid var(--line);
-  padding:14px 24px 16px;
-  flex:none;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:5px;
+  box-shadow:var(--shadow);
+  z-index:22;
 }
-.pending-image-bar{
-  display:flex;align-items:center;gap:12px;padding:9px 13px;margin-bottom:10px;
-  background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;
+.mention-item{
+  display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;cursor:pointer;font-size:14px;
 }
-.pending-image-bar img{width:46px;height:46px;object-fit:cover;border-radius:7px}
-.composer{display:flex;gap:10px;align-items:center}
-.composer input:not([type]),.composer input[type="text"]{flex:1;height:46px}
-.send-plane-btn{
-  width:46px;height:46px;
-  padding:0;
-  border-radius:11px;
-  flex:none;
-}
+.mention-item:hover,.mention-item.active{background:var(--accent-soft)}
 
-/* Modern Upload Dropzone */
-.upload-dropzone{
-  border:1.5px dashed var(--accent-border);
+.composer{
+  display:flex;gap:8px;align-items:center;
   background:var(--surface-2);
-  border-radius:12px;
-  padding:18px;
-  text-align:center;
-  cursor:pointer;
-  transition:border-color .16s var(--ease),background .16s var(--ease);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:5px 7px;
 }
-.upload-dropzone:hover{
-  border-color:var(--accent);
-  background:var(--accent-soft);
+.composer:focus-within{border-color:var(--accent)}
+.composer input[type="text"],.composer input:not([type]){
+  flex:1;height:36px;border:0;background:transparent;padding:0 8px;
 }
+.send-plane-btn{width:38px;height:38px;padding:0;border-radius:8px;flex:none}
+
+.upload-dropzone{
+  border:1.5px dashed var(--accent-border);background:var(--surface-2);border-radius:10px;
+  padding:16px;text-align:center;cursor:pointer;
+}
+.upload-dropzone:hover{border-color:var(--accent);background:var(--accent-soft)}
 
 /* Active Call Banner */
 .call-banner{
-  background:var(--surface-2);
-  border-bottom:1px solid var(--line);
-  padding:16px 24px;
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-  animation:fadeIn .2s var(--ease);
+  background:var(--surface);border-bottom:1px solid var(--line);padding:14px 22px;
+  display:flex;flex-direction:column;gap:12px;animation:fadeIn .18s var(--ease);
 }
-.video-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:14px;
-  max-width:820px;
-}
-.video-tile{
-  background:#0d0d10;
-  border:1px solid var(--line);
-  border-radius:11px;
-  overflow:hidden;
-  aspect-ratio:16/10;
-  position:relative;
-}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;max-width:780px}
+.video-tile{background:#0d0d10;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/10;position:relative}
 .video-tile video{width:100%;height:100%;object-fit:cover;display:block}
-.video-label{
-  position:absolute;bottom:8px;left:8px;
-  background:rgba(0,0,0,.68);color:#fff;padding:3px 9px;border-radius:6px;font-size:13px;font-weight:600;
-}
+.video-label{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.68);color:#fff;padding:3px 8px;border-radius:5px;font-size:12.5px;font-weight:600}
 
-/* Invite Copy Box */
-.invite-link-box{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:8px 10px;
-  background:var(--surface-2);
-  border:1.5px solid var(--line);
-  border-radius:10px;
-}
-.invite-link-box input{
-  border:0;
-  background:transparent;
-  padding:4px 6px;
-  font-family:"JetBrains Mono",monospace;
-  font-size:13px;
-}
+.invite-link-box{display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px}
+.invite-link-box input{border:0;background:transparent;padding:4px 6px;font-family:"JetBrains Mono",monospace;font-size:12.5px}
 
 /* Modals & Toasts */
 .modal-backdrop{
-  position:fixed;inset:0;
-  background:rgba(0,0,0,.74);
-  backdrop-filter:blur(4px);
-  display:grid;place-items:center;
-  padding:18px;z-index:30;
+  position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(3px);
+  display:grid;place-items:center;padding:18px;z-index:30;
 }
 .modal{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:24px;
-  width:min(560px,100%);
-  max-height:88vh;
-  overflow-y:auto;
-  box-shadow:var(--shadow);
-  animation:popIn .2s var(--ease);
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;
+  width:min(540px,100%);max-height:88vh;overflow-y:auto;box-shadow:var(--shadow);animation:popIn .18s var(--ease);
 }
-.modal h2{margin:0;font-size:20px}
+.modal h2{margin:0;font-size:19px}
 
-.settings-tabs{
-  display:flex;gap:8px;margin:14px 0 16px;
-  border-bottom:1px solid var(--line);padding-bottom:12px;flex-wrap:wrap;
-}
-.stab{
-  background:transparent;color:var(--muted);border:1.5px solid transparent;
-  padding:7px 14px;border-radius:8px;font-size:14px;font-weight:600;
-}
-.stab:hover{background:var(--surface-2);color:var(--text);transform:none}
-.stab.active{background:var(--accent-soft);color:var(--text);border-color:var(--accent-border)}
+.settings-tabs{display:flex;gap:6px;margin:12px 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px;flex-wrap:wrap}
+.stab{background:transparent;color:var(--muted);padding:6px 12px;border-radius:7px;font-size:13.5px;font-weight:600}
+.stab:hover{background:var(--surface-2);color:var(--text)}
+.stab.active{background:var(--accent-soft);color:var(--text)}
 
 .toast{
-  position:fixed;bottom:22px;right:22px;
-  background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);
-  padding:14px 18px;border-radius:11px;box-shadow:var(--shadow);z-index:40;max-width:90vw;font-weight:600;font-size:15px;
-  animation:popIn .2s var(--ease);
+  position:fixed;bottom:20px;right:20px;background:var(--surface);border:1px solid var(--line);
+  border-left:4px solid var(--accent);padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);
+  z-index:40;max-width:90vw;font-weight:600;font-size:14.5px;animation:popIn .18s var(--ease);
 }
 
-.pfp-crop-wrap{display:grid;justify-items:center;gap:14px;margin-top:14px}
-#pfpCropCanvas{width:min(290px,72vw);aspect-ratio:1;border-radius:50%;background:#111;border:3px solid var(--accent);touch-action:none;cursor:grab}
-#pfpCropCanvas:active{cursor:grabbing}
+.pfp-crop-wrap{display:grid;justify-items:center;gap:12px;margin-top:12px}
+#pfpCropCanvas{width:min(280px,72vw);aspect-ratio:1;border-radius:50%;background:#111;border:3px solid var(--accent);touch-action:none;cursor:grab}
 
 .mobile-menu-btn{display:none}
 @media(max-width:900px){
   .members-rail{display:none}
-  .site-profile-drawer{right:16px}
+  .chat-search-box{display:none}
 }
 @media(max-width:760px){
   #app{grid-template-columns:minmax(0,1fr)!important}
-  .sidebar{
-    position:fixed;inset:0 auto 0 0;width:284px;z-index:25;
-    transform:translateX(-105%);transition:transform .22s var(--ease);
-  }
+  .sidebar{position:fixed;inset:0 auto 0 0;width:272px;z-index:25;transform:translateX(-105%);transition:transform .2s var(--ease)}
   #app.mobile-open .sidebar{transform:translateX(0)}
   .mobile-menu-btn{display:inline-flex}
-  .content{padding:16px}
-  .topbar{padding:0 16px}
-  .composer-wrap{padding:12px 16px}
+  .topbar{padding:0 14px}
+  .composer-wrap{padding:6px 12px 12px}
+  .message{padding:4px 12px}
 }
 </style>
 </head>
@@ -934,7 +678,7 @@ input:focus,select:focus{
       <h1>Sign in to Schxxl</h1>
       <p class="muted small" style="margin:3px 0 0">Classrooms, polls, and direct chats with friends.</p>
     </div>
-    <div id="pendingInviteBanner" class="hidden" style="padding:10px 12px;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:9px;font-size:13.5px;font-weight:600">
+    <div id="pendingInviteBanner" class="hidden" style="padding:10px 12px;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:8px;font-size:13px;font-weight:600">
       Sign in to accept your classroom invite link.
     </div>
     <div class="stack">
@@ -965,7 +709,7 @@ input:focus,select:focus{
         </svg>
 
         <img class="logo-small" src="logo-small.png" alt="Schxxl" onerror="this.style.display='none';document.getElementById('fallbackSmallSvg').classList.remove('hidden')">
-        <svg id="fallbackSmallSvg" class="logo-small hidden" width="40" height="40" viewBox="0 0 64 64" fill="none">
+        <svg id="fallbackSmallSvg" class="logo-small hidden" width="38" height="38" viewBox="0 0 64 64" fill="none">
           <path d="M10 18H22L32 28L42 18H54L40 32L54 46H42L32 36L22 46H10L24 32L10 18Z" fill="#ffffff"/>
           <rect x="28" y="28" width="28" height="20" rx="10" fill="#7986b8"/>
           <polygon points="48,46 54,53 41,47" fill="#7986b8"/>
@@ -1019,7 +763,7 @@ input:focus,select:focus{
         <span class="nav-icon" style="color:inherit">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </span>
-        <span class="hide-collapsed" id="notifyBtnText">Activate Notifications</span>
+        <span class="hide-collapsed" id="notifyBtnText">Notifications</span>
       </button>
 
       <div class="sidebar-divider"></div>
@@ -1027,7 +771,7 @@ input:focus,select:focus{
       <div id="channelListWrap" class="hidden">
         <div class="sec-head hide-collapsed">
           <span id="sideRoomLabel">Channels</span>
-          <button type="button" class="secondary hidden" id="addChannelSidebar" style="padding:3px 8px;font-size:12px">+ Add</button>
+          <button type="button" class="secondary hidden" id="addChannelSidebar" style="padding:2px 7px;font-size:11.5px">+ Add</button>
         </div>
         <div id="channelList"></div>
         <div class="sidebar-divider"></div>
@@ -1035,11 +779,11 @@ input:focus,select:focus{
 
       <div class="sec-head hide-collapsed">
         <span>Classrooms</span>
-        <button type="button" class="secondary hidden" id="createServerIcon" style="padding:3px 8px;font-size:12px">+ New</button>
+        <button type="button" class="secondary hidden" id="createServerIcon" style="padding:2px 7px;font-size:11.5px">+ New</button>
       </div>
       <div id="myServers"></div>
 
-      <div id="ownerNav" class="nav-row hidden" data-view="admin" title="Staff Panel" style="margin-top:14px">
+      <div id="ownerNav" class="nav-row hidden" data-view="admin" title="Staff Panel" style="margin-top:12px">
         <div class="nav-row-left">
           <span class="nav-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -1051,19 +795,19 @@ input:focus,select:focus{
 
     <div class="user-dock">
       <div class="status-popover hidden" id="statusPopover">
-        <div style="padding:6px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:6px">
-          <strong id="popDisplayName" style="display:block;font-size:15.5px">User</strong>
+        <div style="padding:5px 7px 7px;border-bottom:1px solid var(--line);margin-bottom:5px">
+          <strong id="popDisplayName" style="display:block;font-size:15px">User</strong>
           <span class="small muted" id="popHandleRole">@user · Student</span>
         </div>
         <div class="status-opt" data-set-status="online">
-          <span class="row" style="gap:9px"><span class="dot-inline" style="background:var(--online)"></span> Online</span>
+          <span class="row" style="gap:8px"><span class="dot-inline" style="background:var(--online)"></span> Online</span>
           <span class="small muted" id="checkOnline"></span>
         </div>
         <div class="status-opt" data-set-status="dnd">
-          <span class="row" style="gap:9px"><span class="dot-inline" style="background:var(--dnd)"></span> Do Not Disturb</span>
+          <span class="row" style="gap:8px"><span class="dot-inline" style="background:var(--dnd)"></span> Do Not Disturb</span>
           <span class="small muted" id="checkDnd"></span>
         </div>
-        <div style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px">
+        <div style="border-top:1px solid var(--line);margin-top:5px;padding-top:5px">
           <div class="status-opt" id="popOpenProfile"><span>My Profile Card</span></div>
           <div class="status-opt" id="popLogout" style="color:var(--danger)"><span>Sign out</span></div>
         </div>
@@ -1071,7 +815,7 @@ input:focus,select:focus{
 
       <div class="user-dock-trigger" id="userDockTrigger" title="Status &amp; Profile">
         <div class="avatar-status-wrap">
-          <div class="avatar" id="userAvatar" style="width:36px;height:36px;font-size:14.5px">?</div>
+          <div class="avatar" id="userAvatar" style="width:34px;height:34px;font-size:14px">?</div>
           <span class="presence-dot" id="myPresenceDot"></span>
         </div>
         <div class="user-dock-info hide-collapsed">
@@ -1081,7 +825,7 @@ input:focus,select:focus{
       </div>
 
       <button type="button" class="ghost icon-btn" id="openSettingsModalBtn" title="User Settings">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
@@ -1093,25 +837,29 @@ input:focus,select:focus{
     <header class="topbar">
       <div class="topbar-left">
         <button type="button" class="secondary icon-btn mobile-menu-btn" id="mobileMenuBtn" title="Menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <span class="pill-tag" id="stageBadge">HOME</span>
         <span class="topbar-title" id="pageTitle">Home</span>
       </div>
-      <div class="row" style="gap:9px;flex:none">
+      <div class="row" style="gap:8px;flex:none">
+        <div class="chat-search-box hidden" id="chatSearchWrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="chatSearchInput" placeholder="Search chat...">
+        </div>
+        <button type="button" class="ghost icon-btn hidden" id="togglePinsBtn" title="Pinned Messages">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
         <button type="button" class="secondary xs hidden" id="startCallBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           Call
         </button>
         <button type="button" class="secondary xs hidden" id="dmHeaderProfileBtn">Profile</button>
-        <button type="button" class="secondary xs hidden" id="inviteServerBtn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          Invite
-        </button>
-        <button type="button" class="secondary xs hidden" id="leaveServerBtn">Leave Room</button>
-        <button type="button" class="danger xs hidden" id="deleteServerBtn">Delete Room</button>
+        <button type="button" class="secondary xs hidden" id="inviteServerBtn">Invite</button>
+        <button type="button" class="secondary xs hidden" id="leaveServerBtn">Leave</button>
+        <button type="button" class="danger xs hidden" id="deleteServerBtn">Delete</button>
         <button type="button" class="ghost icon-btn" id="themeBtn" title="Toggle Light/Dark">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
       </div>
     </header>
@@ -1137,30 +885,42 @@ input:focus,select:focus{
 
     <div class="stage-body">
       <div class="stage-center">
-        <div class="content" id="view"></div>
+        <div class="content padded-view" id="view"></div>
 
         <div class="composer-wrap hidden" id="composerWrap">
+          <div class="typing-bar" id="typingBar"></div>
+
+          <div class="mention-popup hidden" id="mentionPopup"></div>
+
+          <div class="reply-banner hidden" id="replyBanner">
+            <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+              Replying to <strong id="replyToAuthor">User</strong>: <span class="muted" id="replyToSnippet">...</span>
+            </div>
+            <button type="button" class="ghost xs" id="cancelReplyBtn" style="padding:2px 7px">Cancel</button>
+          </div>
+
           <div class="pending-image-bar hidden" id="pendingImageBar">
-            <img id="pendingImageThumb" alt="Preview">
-            <div style="flex:1;min-width:0">
-              <div style="font-weight:700;font-size:14px" id="pendingImageName">image.webp</div>
-              <div class="small muted">Auto-expires after 3 days</div>
+            <div class="row" style="min-width:0">
+              <img id="pendingImageThumb" alt="Preview">
+              <div style="min-width:0">
+                <div style="font-weight:700;font-size:13.5px" id="pendingImageName">image.webp</div>
+                <div class="small muted">Auto-expires after 3 days</div>
+              </div>
             </div>
             <button type="button" class="secondary xs" id="clearPendingImage">Remove</button>
           </div>
 
           <form class="composer" id="composer">
-            <button type="button" class="secondary xs" id="openPollModalBtn" title="Create a poll" style="height:46px;padding:0 13px">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              Poll
+            <button type="button" class="ghost icon-btn" id="openPollModalBtn" title="Create a poll">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
             </button>
             <input type="file" id="chatImageInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
-            <button type="button" class="secondary icon-btn" id="attachImageBtn" title="Attach image (3-day limit)" style="width:46px;height:46px">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <button type="button" class="ghost icon-btn" id="attachImageBtn" title="Attach image">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             </button>
-            <input id="messageInput" maxlength="2000" placeholder="Message... (type @username to mention)">
+            <input id="messageInput" maxlength="2000" autocomplete="off" placeholder="Message... (@ to mention, **bold**, `code`)">
             <button type="submit" class="send-plane-btn" id="sendMsgBtn" title="Send">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 2L11 13"></path>
                 <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
               </svg>
@@ -1175,6 +935,7 @@ input:focus,select:focus{
       </aside>
 
       <div class="site-profile-drawer hidden" id="siteProfileDrawer"></div>
+      <div class="pins-drawer hidden" id="pinsDrawer"></div>
     </div>
   </main>
 </section>
@@ -1207,7 +968,7 @@ const CHAT_IMG_MAX_BYTES = 4 * 1024 * 1024;
 const CHAT_IMG_MAX_DIMENSION = 1440;
 const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
 const FIVE_MIN_MS = 5 * 60 * 1000;
-const QUICK_REACTIONS = ["+1", "Love", "Haha", "Fire", "Eyes"];
+const QUICK_REACTIONS = ["👍", "❤️", "😂", "🔥", "👀"];
 
 async function compressImage(file, maxDimension = PFP_MAX_DIMENSION, maxBytes = PFP_MAX_BYTES, outName = "schxxl-upload.webp") {
   if (!file || !file.type.startsWith("image/")) throw new Error("Choose an image file.");
@@ -1268,28 +1029,30 @@ function avatarMarkup(name, photoURL, extraClass = "") {
 const $ = id => document.getElementById(id);
 let currentUser = null, profile = null;
 let activeServer = null, activeChannel = null, activeDmId = null, activeDmFriendUid = null;
-let stopMessages = null, stopServers = null, stopFriendReqs = null, stopDmThreads = null, stopIncomingCalls = null, stopRoomDoc = null;
+let stopMessages = null, stopServers = null, stopFriendReqs = null, stopDmThreads = null, stopIncomingCalls = null, stopRoomDoc = null, stopTyping = null;
 let activeView = "home";
 let selectedPfpFile = null;
 let pendingChatImageFile = null, pendingChatImagePreviewUrl = null;
+let pendingReply = null;
+let roomMembersCache = [];
+let latestMessagesCache = [];
+let activeCollectionPath = null;
 let incomingRequests = [];
 let dmThreads = [];
 let unreadDmSenders = new Set();
 let initialDmSyncDone = false;
 let initialMsgSyncDone = false;
+let typingWriteTimeout = null;
 
-/* Capture ?invite=CODE immediately on page load so it survives login */
+/* Capture ?invite=CODE on load */
 (function captureInviteFromUrl(){
   const params = new URLSearchParams(window.location.search);
   const code = params.get("invite")?.trim().toUpperCase();
   if(code && /^[A-Z0-9]{4,12}$/.test(code)){
     sessionStorage.setItem("schxxl-pending-invite", code);
-    const cleanUrl = window.location.origin + window.location.pathname;
-    window.history.replaceState({}, document.title, cleanUrl);
+    window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
   }
-  if(sessionStorage.getItem("schxxl-pending-invite")){
-    $("pendingInviteBanner")?.classList.remove("hidden");
-  }
+  if(sessionStorage.getItem("schxxl-pending-invite")) $("pendingInviteBanner")?.classList.remove("hidden");
 })();
 
 function makeInviteCode(len = 6){
@@ -1298,7 +1061,6 @@ function makeInviteCode(len = 6){
   for(let i=0;i<len;i++) out += chars[Math.floor(Math.random()*chars.length)];
   return out;
 }
-
 function buildInviteUrl(code){
   return `${window.location.origin}${window.location.pathname}?invite=${encodeURIComponent(code)}`;
 }
@@ -1308,29 +1070,42 @@ const nouns=["Yellow","Tiger","Penguin","Mango","Comet","Panda","Waffle","Otter"
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const makeUsername=()=>pick(adjectives)+pick(nouns)+String(Math.floor(Math.random()*90+10));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const toast=m=>{$("toastRoot").innerHTML=`<div class="toast">${esc(m)}</div>`;setTimeout(()=>$("toastRoot").innerHTML="",3400)};
-const isOwner=()=>!!currentUser && currentUser.uid===OWNER_UID && OWNER_UID!=="PASTE_YOUR_FIREBASE_AUTH_UID_HERE";
+const toast=m=>{$("toastRoot").innerHTML=`<div class="toast">${esc(m)}</div>`;setTimeout(()=>$("toastRoot").innerHTML="",3200)};
+const isOwner=()=>!!currentUser && currentUser.uid===OWNER_UID;
 const isStaff=()=>isOwner()||profile?.role==="moderator";
 const setError=m=>$("authError").textContent=m;
 const getDmThreadId=(uid1,uid2)=>[uid1,uid2].sort().join("_");
+
+/* Rich Message Formatting: inline code, bold, italic, links, @mentions */
+function formatMessageHtml(text){
+  let s = esc(text);
+  s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+  s = s.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  s = s.replace(/(^|\s)(@[A-Za-z0-9_.-]{2,32})/g, '$1<span class="mention-chip">$2</span>');
+  return s;
+}
+
+function getDayLabel(dateObj){
+  if(!dateObj) return "Today";
+  const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.round((today - d) / 86400000);
+  if(diffDays === 0) return "Today";
+  if(diffDays === 1) return "Yesterday";
+  return dateObj.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+}
 
 /* Desktop Browser Notifications + Chime */
 function updateNotifyButtonUI(){
   const btn=$("activateNotifyBtn"), txt=$("notifyBtnText");
   if(!btn || !txt)return;
-  if(!("Notification" in window)){
-    txt.textContent="Notifications Unsupported";
-    btn.disabled=true;
-    return;
-  }
-  if(Notification.permission==="granted"){
-    txt.textContent="Notifications Active";
-    btn.style.borderColor="var(--accent-border)";
-  } else if(Notification.permission==="denied"){
-    txt.textContent="Notifications Blocked";
-  } else {
-    txt.textContent="Activate Notifications";
-  }
+  if(!("Notification" in window)){ txt.textContent="No Notifications"; btn.disabled=true; return; }
+  if(Notification.permission==="granted"){ txt.textContent="Notifications On"; btn.style.borderColor="var(--accent-border)"; }
+  else if(Notification.permission==="denied"){ txt.textContent="Notifications Blocked"; }
+  else { txt.textContent="Enable Notifications"; }
 }
 
 $("activateNotifyBtn").onclick=async()=>{
@@ -1339,10 +1114,8 @@ $("activateNotifyBtn").onclick=async()=>{
   const perm=await Notification.requestPermission();
   updateNotifyButtonUI();
   if(perm==="granted"){
-    toast("Notifications activated! You will be notified on DMs and @mentions.");
-    new Notification("Schxxl Notifications Active",{body:"You will be notified when someone DMs or @mentions you.",icon:"logo-small.png"});
-  } else {
-    toast("Notification permission was not granted.");
+    toast("Notifications activated!");
+    new Notification("Schxxl Notifications Active",{body:"You will be notified on DMs and @mentions.",icon:"logo-small.png"});
   }
 };
 
@@ -1365,10 +1138,10 @@ function playNotifyBeep(){
     const osc=ctx.createOscillator(), gain=ctx.createGain();
     osc.type="sine"; osc.frequency.setValueAtTime(660,ctx.currentTime);
     osc.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+0.09);
-    gain.gain.setValueAtTime(0.06,ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.16);
+    gain.gain.setValueAtTime(0.05,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.15);
     osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(); osc.stop(ctx.currentTime+0.16);
+    osc.start(); osc.stop(ctx.currentTime+0.15);
   }catch{}
 }
 
@@ -1380,60 +1153,47 @@ function textMentionsMe(text){
   return (handleTag && lower.includes(handleTag)) || (dispTag && lower.includes(dispTag));
 }
 
-function formatMessageHtml(text){
-  const escaped = esc(text);
-  return escaped.replace(/(^|\s)(@[A-Za-z0-9_.-]{2,32})/g, '$1<span class="mention-chip">$2</span>');
-}
-
 function animateStage(){
   const v=$("view");
   v.classList.remove("view-animate");
   void v.offsetWidth;
   v.classList.add("view-animate");
 }
-
 function closeMobileSidebar(){ $("app")?.classList.remove("mobile-open"); }
 
 /* Theme & Sidebar Collapse */
-function theme(t){
-  document.documentElement.dataset.theme=t;
-  localStorage.setItem("schxxl-theme",t);
-}
+function theme(t){ document.documentElement.dataset.theme=t; localStorage.setItem("schxxl-theme",t); }
 theme(localStorage.getItem("schxxl-theme")||"dark");
 $("themeBtn").onclick=()=>theme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 
 if(localStorage.getItem("schxxl-sidebar-collapsed")==="1") $("app").classList.add("sidebar-collapsed");
 $("collapseSidebarBtn").onclick=()=>{
-  const btn=$("collapseSidebarBtn");
-  btn.classList.add("logo-clicked");
-  setTimeout(()=>btn.classList.remove("logo-clicked"),280);
   $("app").classList.toggle("sidebar-collapsed");
   localStorage.setItem("schxxl-sidebar-collapsed",$("app").classList.contains("sidebar-collapsed")?"1":"0");
 };
 $("mobileMenuBtn").onclick=()=>$("app").classList.toggle("mobile-open");
 
-/* Bottom User Dock & Status Popover */
+/* Bottom User Dock & Popovers */
 function syncPresenceUI(){
   const st = profile?.status === "dnd" ? "dnd" : "online";
   $("myPresenceDot").classList.toggle("dnd", st === "dnd");
   $("myStatusText").textContent = st === "dnd" ? "Do Not Disturb" : "Online";
-  $("checkOnline").textContent = st === "online" ? "Active" : "";
-  $("checkDnd").textContent = st === "dnd" ? "Active" : "";
+  $("checkOnline").textContent = st === "online" ? "✓" : "";
+  $("checkDnd").textContent = st === "dnd" ? "✓" : "";
 }
 
-$("userDockTrigger").onclick=e=>{
-  e.stopPropagation();
-  $("statusPopover").classList.toggle("hidden");
-};
+$("userDockTrigger").onclick=e=>{ e.stopPropagation(); $("statusPopover").classList.toggle("hidden"); };
 document.addEventListener("click",e=>{
   const pop=$("statusPopover");
-  if(pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && !$("userDockTrigger").contains(e.target)){
-    pop.classList.add("hidden");
-  }
+  if(pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && !$("userDockTrigger").contains(e.target)) pop.classList.add("hidden");
   const drawer=$("siteProfileDrawer");
   if(drawer && !drawer.classList.contains("hidden") && !drawer.contains(e.target) && !e.target.closest(".member-item")){
     drawer.classList.add("hidden");
     document.querySelectorAll(".member-item").forEach(m=>m.classList.remove("selected"));
+  }
+  const pins=$("pinsDrawer");
+  if(pins && !pins.classList.contains("hidden") && !pins.contains(e.target) && !$("togglePinsBtn").contains(e.target)){
+    pins.classList.add("hidden");
   }
 });
 
@@ -1445,15 +1205,12 @@ document.querySelectorAll("[data-set-status]").forEach(el=>{
       await updateDoc(doc(db,"users",currentUser.uid),{status:next});
       profile.status=next;
       syncPresenceUI();
-      toast(next==="dnd"?"Status set to Do Not Disturb":"Status set to Online");
+      toast(next==="dnd"?"Status: Do Not Disturb":"Status: Online");
     }catch(err){toast("Could not update status: "+err.message)}
   };
 });
 
-$("popOpenProfile").onclick=()=>{
-  $("statusPopover").classList.add("hidden");
-  openUserProfileModal(currentUser.uid);
-};
+$("popOpenProfile").onclick=()=>{ $("statusPopover").classList.add("hidden"); openUserProfileModal(currentUser.uid); };
 $("popLogout").onclick=()=>signOut(auth);
 $("openSettingsModalBtn").onclick=()=>openSettingsModal("profile");
 
@@ -1466,21 +1223,10 @@ async function ensureProfile(user){
     if(nameSnap.exists()) throw new Error("Username collision. Please sign out and sign in again.");
     tx.set(nameRef,{uid:user.uid,createdAt:serverTimestamp()});
     tx.set(ref,{
-      uid:user.uid,
-      username,
-      displayName:username,
-      usernameLower:lower,
-      createdAt:serverTimestamp(),
-      lastUsernameChange:null,
-      lastDisplayNameChange:null,
-      photoURL:null,
-      bio:"",
-      status:"online",
-      friends:[],
-      role:"member",
-      banned:false,
-      timeoutUntil:null,
-      anonymous:user.isAnonymous
+      uid:user.uid,username,displayName:username,usernameLower:lower,
+      createdAt:serverTimestamp(),lastUsernameChange:null,lastDisplayNameChange:null,
+      photoURL:null,bio:"",status:"online",friends:[],role:"member",
+      banned:false,timeoutUntil:null,anonymous:user.isAnonymous
     });
   });
   profile=(await getDoc(ref)).data();
@@ -1522,15 +1268,9 @@ async function checkPendingInvite(){
 
   try{
     const invSnap = await getDoc(doc(db,"invites",code));
-    if(!invSnap.exists()) return toast("That invite link is invalid or has been deleted.");
+    if(!invSnap.exists()) return toast("That invite link is invalid.");
     const inv = invSnap.data();
-
-    if(inv.expiresAt?.toMillis && inv.expiresAt.toMillis() < Date.now()){
-      return toast("That invite link has expired.");
-    }
-    if(inv.maxUses && (inv.uses || 0) >= inv.maxUses){
-      return toast("That invite link has reached its maximum uses.");
-    }
+    if(inv.expiresAt?.toMillis && inv.expiresAt.toMillis() < Date.now()) return toast("That invite link has expired.");
 
     const serverSnap = await getDoc(doc(db,"servers",inv.serverId));
     if(!serverSnap.exists()) return toast("That classroom no longer exists.");
@@ -1543,16 +1283,16 @@ async function checkPendingInvite(){
 
     $("modalRoot").innerHTML=`
       <div class="modal-backdrop" id="inviteAcceptBg">
-        <div class="modal" style="width:min(440px,100%)">
+        <div class="modal" style="width:min(420px,100%)">
           <div class="row spread">
             <h2>Classroom Invite</h2>
             <button type="button" class="secondary icon-btn" id="closeInviteAccept">X</button>
           </div>
           <div class="card" style="margin:14px 0;background:var(--surface-2)">
             <div class="row">
-              <div class="avatar" style="border-radius:11px">${esc((server.name||"R")[0].toUpperCase())}</div>
+              <div class="avatar" style="border-radius:10px">${esc((server.name||"R")[0].toUpperCase())}</div>
               <div>
-                <strong style="font-size:18px;display:block">${esc(server.name)}</strong>
+                <strong style="font-size:17px;display:block">${esc(server.name)}</strong>
                 <span class="small muted">${esc(server.teacherName||"Classroom")} · ${server.memberIds?.length||0} members</span>
               </div>
             </div>
@@ -1565,55 +1305,41 @@ async function checkPendingInvite(){
       </div>`;
 
     $("inviteAcceptBg").onclick=e=>{
-      if(e.target.id==="inviteAcceptBg"||e.target.id==="closeInviteAccept"||e.target.id==="declineJoinInviteBtn"){
-        $("modalRoot").innerHTML="";
-      }
+      if(e.target.id==="inviteAcceptBg"||e.target.id==="closeInviteAccept"||e.target.id==="declineJoinInviteBtn") $("modalRoot").innerHTML="";
     };
 
     $("confirmJoinInviteBtn").onclick=async btn=>{
       btn.currentTarget.disabled=true;
       try{
-        await updateDoc(doc(db,"servers",inv.serverId),{
-          memberIds:arrayUnion(currentUser.uid),
-          lastInviteCode:code
-        });
+        await updateDoc(doc(db,"servers",inv.serverId),{memberIds:arrayUnion(currentUser.uid),lastInviteCode:code});
         updateDoc(doc(db,"invites",code),{uses:increment(1)}).catch(()=>{});
         $("modalRoot").innerHTML="";
         toast(`Joined "${server.name}"!`);
         openServer(inv.serverId);
-      }catch(err){
-        btn.currentTarget.disabled=false;
-        toast("Could not join via invite: "+err.message);
-      }
+      }catch(err){ btn.currentTarget.disabled=false; toast("Could not join: "+err.message); }
     };
-  }catch(e){
-    toast("Could not check invite link: "+e.message);
-  }
+  }catch(e){ toast("Could not check invite link: "+e.message); }
 }
 
-/* Generate & Copy Room Invite Link Modal */
 async function openCreateInviteModal(serverId, serverName){
   const code = makeInviteCode(6);
   const url = buildInviteUrl(code);
-
   $("modalRoot").innerHTML=`
     <div class="modal-backdrop" id="genInviteBg">
-      <div class="modal" style="width:min(470px,100%)">
+      <div class="modal" style="width:min(460px,100%)">
         <div class="row spread">
           <h2>Invite to ${esc(serverName)}</h2>
           <button type="button" class="secondary icon-btn" id="closeGenInvite">X</button>
         </div>
-        <p class="small muted" style="margin:8px 0 14px">Share this link with classmates so they can join directly—even if the room is unlisted.</p>
-
+        <p class="small muted" style="margin:8px 0 12px">Share this link with classmates so they can join directly.</p>
         <div class="stack">
-          <label class="small" style="font-weight:700">Link Expiration
-            <select id="inviteExpirySelect" style="margin-top:5px">
+          <label class="small" style="font-weight:700">Expiration
+            <select id="inviteExpirySelect" style="margin-top:4px">
               <option value="86400000">24 hours</option>
               <option value="604800000" selected>7 days</option>
               <option value="0">Never expires</option>
             </select>
           </label>
-
           <div class="invite-link-box">
             <input id="generatedInviteInput" readonly value="${esc(url)}">
             <button type="button" class="xs" id="copyInviteBtn" style="flex:none">Create &amp; Copy</button>
@@ -1623,10 +1349,7 @@ async function openCreateInviteModal(serverId, serverName){
       </div>
     </div>`;
 
-  $("genInviteBg").onclick=e=>{
-    if(e.target.id==="genInviteBg"||e.target.id==="closeGenInvite") $("modalRoot").innerHTML="";
-  };
-
+  $("genInviteBg").onclick=e=>{ if(e.target.id==="genInviteBg"||e.target.id==="closeGenInvite") $("modalRoot").innerHTML=""; };
   let created = false;
   $("copyInviteBtn").onclick=async btn=>{
     const target=btn.currentTarget;
@@ -1635,28 +1358,16 @@ async function openCreateInviteModal(serverId, serverName){
       if(!created){
         const ttlMs = Number($("inviteExpirySelect").value);
         const expiresAt = ttlMs > 0 ? Timestamp.fromMillis(Date.now() + ttlMs) : null;
-        await setDoc(doc(db,"invites",code),{
-          code,
-          serverId,
-          serverName,
-          createdBy:currentUser.uid,
-          expiresAt,
-          maxUses:null,
-          uses:0,
-          createdAt:serverTimestamp()
-        });
+        await setDoc(doc(db,"invites",code),{code,serverId,serverName,createdBy:currentUser.uid,expiresAt,maxUses:null,uses:0,createdAt:serverTimestamp()});
         created = true;
         $("inviteExpirySelect").disabled = true;
       }
       await navigator.clipboard.writeText(url);
       target.textContent="Copied!";
-      $("inviteModalStatus").textContent="Invite link saved and copied to clipboard.";
+      $("inviteModalStatus").textContent="Invite link copied to clipboard.";
       toast("Invite link copied!");
-    }catch(err){
-      $("inviteModalStatus").textContent="Error: "+err.message;
-    }finally{
-      target.disabled=false;
-    }
+    }catch(err){ $("inviteModalStatus").textContent="Error: "+err.message; }
+    finally{ target.disabled=false; }
   };
 }
 
@@ -1667,9 +1378,8 @@ onAuthStateChanged(auth,async user=>{
     await ensureProfile(user);
     profile=(await getDoc(doc(db,"users",user.uid))).data();
     if(profile?.banned){await signOut(auth);toast("This account cannot access Schxxl.");return}
-    if(profile?.timeoutUntil?.toMillis && profile.timeoutUntil.toMillis()>Date.now()) toast("Your account is temporarily timed out.");
     showApp();
-  }catch(e){console.error(e);toast("Could not load your profile: "+e.message);showAuth()}
+  }catch(e){console.error(e);toast("Could not load profile: "+e.message);showAuth()}
 });
 
 $("loginBtn").onclick=async()=>{setError("");try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value)}catch(e){setError(e.message)}};
@@ -1678,12 +1388,8 @@ $("googleBtn").onclick=async()=>{setError("");try{await signInWithPopup(auth,new
 $("anonBtn").onclick=async()=>{setError("");try{await signInAnonymously(auth)}catch(e){setError(e.message)}};
 
 function syncActiveNav(){
-  document.querySelectorAll("[data-view]").forEach(x=>{
-    x.classList.toggle("active",!activeServer && !activeDmId && x.dataset.view===activeView);
-  });
-  document.querySelectorAll("[data-server]").forEach(x=>{
-    x.classList.toggle("active",x.dataset.server===activeServer);
-  });
+  document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",!activeServer && !activeDmId && x.dataset.view===activeView));
+  document.querySelectorAll("[data-server]").forEach(x=>x.classList.toggle("active",x.dataset.server===activeServer));
 }
 
 function listenServers(){
@@ -1697,7 +1403,7 @@ function listenServers(){
           <span class="room-initial">${esc(x.name.slice(0,1).toUpperCase())}</span>
           <span class="nav-row-label hide-collapsed">${esc(x.name)}</span>
         </div>
-      </div>`).join("") || `<div class="small muted hide-collapsed" style="padding:4px 10px">No rooms joined</div>`;
+      </div>`).join("") || `<div class="small muted hide-collapsed" style="padding:4px 8px">No rooms joined</div>`;
     document.querySelectorAll("[data-server]").forEach(el=>el.onclick=()=>{closeMobileSidebar();openServer(el.dataset.server)});
     syncActiveNav();
   });
@@ -1709,10 +1415,7 @@ function listenFriendRequests(){
   stopFriendReqs=onSnapshot(q,s=>{
     incomingRequests=s.docs.map(d=>({id:d.id,...d.data()}));
     const badge=$("friendReqBadge");
-    if(badge){
-      badge.textContent=incomingRequests.length;
-      badge.classList.toggle("hidden",incomingRequests.length===0);
-    }
+    if(badge){ badge.textContent=incomingRequests.length; badge.classList.toggle("hidden",incomingRequests.length===0); }
     if(activeView==="friends" && !activeServer && !activeDmId) renderFriends();
   });
 }
@@ -1730,7 +1433,6 @@ function listenDmThreads(){
   const q=query(collection(db,"dms"),where("participants","array-contains",currentUser.uid));
   stopDmThreads=onSnapshot(q,s=>{
     dmThreads=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.lastAt?.toMillis?.()||0)-(a.lastAt?.toMillis?.()||0));
-
     if(initialDmSyncDone){
       s.docChanges().forEach(change=>{
         if(change.type==="modified" || change.type==="added"){
@@ -1750,13 +1452,10 @@ function listenDmThreads(){
   });
 }
 
-/* Pending Image Handling */
+/* Pending Image & Reply State */
 function clearPendingChatImage(){
   pendingChatImageFile=null;
-  if(pendingChatImagePreviewUrl){
-    URL.revokeObjectURL(pendingChatImagePreviewUrl);
-    pendingChatImagePreviewUrl=null;
-  }
+  if(pendingChatImagePreviewUrl){ URL.revokeObjectURL(pendingChatImagePreviewUrl); pendingChatImagePreviewUrl=null; }
   $("chatImageInput").value="";
   $("pendingImageBar").classList.add("hidden");
 }
@@ -1777,10 +1476,155 @@ $("messageInput").addEventListener("paste",e=>{
   if(item){const f=item.getAsFile();if(f){e.preventDefault();setPendingChatImage(f)}}
 });
 
+function setReplyTarget(msgId, username, text){
+  pendingReply = { id: msgId, username: username || "Member", text: (text || "[Attachment]").slice(0, 120) };
+  $("replyToAuthor").textContent = pendingReply.username;
+  $("replyToSnippet").textContent = pendingReply.text;
+  $("replyBanner").classList.remove("hidden");
+  $("messageInput").focus();
+}
+function clearReplyTarget(){
+  pendingReply = null;
+  $("replyBanner").classList.add("hidden");
+}
+$("cancelReplyBtn").onclick = clearReplyTarget;
+
+/* Live Typing Broadcast & Listener */
+function getTypingCollectionPath(){
+  if(activeServer && activeChannel) return ["servers", activeServer, "channels", activeChannel, "typing"];
+  if(activeDmId) return ["dms", activeDmId, "typing"];
+  return null;
+}
+
+async function setTypingState(isTyping){
+  const path = getTypingCollectionPath();
+  if(!path || !currentUser || !profile) return;
+  const ref = doc(db, ...path, currentUser.uid);
+  try{
+    if(isTyping){
+      await setDoc(ref, { username: getShownName(profile), updatedAt: serverTimestamp() });
+    } else {
+      await deleteDoc(ref).catch(()=>{});
+    }
+  }catch{}
+}
+
+function attachTypingListener(){
+  if(stopTyping){ stopTyping(); stopTyping = null; }
+  $("typingBar").innerHTML = "";
+  const path = getTypingCollectionPath();
+  if(!path) return;
+  stopTyping = onSnapshot(collection(db, ...path), snap => {
+    const now = Date.now();
+    const activeTypers = snap.docs
+      .filter(d => d.id !== currentUser.uid)
+      .map(d => d.data())
+      .filter(d => d.updatedAt?.toMillis && (now - d.updatedAt.toMillis()) < 6500)
+      .map(d => d.username);
+
+    if(!activeTypers.length){
+      $("typingBar").innerHTML = "";
+    } else {
+      const label = activeTypers.length === 1
+        ? `<strong>${esc(activeTypers[0])}</strong> is typing...`
+        : activeTypers.length === 2
+        ? `<strong>${esc(activeTypers[0])}</strong> and <strong>${esc(activeTypers[1])}</strong> are typing...`
+        : `Several people are typing...`;
+      $("typingBar").innerHTML = `<span class="typing-dots"><span></span><span></span><span></span></span> ${label}`;
+    }
+  });
+}
+
+/* @Mention Autocomplete Menu */
+let mentionMatches = [], mentionSelectedIdx = 0;
+
+function updateMentionAutocomplete(){
+  const inp = $("messageInput");
+  const popup = $("mentionPopup");
+  const val = inp.value;
+  const cursor = inp.selectionStart || val.length;
+  const before = val.slice(0, cursor);
+  const match = before.match(/(?:^|\s)@([A-Za-z0-9_.-]*)$/);
+
+  if(!match || !roomMembersCache.length){
+    popup.classList.add("hidden");
+    mentionMatches = [];
+    return;
+  }
+
+  const queryTerm = match[1].toLowerCase();
+  mentionMatches = roomMembersCache
+    .filter(m => m.uid !== currentUser.uid && (
+      m.username.toLowerCase().includes(queryTerm) ||
+      getShownName(m).toLowerCase().includes(queryTerm)
+    ))
+    .slice(0, 6);
+
+  if(!mentionMatches.length){
+    popup.classList.add("hidden");
+    return;
+  }
+
+  mentionSelectedIdx = Math.min(mentionSelectedIdx, mentionMatches.length - 1);
+  popup.innerHTML = mentionMatches.map((m, idx) => `
+    <div class="mention-item ${idx===mentionSelectedIdx?"active":""}" data-mention-idx="${idx}">
+      ${avatarMarkup(getShownName(m), m.photoURL, "")}
+      <div style="min-width:0;flex:1">
+        <div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(getShownName(m))}</div>
+        <div class="small muted">@${esc(m.username)}</div>
+      </div>
+    </div>`).join("");
+  popup.classList.remove("hidden");
+
+  popup.querySelectorAll("[data-mention-idx]").forEach(el => {
+    el.onmousedown = e => {
+      e.preventDefault();
+      applyMentionSelection(Number(el.dataset.mentionIdx));
+    };
+  });
+}
+
+function applyMentionSelection(idx){
+  const m = mentionMatches[idx];
+  if(!m) return;
+  const inp = $("messageInput");
+  const val = inp.value;
+  const cursor = inp.selectionStart || val.length;
+  const before = val.slice(0, cursor);
+  const after = val.slice(cursor);
+  const replaced = before.replace(/@([A-Za-z0-9_.-]*)$/, `@${m.username} `);
+  inp.value = replaced + after;
+  inp.focus();
+  inp.setSelectionRange(replaced.length, replaced.length);
+  $("mentionPopup").classList.add("hidden");
+  mentionMatches = [];
+}
+
+$("messageInput").addEventListener("input", () => {
+  updateMentionAutocomplete();
+  clearTimeout(typingWriteTimeout);
+  setTypingState(true);
+  typingWriteTimeout = setTimeout(() => setTypingState(false), 3500);
+});
+
+$("messageInput").addEventListener("keydown", e => {
+  if(!$("mentionPopup").classList.contains("hidden") && mentionMatches.length){
+    if(e.key === "ArrowDown"){ e.preventDefault(); mentionSelectedIdx = (mentionSelectedIdx + 1) % mentionMatches.length; updateMentionAutocomplete(); }
+    else if(e.key === "ArrowUp"){ e.preventDefault(); mentionSelectedIdx = (mentionSelectedIdx - 1 + mentionMatches.length) % mentionMatches.length; updateMentionAutocomplete(); }
+    else if(e.key === "Enter" || e.key === "Tab"){ e.preventDefault(); applyMentionSelection(mentionSelectedIdx); }
+    else if(e.key === "Escape"){ $("mentionPopup").classList.add("hidden"); }
+  }
+});
+
 function hideRoomSidebarElements(){
   if(stopRoomDoc){stopRoomDoc();stopRoomDoc=null}
+  if(stopTyping){stopTyping();stopTyping=null}
   $("membersRail").classList.add("hidden");
   $("siteProfileDrawer").classList.add("hidden");
+  $("pinsDrawer").classList.add("hidden");
+  $("chatSearchWrap").classList.add("hidden");
+  $("togglePinsBtn").classList.add("hidden");
+  $("chatSearchInput").value = "";
 }
 
 function renderView(view){
@@ -1789,9 +1633,11 @@ function renderView(view){
   activeChannel=null;
   activeDmId=null;
   activeDmFriendUid=null;
+  roomMembersCache=[];
   if(stopMessages){stopMessages();stopMessages=null}
   hideRoomSidebarElements();
   clearPendingChatImage();
+  clearReplyTarget();
   $("composerWrap").classList.add("hidden");
   $("channelListWrap").classList.add("hidden");
   $("inviteServerBtn").classList.add("hidden");
@@ -1804,19 +1650,20 @@ function renderView(view){
   const badges={home:"HOME",discover:"ROOMS",dms:"DMS",friends:"FRIENDS",admin:"STAFF"};
   $("pageTitle").textContent=titles[view]||view;
   $("stageBadge").textContent=badges[view]||"SCHXXL";
+  $("view").classList.add("padded-view");
   syncActiveNav();
   animateStage();
 
   if(view==="home"){
     $("view").innerHTML=`
-      <div style="max-width:920px">
+      <div style="max-width:900px">
         <div class="card">
           <div class="row spread" style="flex-wrap:wrap;gap:12px">
             <div>
-              <h2 style="margin:0 0 4px;font-size:23px">Welcome back, ${esc(getShownName(profile))}</h2>
-              <p class="muted small" style="margin:0">Jump into a classroom on the left, message a friend, or browse open rooms.</p>
+              <h2 style="margin:0 0 4px;font-size:21px">Welcome back, ${esc(getShownName(profile))}</h2>
+              <p class="muted small" style="margin:0">Pick a classroom on the left, message a friend, or browse open rooms.</p>
             </div>
-            <div class="row" style="gap:9px">
+            <div class="row" style="gap:8px">
               ${isOwner()?`<button id="homeCreateRoom">+ Create Room</button>`:""}
               <button class="secondary" id="homeBrowseRooms">Browse Rooms</button>
               <button class="secondary" id="homeOpenDms">Direct Messages</button>
@@ -1825,18 +1672,18 @@ function renderView(view){
         </div>
         <div class="cards-grid">
           <div class="card">
-            <h3>Classrooms &amp; Member Lists</h3>
-            <p class="muted small">Join classrooms, invite friends via link, and click any member on the right to view their profile.</p>
+            <h3>Classrooms</h3>
+            <p class="muted small">Join classrooms, run polls, pin important notes, and @mention classmates.</p>
             <button class="secondary xs" id="cardRoomsBtn" style="margin-top:10px">Open Directory</button>
           </div>
           <div class="card">
             <h3>Direct Messages &amp; Calls</h3>
-            <p class="muted small">Chat 1-on-1 with accepted friends, @mention classmates, or start a voice/video call.</p>
+            <p class="muted small">Chat 1-on-1 with accepted friends or start a live voice/video call.</p>
             <button class="secondary xs" id="cardDmsBtn" style="margin-top:10px">Open DMs</button>
           </div>
           <div class="card">
             <h3>Friends</h3>
-            <p class="muted small">Look up classmates by handle to view their profile card and send friend requests.</p>
+            <p class="muted small">Search classmates by @handle to view their profile and send friend requests.</p>
             <button class="secondary xs" id="cardFriendsBtn" style="margin-top:10px">Find Friends</button>
           </div>
         </div>
@@ -1857,7 +1704,7 @@ function renderView(view){
 document.querySelectorAll("[data-view]").forEach(x=>x.onclick=()=>{closeMobileSidebar();renderView(x.dataset.view)});
 $("createServerIcon").onclick=createServerModal;
 
-/* Owner-only Room Creation, Deletion & Member Leave */
+/* Owner-only Room Creation & Deletion */
 function createServerModal(){
   if(!isOwner())return toast("Only the platform owner can create rooms.");
   $("modalRoot").innerHTML=`
@@ -1867,9 +1714,9 @@ function createServerModal(){
           <h2>Create a Classroom</h2>
           <button class="secondary icon-btn" id="closeModal">X</button>
         </div>
-        <div class="stack" style="margin-top:14px">
-          <label class="small" style="font-weight:700">Room Name<input id="newServerName" maxlength="50" placeholder="e.g. AP Chemistry" style="margin-top:5px"></label>
-          <label class="small" style="font-weight:700">Teacher / Organizer<input id="teacherName" maxlength="50" placeholder="Optional" style="margin-top:5px"></label>
+        <div class="stack" style="margin-top:12px">
+          <label class="small" style="font-weight:700">Room Name<input id="newServerName" maxlength="50" placeholder="e.g. AP Chemistry" style="margin-top:4px"></label>
+          <label class="small" style="font-weight:700">Teacher / Organizer<input id="teacherName" maxlength="50" placeholder="Optional" style="margin-top:4px"></label>
           <label class="row small" style="cursor:pointer"><input id="discoverable" type="checkbox" checked style="width:auto"> Show in Browse Rooms</label>
           <button id="confirmCreate">Create Room</button>
         </div>
@@ -1910,14 +1757,10 @@ async function deleteServerById(serverId, serverName){
 async function leaveServerById(serverId, serverName){
   if(!confirm(`Leave "${serverName}"?`))return;
   try{
-    await updateDoc(doc(db,"servers",serverId),{
-      memberIds:arrayRemove(currentUser.uid)
-    });
+    await updateDoc(doc(db,"servers",serverId),{memberIds:arrayRemove(currentUser.uid)});
     toast(`Left "${serverName}".`);
     renderView("home");
-  }catch(e){
-    toast("Could not leave room: "+e.message);
-  }
+  }catch(e){toast("Could not leave room: "+e.message)}
 }
 
 async function deleteChannelById(serverId, channelId, channelName){
@@ -1939,7 +1782,7 @@ async function renderDiscover(){
         <input id="discoverSearch" placeholder="Search classrooms or teachers...">
         <button id="searchServers" style="flex:0 0 auto">Search</button>
       </div>
-      <div id="discoverResults" class="stack" style="margin-top:14px"></div>
+      <div id="discoverResults" class="stack" style="margin-top:12px"></div>
     </div>`;
   const run=async()=>{
     const term=$("discoverSearch").value.trim().toLowerCase();
@@ -1948,9 +1791,9 @@ async function renderDiscover(){
     $("discoverResults").innerHTML=items.map(s=>`
       <div class="card row spread" style="gap:12px">
         <div class="row" style="min-width:0">
-          <div class="avatar" style="border-radius:11px">${esc(s.name.slice(0,1).toUpperCase())}</div>
+          <div class="avatar" style="border-radius:10px">${esc(s.name.slice(0,1).toUpperCase())}</div>
           <div style="min-width:0">
-            <strong style="font-size:16.5px">${esc(s.name)}</strong>
+            <strong style="font-size:16px">${esc(s.name)}</strong>
             <div class="small muted">${esc(s.teacherName||"Classroom")} · ${s.memberIds?.length||0} members</div>
           </div>
         </div>
@@ -1987,6 +1830,7 @@ function listenRoomMembers(serverId){
     $("membersRailCount").textContent = `Members — ${memberIds.length}`;
     const userSnaps = await Promise.all(memberIds.map(uid=>getDoc(doc(db,"users",uid))));
     const members = userSnaps.filter(s=>s.exists()).map(s=>({uid:s.id,...s.data()}));
+    roomMembersCache = members;
 
     $("membersRailList").innerHTML = members.map(m=>{
       const shown = getShownName(m);
@@ -2042,36 +1886,28 @@ async function openInlineMemberDrawer(targetUid){
 
     const roleLabel = targetUid===OWNER_UID ? "Owner" : u.role==="moderator" ? "Mod" : "Student";
     let buttonsHtml = "";
-    if(isMe){
-      buttonsHtml = `<button type="button" class="secondary xs" id="drawerEditMe" style="width:100%">Edit My Profile</button>`;
-    } else if(isFriend){
-      buttonsHtml = `
-        <button type="button" class="xs" id="drawerDmBtn" style="flex:1">DM</button>
-        <button type="button" class="secondary xs" id="drawerUnfriendBtn">Unfriend</button>`;
-    } else if(reqState==="sent"){
-      buttonsHtml = `<button type="button" class="secondary xs" disabled style="width:100%">Friend Request Sent</button>`;
-    } else if(reqState==="incoming"){
-      buttonsHtml = `<button type="button" class="xs" id="drawerAcceptBtn" style="width:100%">Accept Friend Request</button>`;
-    } else {
-      buttonsHtml = `<button type="button" class="xs" id="drawerAddFriendBtn" style="width:100%">+ Add Friend</button>`;
-    }
+    if(isMe) buttonsHtml = `<button type="button" class="secondary xs" id="drawerEditMe" style="width:100%">Edit My Profile</button>`;
+    else if(isFriend) buttonsHtml = `<button type="button" class="xs" id="drawerDmBtn" style="flex:1">DM</button><button type="button" class="secondary xs" id="drawerUnfriendBtn">Unfriend</button>`;
+    else if(reqState==="sent") buttonsHtml = `<button type="button" class="secondary xs" disabled style="width:100%">Friend Request Sent</button>`;
+    else if(reqState==="incoming") buttonsHtml = `<button type="button" class="xs" id="drawerAcceptBtn" style="width:100%">Accept Friend Request</button>`;
+    else buttonsHtml = `<button type="button" class="xs" id="drawerAddFriendBtn" style="width:100%">+ Add Friend</button>`;
 
     drawer.innerHTML = `
-      <div class="row spread" style="align-items:flex-start;margin-bottom:12px">
+      <div class="row spread" style="align-items:flex-start;margin-bottom:10px">
         <div class="row">
           ${avatarMarkup(shown,u.photoURL)}
           <div>
-            <strong style="font-size:16px;display:block">${esc(shown)}</strong>
+            <strong style="font-size:15.5px;display:block">${esc(shown)}</strong>
             <span class="small muted">@${esc(u.username)} · ${esc(roleLabel)}</span>
           </div>
         </div>
-        <button type="button" class="ghost icon-btn" id="closeDrawerBtn" style="padding:4px 7px">X</button>
+        <button type="button" class="ghost icon-btn" id="closeDrawerBtn" style="padding:3px 6px">X</button>
       </div>
-      <div class="small" style="margin-bottom:10px;display:flex;align-items:center;gap:6px">
+      <div class="small" style="margin-bottom:8px;display:flex;align-items:center;gap:6px">
         <span class="dot-inline" style="background:${u.status==="dnd"?"var(--dnd)":"var(--online)"}"></span>
         <span>${u.status==="dnd"?"Do Not Disturb":"Online"}</span>
       </div>
-      <div class="small" style="padding:10px;background:var(--surface-2);border-radius:8px;margin-bottom:12px">
+      <div class="small" style="padding:9px;background:var(--surface-2);border-radius:8px;margin-bottom:10px">
         ${u.bio ? esc(u.bio) : `<span class="muted">No bio set.</span>`}
       </div>
       <div class="row" style="gap:8px">${buttonsHtml}</div>
@@ -2080,18 +1916,9 @@ async function openInlineMemberDrawer(targetUid){
     $("closeDrawerBtn").onclick=()=>drawer.classList.add("hidden");
     $("drawerEditMe")?.addEventListener("click",()=>{drawer.classList.add("hidden");openSettingsModal("profile")});
     $("drawerDmBtn")?.addEventListener("click",()=>{drawer.classList.add("hidden");openDmWithUser(targetUid)});
-    $("drawerAddFriendBtn")?.addEventListener("click",async()=>{
-      await sendFriendRequest(targetUid,shown);
-      openInlineMemberDrawer(targetUid);
-    });
-    $("drawerAcceptBtn")?.addEventListener("click",async()=>{
-      await acceptFriendRequest(reverseReqId,targetUid);
-      openInlineMemberDrawer(targetUid);
-    });
-    $("drawerUnfriendBtn")?.addEventListener("click",async()=>{
-      await removeFriend(targetUid,shown);
-      openInlineMemberDrawer(targetUid);
-    });
+    $("drawerAddFriendBtn")?.addEventListener("click",async()=>{await sendFriendRequest(targetUid,shown);openInlineMemberDrawer(targetUid)});
+    $("drawerAcceptBtn")?.addEventListener("click",async()=>{await acceptFriendRequest(reverseReqId,targetUid);openInlineMemberDrawer(targetUid)});
+    $("drawerUnfriendBtn")?.addEventListener("click",async()=>{await removeFriend(targetUid,shown);openInlineMemberDrawer(targetUid)});
   }catch(e){toast("Could not load member: "+e.message)}
 }
 
@@ -2101,6 +1928,7 @@ async function openServer(id){
   activeDmFriendUid=null;
   if(stopMessages){stopMessages();stopMessages=null}
   clearPendingChatImage();
+  clearReplyTarget();
   $("composerWrap").classList.add("hidden");
   $("dmHeaderProfileBtn").classList.add("hidden");
   $("startCallBtn").classList.add("hidden");
@@ -2136,7 +1964,7 @@ async function openServer(id){
   $("channelList").innerHTML=channels.map(c=>`
     <div class="nav-row" data-channel="${esc(c.id)}" title="${esc(c.name)}">
       <div class="nav-row-left">
-        <span class="nav-icon" style="font-weight:700;font-size:18px">#</span>
+        <span class="nav-icon" style="font-weight:700;font-size:17px">#</span>
         <span class="nav-row-label hide-collapsed">${esc(c.name)}</span>
       </div>
       ${isOwner()?`<button type="button" class="ch-del-btn hide-collapsed" data-del-ch="${esc(c.id)}" data-del-ch-name="${esc(c.name)}" title="Delete channel">X</button>`:""}
@@ -2151,21 +1979,14 @@ async function openServer(id){
     };
   });
   document.querySelectorAll("[data-del-ch]").forEach(btn=>{
-    btn.onclick=e=>{
-      e.stopPropagation();
-      deleteChannelById(id,btn.dataset.delCh,btn.dataset.delChName);
-    };
+    btn.onclick=e=>{ e.stopPropagation(); deleteChannelById(id,btn.dataset.delCh,btn.dataset.delChName); };
   });
 
   $("addChannelSidebar").classList.toggle("hidden",!isOwner());
   $("addChannelSidebar").onclick=()=>addChannelModal(id,channels.length);
 
-  if(channels.length){
-    openChannel(id,channels[0].id,channels[0].name);
-  }else{
-    $("pageTitle").textContent=server.name;
-    $("view").innerHTML='<p class="muted">No channels in this room yet.</p>';
-  }
+  if(channels.length) openChannel(id,channels[0].id,channels[0].name);
+  else { $("pageTitle").textContent=server.name; $("view").innerHTML='<p class="muted" style="padding:20px">No channels in this room yet.</p>'; }
 }
 
 function addChannelModal(serverId,position){
@@ -2205,7 +2026,7 @@ $("openPollModalBtn").onclick=()=>{
           <h2>Create a Poll</h2>
           <button type="button" class="secondary icon-btn" id="closePollModal">X</button>
         </div>
-        <div class="stack" style="margin-top:14px">
+        <div class="stack" style="margin-top:12px">
           <label class="small" style="font-weight:700">Question<input id="pollQuestion" maxlength="140" placeholder="Ask the class or your friend..." style="margin-top:4px"></label>
           <div class="stack" id="pollOptionsWrap" style="gap:8px">
             <input class="poll-opt-input" maxlength="80" placeholder="Option 1">
@@ -2231,21 +2052,11 @@ $("openPollModalBtn").onclick=()=>{
     if(!question)return toast("Enter a poll question.");
     if(opts.length<2)return toast("Enter at least 2 options.");
 
-    const pollObj={
-      question,
-      options:opts.map(text=>({text,votes:[]})),
-      closed:false
-    };
+    const pollObj={question,options:opts.map(text=>({text,votes:[]})),closed:false};
     const shown=getShownName(profile);
     const payload={
-      uid:currentUser.uid,
-      username:shown,
-      handle:profile.username,
-      photoURL:profile.photoURL||null,
-      text:"",
-      poll:pollObj,
-      reactions:{},
-      createdAt:serverTimestamp()
+      uid:currentUser.uid,username:shown,handle:profile.username,photoURL:profile.photoURL||null,
+      text:"",poll:pollObj,reactions:{},createdAt:serverTimestamp()
     };
 
     try{
@@ -2253,18 +2064,65 @@ $("openPollModalBtn").onclick=()=>{
         await addDoc(collection(db,"servers",activeServer,"channels",activeChannel,"messages"),payload);
       } else if(activeDmId){
         await addDoc(collection(db,"dms",activeDmId,"messages"),payload);
-        await updateDoc(doc(db,"dms",activeDmId),{
-          lastMessage:`Poll: ${question}`,
-          lastAt:serverTimestamp(),
-          lastSenderUid:currentUser.uid
-        });
+        await updateDoc(doc(db,"dms",activeDmId),{lastMessage:`Poll: ${question}`,lastAt:serverTimestamp(),lastSenderUid:currentUser.uid});
       }
       $("modalRoot").innerHTML="";
     }catch(e){toast("Could not send poll: "+e.message)}
   };
 };
 
-/* Message Builder (Text + @Mentions + Images + Polls + Reactions + Delete) */
+/* Pinned Messages Drawer */
+$("togglePinsBtn").onclick = e => {
+  e.stopPropagation();
+  const drawer = $("pinsDrawer");
+  drawer.classList.toggle("hidden");
+  if(drawer.classList.contains("hidden")) return;
+
+  const pinned = latestMessagesCache.filter(m => m.pinned);
+  drawer.innerHTML = `
+    <div class="row spread" style="margin-bottom:10px">
+      <strong style="font-size:15px">Pinned Messages (${pinned.length})</strong>
+      <button type="button" class="ghost icon-btn" id="closePinsBtn" style="padding:3px 6px">X</button>
+    </div>
+    ${pinned.length ? `<div class="stack" style="gap:8px">
+      ${pinned.map(p => `
+        <div style="padding:10px;background:var(--surface-2);border-radius:8px;border:1px solid var(--line);cursor:pointer" data-jump-msg="${esc(p.id)}">
+          <div class="row spread" style="margin-bottom:3px">
+            <strong class="small">${esc(p.username || "Member")}</strong>
+            <span class="mono muted">${p.createdAt?.toDate?.().toLocaleDateString?.() || ""}</span>
+          </div>
+          <div class="small">${p.text ? formatMessageHtml(p.text) : (p.poll ? `Poll: ${esc(p.poll.question)}` : "[Image]")}</div>
+        </div>`).join("")}
+    </div>` : `<p class="small muted">No pinned messages in this chat yet. Hover a message and click Pin.</p>`}
+  `;
+
+  $("closePinsBtn").onclick = () => drawer.classList.add("hidden");
+  drawer.querySelectorAll("[data-jump-msg]").forEach(el => {
+    el.onclick = () => {
+      drawer.classList.add("hidden");
+      jumpToMessage(el.dataset.jumpMsg);
+    };
+  });
+};
+
+function jumpToMessage(msgId){
+  const target = document.querySelector(`[data-msg-id="${CSS.escape(msgId)}"]`);
+  if(!target) return toast("Original message is outside the recent window.");
+  target.scrollIntoView({ behavior: "smooth", block: "center" });
+  target.classList.add("flash-highlight");
+  setTimeout(() => target.classList.remove("flash-highlight"), 1400);
+}
+
+/* In-Chat Filter Search */
+$("chatSearchInput").addEventListener("input", () => {
+  const term = $("chatSearchInput").value.trim().toLowerCase();
+  document.querySelectorAll("#messages .message").forEach(el => {
+    const raw = (el.dataset.searchText || "").toLowerCase();
+    el.classList.toggle("hidden", !!term && !raw.includes(term));
+  });
+});
+
+/* Build Grouped Discord/Slack-Style Message Element */
 function formatExpiryRemaining(expiresMs){
   const diff=expiresMs-Date.now();
   if(diff<=0)return "Expired";
@@ -2274,15 +2132,29 @@ function formatExpiryRemaining(expiresMs){
   return hrs>0?`Expires in ${hrs}h ${mins}m`:`Expires in ${mins}m`;
 }
 
-function buildMessageElement(collectionPathSegments, docId, m){
+function buildMessageElement(collectionPathSegments, docId, m, isCompact){
   const el=document.createElement("div");
   const isMentioned = textMentionsMe(m.text);
-  el.className=`message ${isMentioned?"mentioned":""}`;
+  el.className=`message ${isCompact?"compact":""} ${isMentioned?"mentioned":""} ${m.pinned?"pinned-msg":""}`;
   el.dataset.msgId=docId;
+  el.dataset.searchText=`${m.username||""} ${m.text||""} ${m.poll?.question||""}`;
 
-  const canDelete = (m.uid === currentUser.uid) || isOwner();
-  const timeStr = m.createdAt?.toDate?.().toLocaleTimeString?.([],{hour:"2-digit",minute:"2-digit"}) || "Now";
+  const isMine = m.uid === currentUser.uid;
+  const canDelete = isMine || isOwner();
+  const canEdit = isMine && !!m.text && !m.poll;
+  const canPin = isStaff() || isMine || !!activeDmId;
+  const dateObj = m.createdAt?.toDate?.() || null;
+  const timeStr = dateObj ? dateObj.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}) : "Now";
   const msgRef = doc(db, ...collectionPathSegments, docId);
+
+  let replyHtml = "";
+  if(m.replyTo){
+    replyHtml = `
+      <div class="reply-ref" data-jump-reply="${esc(m.replyTo.id||"")}">
+        <span style="font-weight:700;flex:none">@${esc(m.replyTo.username||"Member")}</span>
+        <span class="reply-ref-text">${esc(m.replyTo.text||"")}</span>
+      </div>`;
+  }
 
   let imageHtml = "";
   if(m.imageUrl){
@@ -2302,7 +2174,7 @@ function buildMessageElement(collectionPathSegments, docId, m){
   if(m.poll && Array.isArray(m.poll.options)){
     const totalVotes = m.poll.options.reduce((acc,o)=>acc+(o.votes?.length||0),0);
     const closed = !!m.poll.closed;
-    const canEndPoll = !closed && (m.uid === currentUser.uid || isOwner());
+    const canEndPoll = !closed && (isMine || isOwner());
 
     const optsHtml = m.poll.options.map((opt,idx)=>{
       const count = opt.votes?.length || 0;
@@ -2311,7 +2183,7 @@ function buildMessageElement(collectionPathSegments, docId, m){
       return `
         <div class="poll-opt ${voted?"voted":""} ${closed?"locked":""}" data-poll-opt="${idx}">
           <div class="poll-fill" style="width:${pct}%"></div>
-          <span>${voted?"[Voted] ":""}${esc(opt.text)}</span>
+          <span>${voted?"✓ ":""}${esc(opt.text)}</span>
           <span class="mono muted">${count} (${pct}%)</span>
         </div>`;
     }).join("");
@@ -2319,12 +2191,12 @@ function buildMessageElement(collectionPathSegments, docId, m){
     pollHtml = `
       <div class="poll-card">
         <div class="poll-q">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span>${esc(m.poll.question)}</span>
         </div>
         ${optsHtml}
         <div class="poll-foot">
-          <span>${totalVotes} vote${totalVotes===1?"":"s"} · ${closed?"Poll ended":"Tap an option to vote"}</span>
+          <span>${totalVotes} vote${totalVotes===1?"":"s"} · ${closed?"Ended":"Click to vote"}</span>
           ${canEndPoll ? `<button type="button" class="danger xs" data-end-poll="1">End Poll</button>` : ""}
         </div>
       </div>`;
@@ -2340,21 +2212,32 @@ function buildMessageElement(collectionPathSegments, docId, m){
       }).join("")}
     </div>` : "";
 
+  const isOwnerMsg = m.uid === OWNER_UID;
+  const gutterHtml = isCompact
+    ? `<div class="msg-gutter"><span class="compact-time">${esc(timeStr)}</span></div>`
+    : `<div class="msg-gutter">${avatarMarkup(m.username,m.photoURL)}</div>`;
+
+  const headerHtml = isCompact ? "" : `
+    <div class="message-header">
+      <span class="author-link" data-uid="${esc(m.uid||"")}">${esc(m.username||"Member")}</span>
+      ${isOwnerMsg ? `<span class="role-chip">Owner</span>` : ""}
+      <span class="msg-time">${esc(timeStr)}</span>
+      ${m.pinned ? `<span class="role-chip" style="background:rgba(245,158,11,.15);color:#f59e0b">Pinned</span>` : ""}
+    </div>`;
+
   el.innerHTML=`
-    ${avatarMarkup(m.username,m.photoURL)}
+    <div class="msg-floating-bar">
+      ${QUICK_REACTIONS.map(tag=>`<button type="button" class="tool-btn" data-toggle-react="${tag}" title="React ${tag}">${tag}</button>`).join("")}
+      <button type="button" class="tool-btn" data-reply-msg="1" title="Reply">Reply</button>
+      ${canEdit ? `<button type="button" class="tool-btn" data-edit-msg="1" title="Edit">Edit</button>` : ""}
+      ${canPin ? `<button type="button" class="tool-btn" data-pin-msg="1" title="${m.pinned?"Unpin":"Pin"}">${m.pinned?"Unpin":"Pin"}</button>` : ""}
+      ${canDelete ? `<button type="button" class="tool-btn danger-txt" data-del-msg="1" title="Delete">Delete</button>` : ""}
+    </div>
+    ${gutterHtml}
     <div class="message-body">
-      <div class="message-meta">
-        <div class="row" style="gap:9px">
-          <span class="author-link" data-uid="${esc(m.uid||"")}">${esc(m.username||"Member")}</span>
-          ${m.handle ? `<span class="small muted">@${esc(m.handle)}</span>` : ""}
-          <span class="mono muted">${esc(timeStr)}</span>
-        </div>
-        <div class="msg-tools">
-          ${QUICK_REACTIONS.map(tag=>`<button type="button" class="react-pick" data-toggle-react="${tag}">${tag}</button>`).join("")}
-          ${canDelete ? `<button type="button" class="danger xs" data-del-msg="1">Delete</button>` : ""}
-        </div>
-      </div>
-      ${m.text ? `<div class="message-text">${formatMessageHtml(m.text)}</div>` : ""}
+      ${replyHtml}
+      ${headerHtml}
+      ${m.text ? `<div class="message-text" data-msg-content="1">${formatMessageHtml(m.text)}${m.editedAt ? `<span class="edited-tag">(edited)</span>` : ""}</div>` : ""}
       ${imageHtml}
       ${pollHtml}
       ${reactionsHtml}
@@ -2362,6 +2245,55 @@ function buildMessageElement(collectionPathSegments, docId, m){
 
   el.querySelector(".author-link")?.addEventListener("click",()=>{ if(m.uid) openUserProfileModal(m.uid); });
   el.querySelector(".msg-image")?.addEventListener("click",()=>openImageLightbox(m.imageUrl));
+  el.querySelector("[data-jump-reply]")?.addEventListener("click", e => {
+    const jid = e.currentTarget.dataset.jumpReply;
+    if(jid) jumpToMessage(jid);
+  });
+
+  el.querySelector("[data-reply-msg]")?.addEventListener("click", () => {
+    setReplyTarget(docId, m.username, m.text || (m.poll ? `Poll: ${m.poll.question}` : "[Image]"));
+  });
+
+  el.querySelector("[data-pin-msg]")?.addEventListener("click", async () => {
+    try{
+      await updateDoc(msgRef, { pinned: !m.pinned });
+      toast(m.pinned ? "Unpinned message." : "Message pinned!");
+    }catch(e){ toast("Could not pin: "+e.message); }
+  });
+
+  el.querySelector("[data-edit-msg]")?.addEventListener("click", () => {
+    const contentDiv = el.querySelector("[data-msg-content]");
+    if(!contentDiv || el.querySelector(".inline-edit-wrap")) return;
+    contentDiv.classList.add("hidden");
+    const box = document.createElement("div");
+    box.className = "inline-edit-wrap";
+    box.innerHTML = `
+      <input type="text" maxlength="2000" value="${esc(m.text)}">
+      <div class="row" style="gap:6px">
+        <button type="button" class="xs" data-save-edit="1">Save</button>
+        <button type="button" class="secondary xs" data-cancel-edit="1">Cancel</button>
+      </div>`;
+    contentDiv.after(box);
+    const inp = box.querySelector("input");
+    inp.focus();
+    inp.setSelectionRange(inp.value.length, inp.value.length);
+
+    const cancel = () => { box.remove(); contentDiv.classList.remove("hidden"); };
+    const save = async () => {
+      const nextText = inp.value.trim();
+      if(!nextText) return toast("Message cannot be empty.");
+      if(nextText === m.text) return cancel();
+      try{
+        await updateDoc(msgRef, { text: nextText, editedAt: serverTimestamp() });
+      }catch(e){ toast("Edit failed: "+e.message); }
+    };
+    box.querySelector("[data-cancel-edit]").onclick = cancel;
+    box.querySelector("[data-save-edit]").onclick = save;
+    inp.onkeydown = ev => {
+      if(ev.key === "Enter"){ ev.preventDefault(); save(); }
+      else if(ev.key === "Escape"){ cancel(); }
+    };
+  });
 
   el.querySelectorAll("[data-toggle-react]").forEach(btn=>{
     btn.onclick=async()=>{
@@ -2385,24 +2317,20 @@ function buildMessageElement(collectionPathSegments, docId, m){
         if(i===idx && !(o.votes||[]).includes(currentUser.uid)) filtered.push(currentUser.uid);
         return {text:o.text,votes:filtered};
       });
-      try{
-        await updateDoc(msgRef,{poll:{...m.poll,options:updatedOptions}});
-      }catch(e){toast("Vote failed: "+e.message)}
+      try{ await updateDoc(msgRef,{poll:{...m.poll,options:updatedOptions}}); }
+      catch(e){toast("Vote failed: "+e.message)}
     };
   });
 
   el.querySelector("[data-end-poll]")?.addEventListener("click",async()=>{
-    try{
-      await updateDoc(msgRef,{poll:{...m.poll,closed:true}});
-      toast("Poll ended.");
-    }catch(e){toast("Could not end poll: "+e.message)}
+    try{ await updateDoc(msgRef,{poll:{...m.poll,closed:true}}); toast("Poll ended."); }
+    catch(e){toast("Could not end poll: "+e.message)}
   });
 
   el.querySelector("[data-del-msg]")?.addEventListener("click",async btn=>{
-    const target=btn.currentTarget;
-    target.disabled=true;
+    btn.currentTarget.disabled=true;
     try{ await deleteDoc(msgRef); toast("Message deleted."); }
-    catch(e){ target.disabled=false; toast("Delete failed: "+e.message); }
+    catch(e){ btn.currentTarget.disabled=false; toast("Delete failed: "+e.message); }
   });
 
   return el;
@@ -2411,8 +2339,8 @@ function buildMessageElement(collectionPathSegments, docId, m){
 function openImageLightbox(url){
   $("modalRoot").innerHTML=`
     <div class="modal-backdrop" id="lightboxBg">
-      <div style="max-width:92vw;max-height:90vh;animation:popIn .18s var(--ease)">
-        <img src="${esc(url)}" style="max-width:92vw;max-height:84vh;border-radius:12px;border:1px solid var(--line);display:block" referrerpolicy="no-referrer">
+      <div style="max-width:92vw;max-height:90vh;animation:popIn .16s var(--ease)">
+        <img src="${esc(url)}" style="max-width:92vw;max-height:84vh;border-radius:10px;border:1px solid var(--line);display:block" referrerpolicy="no-referrer">
         <div class="row spread" style="margin-top:8px">
           <a href="${esc(url)}" target="_blank" rel="noopener" class="small" style="color:#fff;font-weight:700">Open full size</a>
           <button type="button" class="secondary xs" id="closeLightbox">Close</button>
@@ -2423,58 +2351,81 @@ function openImageLightbox(url){
 }
 
 function attachMessageStream(collectionPathSegments, emptyLabel){
-  $("view").innerHTML=`<div class="message-list" id="messages"><div class="muted small" id="emptyMsgState" style="padding:12px 0">Loading...</div></div>`;
-  const renderedNodes = new Map();
+  activeCollectionPath = collectionPathSegments;
+  $("view").classList.remove("padded-view");
+  $("chatSearchWrap").classList.remove("hidden");
+  $("togglePinsBtn").classList.remove("hidden");
+  $("view").innerHTML=`<div class="message-list" id="messages"><div class="muted small" id="emptyMsgState" style="padding:18px 22px">Loading...</div></div>`;
+
   initialMsgSyncDone = false;
-  const q=query(collection(db,...collectionPathSegments),orderBy("createdAt"),limit(100));
+  const q=query(collection(db,...collectionPathSegments),orderBy("createdAt"),limit(120));
   if(stopMessages)stopMessages();
 
   stopMessages=onSnapshot(q,snapshot=>{
     const list=$("messages");
     if(!list)return;
-    const emptyState=$("emptyMsgState");
-    if(snapshot.empty){
-      renderedNodes.forEach(node=>node.remove());
-      renderedNodes.clear();
-      if(emptyState){ emptyState.textContent=emptyLabel; emptyState.classList.remove("hidden"); }
-      initialMsgSyncDone = true;
+
+    if(initialMsgSyncDone){
+      snapshot.docChanges().forEach(change=>{
+        if(change.type==="added"){
+          const data=change.doc.data();
+          if(data.uid !== currentUser.uid && textMentionsMe(data.text)){
+            triggerBrowserNotification(`${data.username || "Someone"} mentioned you`, data.text);
+          }
+        }
+      });
+    }
+    initialMsgSyncDone = true;
+
+    const docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    latestMessagesCache = docs;
+
+    if(!docs.length){
+      list.innerHTML = `<div class="muted small" style="padding:20px 22px">${esc(emptyLabel)}</div>`;
       return;
     }
-    if(emptyState) emptyState.classList.add("hidden");
 
     const viewBox=$("view");
-    const wasNearBottom = (viewBox.scrollHeight - viewBox.scrollTop - viewBox.clientHeight) < 120;
-    let hadAdditions = false;
+    const wasNearBottom = (viewBox.scrollHeight - viewBox.scrollTop - viewBox.clientHeight) < 140;
+    const searchTerm = $("chatSearchInput").value.trim().toLowerCase();
 
-    snapshot.docChanges().forEach(change=>{
-      const id=change.doc.id;
-      const data=change.doc.data();
-      if(change.type==="added"){
-        const node=buildMessageElement(collectionPathSegments,id,data);
-        const refNode=list.children[change.newIndex+1] || null;
-        list.insertBefore(node,refNode);
-        renderedNodes.set(id,node);
-        hadAdditions=true;
+    const frag = document.createDocumentFragment();
+    let lastDayStr = "";
+    let prevMsg = null;
 
-        if(initialMsgSyncDone && data.uid !== currentUser.uid && textMentionsMe(data.text)){
-          triggerBrowserNotification(`${data.username || "Someone"} mentioned you`, data.text);
-        }
-      } else if(change.type==="modified"){
-        const oldNode=renderedNodes.get(id);
-        const newNode=buildMessageElement(collectionPathSegments,id,data);
-        newNode.style.animation="none";
-        if(oldNode && oldNode.parentNode===list) list.replaceChild(newNode,oldNode);
-        else list.appendChild(newNode);
-        renderedNodes.set(id,newNode);
-      } else if(change.type==="removed"){
-        const oldNode=renderedNodes.get(id);
-        if(oldNode) oldNode.remove();
-        renderedNodes.delete(id);
+    docs.forEach(m => {
+      const dObj = m.createdAt?.toDate?.() || null;
+      const dayStr = dObj ? getDayLabel(dObj) : lastDayStr || "Today";
+      if(dayStr !== lastDayStr){
+        const div = document.createElement("div");
+        div.className = "date-divider";
+        div.textContent = dayStr;
+        frag.appendChild(div);
+        lastDayStr = dayStr;
+        prevMsg = null;
       }
+
+      const prevMs = prevMsg?.createdAt?.toMillis?.() || 0;
+      const currMs = m.createdAt?.toMillis?.() || 0;
+      const isCompact = !!(
+        prevMsg &&
+        prevMsg.uid === m.uid &&
+        !m.replyTo &&
+        !prevMsg.poll &&
+        (!prevMs || !currMs || (currMs - prevMs) < FIVE_MIN_MS)
+      );
+
+      const node = buildMessageElement(collectionPathSegments, m.id, m, isCompact);
+      if(searchTerm && !(node.dataset.searchText || "").toLowerCase().includes(searchTerm)){
+        node.classList.add("hidden");
+      }
+      frag.appendChild(node);
+      prevMsg = m;
     });
 
-    initialMsgSyncDone = true;
-    if(hadAdditions && wasNearBottom) viewBox.scrollTop=viewBox.scrollHeight;
+    list.innerHTML = "";
+    list.appendChild(frag);
+    if(wasNearBottom) viewBox.scrollTop = viewBox.scrollHeight;
   });
 }
 
@@ -2484,12 +2435,14 @@ function openChannel(serverId,channelId,name){
   activeDmId=null;
   activeDmFriendUid=null;
   clearPendingChatImage();
+  clearReplyTarget();
   $("pageTitle").textContent=name;
   $("composerWrap").classList.remove("hidden");
-  $("messageInput").placeholder=`Message #${name}... (use @username to mention)`;
+  $("messageInput").placeholder=`Message #${name}... (@ to mention)`;
   document.querySelectorAll("[data-channel]").forEach(x=>x.classList.toggle("active",x.dataset.channel===channelId));
   animateStage();
-  attachMessageStream(["servers",serverId,"channels",channelId,"messages"],`No messages in #${name} yet.`);
+  attachTypingListener();
+  attachMessageStream(["servers",serverId,"channels",channelId,"messages"],`Welcome to #${name}! Say something to start the conversation.`);
 }
 
 /* Direct Messages */
@@ -2512,8 +2465,8 @@ async function renderDmInbox(){
                   ${avatarMarkup(name,meta.photoURL)}
                   <div style="min-width:0">
                     <div class="row" style="gap:8px">
-                      <strong style="font-size:16px">${esc(name)}</strong>
-                      ${isUnread?`<span class="pill-tag">NEW</span>`:""}
+                      <strong style="font-size:15.5px">${esc(name)}</strong>
+                      ${isUnread?`<span class="pill-tag" style="background:var(--accent);color:var(--accent-ink);border:0">NEW</span>`:""}
                     </div>
                     <div class="small muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:480px">${t.lastMessage ? esc(t.lastMessage) : "Tap to open chat"}</div>
                   </div>
@@ -2537,7 +2490,7 @@ async function renderDmInbox(){
     const snaps=await Promise.all(friendIds.map(fid=>getDoc(doc(db,"users",fid))));
     const friends=snaps.filter(s=>s.exists()).map(s=>({uid:s.id,...s.data()}));
     $("dmFriendsQuickList").innerHTML=friends.map(f=>`
-      <div class="row spread" style="padding:10px 12px;background:var(--surface-2);border-radius:9px">
+      <div class="row spread" style="padding:9px 11px;background:var(--surface-2);border-radius:8px">
         <div class="row">
           ${avatarMarkup(getShownName(f),f.photoURL)}
           <div>
@@ -2568,6 +2521,7 @@ async function openDmWithUser(friendUid){
   unreadDmSenders.delete(dmId);
   syncDmBadge();
   clearPendingChatImage();
+  clearReplyTarget();
 
   $("channelListWrap").classList.add("hidden");
   $("inviteServerBtn").classList.add("hidden");
@@ -2579,6 +2533,7 @@ async function openDmWithUser(friendUid){
   if(!friendSnap.exists())return toast("User not found.");
   const friend=friendSnap.data();
   const friendShown = getShownName(friend);
+  roomMembersCache = [{ uid: friendUid, ...friend }, { uid: currentUser.uid, ...profile }];
 
   const dmRef=doc(db,"dms",dmId);
   const existingDm=await getDoc(dmRef);
@@ -2591,10 +2546,7 @@ async function openDmWithUser(friendUid){
     try{
       await setDoc(dmRef,{
         participants:[currentUser.uid,friendUid].sort(),
-        participantMeta:metaPayload,
-        lastMessage:"",
-        lastAt:serverTimestamp(),
-        lastSenderUid:null
+        participantMeta:metaPayload,lastMessage:"",lastAt:serverTimestamp(),lastSenderUid:null
       });
     }catch(e){toast("Could not start DM: "+e.message);return}
   } else {
@@ -2614,6 +2566,7 @@ async function openDmWithUser(friendUid){
   $("composerWrap").classList.remove("hidden");
   $("messageInput").placeholder=`Message ${friendShown}...`;
   animateStage();
+  attachTypingListener();
   attachMessageStream(["dms",dmId,"messages"],`Say hello to ${friendShown}!`);
 }
 
@@ -2630,6 +2583,7 @@ $("composer").onsubmit=async e=>{
 
   const sendBtn=$("sendMsgBtn");
   sendBtn.disabled=true;
+  setTypingState(false);
 
   try{
     let imageUrl=null, imageExpiresAt=null;
@@ -2640,8 +2594,11 @@ $("composer").onsubmit=async e=>{
       imageExpiresAt=Timestamp.fromMillis(Date.now()+THREE_DAYS_MS);
     }
 
+    const replyData = pendingReply ? { ...pendingReply } : null;
     $("messageInput").value="";
+    $("mentionPopup").classList.add("hidden");
     clearPendingChatImage();
+    clearReplyTarget();
 
     const shown=getShownName(profile);
     const payload={
@@ -2652,6 +2609,7 @@ $("composer").onsubmit=async e=>{
       text,
       imageUrl,
       imageExpiresAt,
+      replyTo:replyData,
       reactions:{},
       createdAt:serverTimestamp()
     };
@@ -2697,11 +2655,8 @@ function listenIncomingCalls(){
 }
 
 async function getMediaStream(){
-  try{
-    return await navigator.mediaDevices.getUserMedia({audio:true,video:true});
-  }catch{
-    return await navigator.mediaDevices.getUserMedia({audio:true,video:false});
-  }
+  try{ return await navigator.mediaDevices.getUserMedia({audio:true,video:true}); }
+  catch{ return await navigator.mediaDevices.getUserMedia({audio:true,video:false}); }
 }
 
 async function startWebRtcCall(calleeUid, calleeName){
@@ -2723,18 +2678,12 @@ async function startWebRtcCall(calleeUid, calleeName){
     const calleeCandidates=collection(callRef,"calleeCandidates");
 
     pc.onicecandidate=e=>{if(e.candidate)addDoc(callerCandidates,e.candidate.toJSON())};
-
     const offer=await pc.createOffer();
     await pc.setLocalDescription(offer);
 
     await setDoc(callRef,{
-      callerUid:currentUser.uid,
-      callerName:getShownName(profile),
-      calleeUid,
-      calleeName,
-      offer:{type:offer.type,sdp:offer.sdp},
-      status:"ringing",
-      createdAt:serverTimestamp()
+      callerUid:currentUser.uid,callerName:getShownName(profile),calleeUid,calleeName,
+      offer:{type:offer.type,sdp:offer.sdp},status:"ringing",createdAt:serverTimestamp()
     });
 
     $("callBanner").classList.remove("hidden");
@@ -2761,10 +2710,7 @@ async function startWebRtcCall(calleeUid, calleeName){
         if(c.type==="added") pc?.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(()=>{});
       });
     });
-  }catch(e){
-    toast("Call error (check mic/camera permissions): "+e.message);
-    endWebRtcCall(true);
-  }
+  }catch(e){ toast("Call error: "+e.message); endWebRtcCall(true); }
 }
 
 async function answerWebRtcCall(callId, data){
@@ -2784,7 +2730,6 @@ async function answerWebRtcCall(callId, data){
     const calleeCandidates=collection(callRef,"calleeCandidates");
 
     pc.onicecandidate=e=>{if(e.candidate)addDoc(calleeCandidates,e.candidate.toJSON())};
-
     await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
     const answer=await pc.createAnswer();
     await pc.setLocalDescription(answer);
@@ -2807,16 +2752,11 @@ async function answerWebRtcCall(callId, data){
         if(c.type==="added") pc?.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(()=>{});
       });
     });
-  }catch(e){
-    toast("Could not connect call: "+e.message);
-    endWebRtcCall(true);
-  }
+  }catch(e){ toast("Could not connect call: "+e.message); endWebRtcCall(true); }
 }
 
 async function endWebRtcCall(notifyFirestore){
-  if(notifyFirestore && activeCallId){
-    updateDoc(doc(db,"calls",activeCallId),{status:"ended"}).catch(()=>{});
-  }
+  if(notifyFirestore && activeCallId) updateDoc(doc(db,"calls",activeCallId),{status:"ended"}).catch(()=>{});
   if(stopCallDoc){stopCallDoc();stopCallDoc=null}
   if(pc){pc.close();pc=null}
   if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
@@ -2882,7 +2822,7 @@ async function openUserProfileModal(targetUid){
               ${avatarMarkup(shown,u.photoURL,"large")}
               <div>
                 <div class="row" style="gap:8px">
-                  <h2 style="font-size:21px">${esc(shown)}</h2>
+                  <h2 style="font-size:20px">${esc(shown)}</h2>
                   <span class="pill-tag">${esc(roleLabel)}</span>
                 </div>
                 <div class="small muted" style="margin-top:3px">@${esc(u.username)} · ${u.status==="dnd"?"Do Not Disturb":"Online"}</div>
@@ -2890,7 +2830,7 @@ async function openUserProfileModal(targetUid){
             </div>
             <button type="button" class="secondary icon-btn" id="closeProfModal">X</button>
           </div>
-          <p style="margin:14px 0;padding:13px;background:var(--surface-2);border-radius:10px">${u.bio ? esc(u.bio) : `<span class="muted">No bio set.</span>`}</p>
+          <p style="margin:14px 0;padding:12px;background:var(--surface-2);border-radius:9px">${u.bio ? esc(u.bio) : `<span class="muted">No bio set.</span>`}</p>
           <div class="row" style="justify-content:flex-end;gap:8px">${actionHtml}</div>
         </div>
       </div>`;
@@ -2959,7 +2899,7 @@ async function renderFriends(){
           <h3>Friend Requests (${incomingRequests.length})</h3>
           <div class="stack" style="margin-top:10px">
             ${incomingRequests.map(r=>`
-              <div class="row spread" style="padding:10px 12px;background:var(--surface-2);border-radius:9px">
+              <div class="row spread" style="padding:9px 11px;background:var(--surface-2);border-radius:8px">
                 <div class="row">
                   ${avatarMarkup(r.fromUsername,r.fromPhotoURL)}
                   <strong class="author-link" data-open-prof="${esc(r.fromUid)}">${esc(r.fromUsername)}</strong>
@@ -2999,7 +2939,7 @@ async function renderFriends(){
       const alreadyFriend=(profile.friends||[]).includes(uid);
       const isMe=uid===currentUser.uid;
       out.innerHTML=`
-        <div class="row spread" style="margin-top:10px;padding:12px;background:var(--surface-2);border-radius:10px;flex-wrap:wrap;gap:10px">
+        <div class="row spread" style="margin-top:10px;padding:11px;background:var(--surface-2);border-radius:9px;flex-wrap:wrap;gap:10px">
           <div class="row">
             ${avatarMarkup(shown,u.photoURL)}
             <div>
@@ -3029,7 +2969,7 @@ async function renderFriends(){
     const snaps=await Promise.all(friendIds.map(fid=>getDoc(doc(db,"users",fid))));
     const friends=snaps.filter(s=>s.exists()).map(s=>({uid:s.id,...s.data()}));
     $("friendsListWrap").innerHTML=friends.map(f=>`
-      <div class="row spread" style="padding:10px 12px;background:var(--surface-2);border-radius:9px">
+      <div class="row spread" style="padding:9px 11px;background:var(--surface-2);border-radius:8px">
         <div class="row">
           ${avatarMarkup(getShownName(f),f.photoURL)}
           <div>
@@ -3047,19 +2987,17 @@ async function renderFriends(){
   }
 }
 
-/* Discord-Style Settings Popup Modal */
+/* Settings Modal */
 function openSettingsModal(initialTab = "profile"){
   const changed=profile.lastUsernameChange?.toMillis?.()||0;
   const remaining=Math.max(0,32*60*60*1000-(Date.now()-changed));
-
   const dispChanged=profile.lastDisplayNameChange?.toMillis?.()||0;
   const dispRemaining=Math.max(0,FIVE_MIN_MS-(Date.now()-dispChanged));
-
   const hasPasswordProvider = currentUser.providerData?.some(p=>p.providerId==="password");
 
   $("modalRoot").innerHTML=`
     <div class="modal-backdrop" id="settingsBg">
-      <div class="modal" style="width:min(560px,100%)">
+      <div class="modal" style="width:min(540px,100%)">
         <div class="row spread">
           <h2>User Settings</h2>
           <button type="button" class="secondary icon-btn" id="closeSettingsModal">X</button>
@@ -3075,15 +3013,15 @@ function openSettingsModal(initialTab = "profile"){
           <div class="row" style="gap:14px">
             ${avatarMarkup(getShownName(profile),profile.photoURL,"large")}
             <div style="flex:1">
-              <strong style="font-size:17px">${esc(getShownName(profile))}</strong>
+              <strong style="font-size:16.5px">${esc(getShownName(profile))}</strong>
               <div class="small muted">@${esc(profile.username)} · ${esc(currentUser.email || "Guest account")}</div>
             </div>
           </div>
 
           <div class="upload-dropzone" id="avatarDropzone">
             <input id="pfpFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
-            <div style="font-weight:700;font-size:15px">Click or drop an image to change avatar</div>
-            <div class="small muted" style="margin-top:3px">Opens cropper · Auto-compressed under 2 MB</div>
+            <div style="font-weight:700;font-size:14.5px">Click or drop an image to change avatar</div>
+            <div class="small muted" style="margin-top:2px">Opens cropper · Auto-compressed under 2 MB</div>
           </div>
           <div class="row" style="gap:9px">
             <button type="button" id="uploadPfp" style="flex:1">Save New Avatar</button>
@@ -3092,18 +3030,18 @@ function openSettingsModal(initialTab = "profile"){
           <div class="small muted" id="pfpStatus"></div>
 
           <label class="small" style="font-weight:700">Display Name
-            <input id="displayNameInput" maxlength="32" value="${esc(getShownName(profile))}" style="margin-top:5px">
+            <input id="displayNameInput" maxlength="32" value="${esc(getShownName(profile))}" style="margin-top:4px">
           </label>
           <div class="small muted">${dispRemaining?`Next display name update in ${Math.ceil(dispRemaining/60000)}m.`:"Can be updated every 5 minutes."}</div>
           <button type="button" id="saveDisplayName" ${dispRemaining?"disabled":""}>Save Display Name</button>
 
           <label class="small" style="font-weight:700">Bio
-            <input id="bioInput" maxlength="160" placeholder="About you..." value="${esc(profile.bio||"")}" style="margin-top:5px">
+            <input id="bioInput" maxlength="160" placeholder="About you..." value="${esc(profile.bio||"")}" style="margin-top:4px">
           </label>
           <button type="button" class="secondary" id="saveBio">Save Bio</button>
 
           <label class="small" style="font-weight:700">Unique Handle (@username)
-            <input id="usernameInput" maxlength="24" value="${esc(profile.username)}" style="margin-top:5px">
+            <input id="usernameInput" maxlength="24" value="${esc(profile.username)}" style="margin-top:4px">
           </label>
           <div class="small muted">${remaining?`Next handle change available in ${Math.ceil(remaining/3600000)}h.`:"You can change your @username handle now."}</div>
           <button type="button" class="secondary" id="saveUsername" ${remaining?"disabled":""}>Update Handle</button>
@@ -3112,7 +3050,7 @@ function openSettingsModal(initialTab = "profile"){
         <div id="stab-security" class="stack ${initialTab==="security"?"":"hidden"}">
           <div class="card" style="background:var(--surface-2)">
             <h3>${hasPasswordProvider ? "Change Password" : "Set a Password"}</h3>
-            <p class="small muted">${hasPasswordProvider ? "Update the password you use to sign in." : "Set a password so you can sign in with email & password anytime."}</p>
+            <p class="small muted">${hasPasswordProvider ? "Update your login password." : "Set a password so you can sign in with email & password."}</p>
             <div class="stack" style="margin-top:10px">
               <input id="newPasswordInput" type="password" placeholder="New password (min 6 characters)">
               <button type="button" id="setNewPasswordBtn">${hasPasswordProvider ? "Update Password" : "Set Password"}</button>
@@ -3121,13 +3059,13 @@ function openSettingsModal(initialTab = "profile"){
 
           <div class="card" style="background:var(--surface-2)">
             <h3>Password Reset Email</h3>
-            <p class="small muted">Send a password reset link to <strong>${esc(currentUser.email || "no email linked")}</strong>.</p>
+            <p class="small muted">Send a reset link to <strong>${esc(currentUser.email || "no email linked")}</strong>.</p>
             <button type="button" class="secondary" id="sendResetEmailBtn" ${currentUser.email?"":"disabled"} style="margin-top:8px">Send Reset Link</button>
           </div>
 
           <div class="card" style="background:var(--surface-2);border-color:rgba(239,68,68,.4)">
             <h3 style="color:var(--danger)">Delete Account</h3>
-            <p class="small muted">Permanently removes your Schxxl profile, username, and authentication account.</p>
+            <p class="small muted">Permanently removes your Schxxl profile and account.</p>
             <button type="button" class="danger" id="deleteAccountBtn" style="margin-top:8px">Delete My Account</button>
           </div>
         </div>
@@ -3135,7 +3073,7 @@ function openSettingsModal(initialTab = "profile"){
         <div id="stab-appearance" class="stack ${initialTab==="appearance"?"":"hidden"}">
           <div class="card" style="background:var(--surface-2)">
             <h3>Color Theme</h3>
-            <p class="small muted">Switch between Obsidian Dark and Light Mode.</p>
+            <p class="small muted">Switch between Dark and Light Mode.</p>
             <button type="button" class="secondary" id="modalToggleTheme" style="margin-top:8px">Switch Theme</button>
           </div>
         </div>
@@ -3163,11 +3101,7 @@ function openSettingsModal(initialTab = "profile"){
     const f=e.dataTransfer?.files?.[0];
     if(f){selectedPfpFile=null;openPfpEditor(f)}
   };
-  fileInput.onchange=()=>{
-    const f=fileInput.files?.[0];
-    selectedPfpFile=null;
-    if(f) openPfpEditor(f);
-  };
+  fileInput.onchange=()=>{ const f=fileInput.files?.[0]; selectedPfpFile=null; if(f) openPfpEditor(f); };
 
   uploadButton.onclick=async()=>{
     const file=selectedPfpFile||fileInput.files?.[0];
@@ -3178,13 +3112,8 @@ function openSettingsModal(initialTab = "profile"){
       const result=await uploadToCloudinary(compressed,"schxxl-avatar");
       await updateDoc(doc(db,"users",currentUser.uid),{photoURL:result.secure_url});
       profile=(await getDoc(doc(db,"users",currentUser.uid))).data();
-      showApp();
-      openSettingsModal("profile");
-      toast("Avatar updated!");
-    }catch(err){
-      status.textContent="Upload failed: "+(err?.message||String(err));
-      uploadButton.disabled=false;
-    }
+      showApp(); openSettingsModal("profile"); toast("Avatar updated!");
+    }catch(err){ status.textContent="Upload failed: "+(err?.message||String(err)); uploadButton.disabled=false; }
   };
 
   $("removePfp").onclick=async()=>{
@@ -3202,15 +3131,10 @@ function openSettingsModal(initialTab = "profile"){
     const last=profile.lastDisplayNameChange?.toMillis?.()||0;
     if(Date.now()-last < FIVE_MIN_MS)return toast("You can update your display name once every 5 minutes.");
     try{
-      await updateDoc(doc(db,"users",currentUser.uid),{
-        displayName:next,
-        lastDisplayNameChange:serverTimestamp()
-      });
+      await updateDoc(doc(db,"users",currentUser.uid),{displayName:next,lastDisplayNameChange:serverTimestamp()});
       profile=(await getDoc(doc(db,"users",currentUser.uid))).data();
-      showApp();
-      openSettingsModal("profile");
-      toast("Display name updated!");
-    }catch(e){toast("Could not update display name: "+e.message)}
+      showApp(); openSettingsModal("profile"); toast("Display name updated!");
+    }catch(e){toast("Could not update: "+e.message)}
   };
 
   $("saveBio").onclick=async()=>{
@@ -3242,36 +3166,26 @@ function openSettingsModal(initialTab = "profile"){
   $("setNewPasswordBtn").onclick=async()=>{
     const pw=$("newPasswordInput").value;
     if(pw.length<6)return toast("Password must be at least 6 characters.");
-    try{
-      await updatePassword(currentUser,pw);
-      $("newPasswordInput").value="";
-      toast("Password updated!");
-    }catch(e){
-      toast("Error (try signing out and back in first): "+e.message);
-    }
+    try{ await updatePassword(currentUser,pw); $("newPasswordInput").value=""; toast("Password updated!"); }
+    catch(e){ toast("Error (try signing out and back in first): "+e.message); }
   };
 
   $("sendResetEmailBtn").onclick=async()=>{
     if(!currentUser.email)return;
-    try{
-      await sendPasswordResetEmail(auth,currentUser.email);
-      toast(`Password reset email sent to ${currentUser.email}`);
-    }catch(e){toast("Could not send reset email: "+e.message)}
+    try{ await sendPasswordResetEmail(auth,currentUser.email); toast(`Reset email sent to ${currentUser.email}`); }
+    catch(e){toast("Could not send reset email: "+e.message)}
   };
 
   $("deleteAccountBtn").onclick=async()=>{
-    if(!confirm("Are you sure you want to permanently delete your account? This cannot be undone."))return;
+    if(!confirm("Permanently delete your account? This cannot be undone."))return;
     try{
-      const uid=currentUser.uid;
-      const lower=profile.usernameLower;
+      const uid=currentUser.uid, lower=profile.usernameLower;
       await deleteDoc(doc(db,"usernames",lower)).catch(()=>{});
       await deleteDoc(doc(db,"users",uid)).catch(()=>{});
       await deleteUser(currentUser);
       $("modalRoot").innerHTML="";
       toast("Account deleted.");
-    }catch(e){
-      toast("Please sign out and sign back in before deleting your account: "+e.message);
-    }
+    }catch(e){ toast("Please sign out and sign back in before deleting: "+e.message); }
   };
 
   $("modalToggleTheme").onclick=()=>$("themeBtn").click();
@@ -3285,16 +3199,16 @@ async function openPfpEditor(file){
   const size=512;
   $("modalRoot").innerHTML=`
     <div class="modal-backdrop">
-      <div class="modal" style="width:min(440px,100%)">
+      <div class="modal" style="width:min(420px,100%)">
         <div class="row spread">
           <h2>Crop Avatar</h2>
           <button type="button" class="secondary icon-btn" id="closePfpCrop">X</button>
         </div>
         <div class="pfp-crop-wrap">
           <canvas id="pfpCropCanvas" width="512" height="512"></canvas>
-          <label class="small" style="width:100%;max-width:290px;font-weight:700">Zoom <input id="pfpZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+          <label class="small" style="width:100%;max-width:280px;font-weight:700">Zoom <input id="pfpZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
         </div>
-        <div class="formrow" style="margin-top:14px">
+        <div class="formrow" style="margin-top:12px">
           <button type="button" id="applyPfpCrop">Use Crop</button>
           <button type="button" class="secondary" id="cancelPfpCrop">Cancel</button>
         </div>
@@ -3364,7 +3278,7 @@ async function renderAdmin(){
     const uid=n.data().uid,u=await getDoc(doc(db,"users",uid));
     const d=u.data();
     $("userResult").innerHTML=`
-      <div class="row spread" style="margin:12px 0;padding:12px;background:var(--surface-2);border-radius:10px">
+      <div class="row spread" style="margin:12px 0;padding:11px;background:var(--surface-2);border-radius:9px">
         <div class="row">
           ${avatarMarkup(getShownName(d),d.photoURL)}
           <div><strong>${esc(getShownName(d))}</strong> <span class="small muted">@${esc(d.username)}</span><div class="mono muted">${esc(uid)}</div></div>
