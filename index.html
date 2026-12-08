@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Schxxl — Offline</title>
-<meta name="theme-color" content="#18181b">
+<title>Schxxl</title>
+<meta name="theme-color" content="#141416">
 <link rel="icon" type="image/png" href="logo-small.png">
 <style>
 @font-face{
@@ -29,195 +29,127 @@
   font-display:swap;
 }
 
-:root{
-  color-scheme:dark;
-  --bg:#121215;
-  --surface:#18181c;
-  --surface-2:#202026;
-  --text:#f4f4f6;
-  --muted:#a0a1ab;
-  --line:#2d2d36;
-  --accent:#7986b8;
-  --accent-hover:#8d9acc;
-  --accent-ink:#111216;
-  --accent-soft:rgba(121,134,184,.18);
-  --accent-border:rgba(121,134,184,.45);
-  --shadow:0 18px 44px rgba(0,0,0,.55);
-  --ease:cubic-bezier(.22,1,.36,1);
-}
-
 *{box-sizing:border-box}
-html,body{height:100%}
+
 body{
   margin:0;
-  background:radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 55%), var(--bg);
-  color:var(--text);
-  font:400 16px/1.5 "Whitney","Inter",system-ui,-apple-system,sans-serif;
-  -webkit-font-smoothing:antialiased;
-  display:grid;
-  place-items:center;
-  padding:24px;
-}
-
-@keyframes popIn{
-  from{opacity:0;transform:scale(.96) translateY(8px)}
-  to{opacity:1;transform:scale(1) translateY(0)}
-}
-
-.hidden{display:none!important}
-
-.card{
-  width:min(440px,100%);
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:36px 32px;
-  box-shadow:var(--shadow);
-  text-align:center;
-  display:grid;
-  gap:20px;
-  animation:popIn .32s var(--ease);
-}
-
-.logo-wrap{
+  min-height:100vh;
+  background:#141416;
+  color:#ececef;
+  font-family:"Whitney", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:#18181b;
-  border:1.5px solid var(--line);
-  border-radius:12px;
-  height:78px;
-  padding:8px 16px;
-  overflow:hidden;
-}
-.logo-wrap img{
-  height:64px;
-  width:auto;
-  transform:scale(1.45);
-  object-fit:contain;
-  display:block;
+  padding:32px 24px;
 }
 
-.message{
-  margin:0;
-  font-size:20px;
+.wrap{
+  width:100%;
+  max-width:440px;
+}
+
+.logo{
+  display:block;
+  height:52px;
+  width:auto;
+  margin-bottom:28px;
+}
+
+h1{
+  margin:0 0 10px;
+  font-size:26px;
   font-weight:700;
-  line-height:1.4;
-  letter-spacing:-.01em;
+  line-height:1.25;
+  letter-spacing:-0.015em;
+  color:#ffffff;
+}
+
+p{
+  margin:0 0 26px;
+  font-size:16px;
+  line-height:1.55;
+  color:#9898a3;
 }
 
 button{
-  border:1.5px solid transparent;
+  appearance:none;
+  background:#7986b8;
+  color:#111215;
+  border:0;
+  border-radius:6px;
+  padding:11px 20px;
+  font:600 15px/1 "Whitney", -apple-system, BlinkMacSystemFont, sans-serif;
   cursor:pointer;
-  border-radius:10px;
-  padding:12px 18px;
-  background:var(--accent);
-  color:var(--accent-ink);
-  font:700 15.5px/1 "Whitney","Inter",system-ui,-apple-system,sans-serif;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  width:100%;
-  transition:transform .14s var(--ease),background .16s var(--ease),border-color .16s var(--ease),box-shadow .16s var(--ease),opacity .16s var(--ease);
-}
-button:hover:not(:disabled){
-  background:var(--accent-hover);
-  transform:translateY(-1px);
-}
-button:active:not(:disabled){
-  transform:translateY(0) scale(.98);
-  border-color:#ffffff;
-  box-shadow:0 0 0 3px var(--accent-soft);
-}
-button.done{
-  background:var(--surface-2);
-  color:var(--text);
-  border-color:var(--accent-border);
-}
-button:disabled{
-  opacity:.55;
-  cursor:default;
-  transform:none;
 }
 
-.status-note{
-  margin:-8px 0 0;
+button:hover:not(:disabled){
+  background:#8b97c7;
+}
+
+button:active:not(:disabled){
+  transform:translateY(1px);
+}
+
+button.muted-btn{
+  background:#222227;
+  color:#b4b4be;
+  cursor:default;
+}
+
+.note{
+  margin:14px 0 0;
   font-size:13.5px;
-  color:var(--muted);
-  min-height:18px;
+  color:#72727d;
+  min-height:20px;
 }
 </style>
 </head>
 <body>
 
-  <main class="card">
-    <div class="logo-wrap">
-      <img src="logo-open.png" alt="Schxxl" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
-      <svg class="hidden" width="220" height="46" viewBox="0 0 260 54" fill="none">
-        <text x="10" y="39" fill="#ffffff" font-family="Whitney, Inter, sans-serif" font-weight="900" font-size="38" letter-spacing="-2">SCHXXL</text>
-        <rect x="172" y="10" width="46" height="30" rx="15" fill="#7986b8"/>
-        <polygon points="180,38 173,47 190,40" fill="#7986b8"/>
-        <circle cx="186" cy="25" r="2.8" fill="#fff"/>
-        <circle cx="195" cy="25" r="2.8" fill="#fff"/>
-        <circle cx="204" cy="25" r="2.8" fill="#fff"/>
-      </svg>
-    </div>
-
-    <p class="message">Sorry, Schxxl's down right now for scheduled maintenance. We'll notify you when its back</p>
-
-    <button type="button" id="notifyBtn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-      </svg>
-      <span id="notifyLabel">Notify me</span>
-    </button>
-
-    <p class="status-note" id="statusNote"></p>
+  <main class="wrap">
+    <img class="logo" src="logo-open.png" alt="Schxxl">
+    <h1>Sorry, Schxxl's down right now. For Scheduled maintanence</h1>
+    <p>We'll notify you when its back.</p>
+    <button type="button" id="notifyBtn">Notify me</button>
+    <div class="note" id="note"></div>
   </main>
 
 <script>
-const notifyBtn = document.getElementById("notifyBtn");
-const notifyLabel = document.getElementById("notifyLabel");
-const statusNote = document.getElementById("statusNote");
+const btn = document.getElementById("notifyBtn");
+const note = document.getElementById("note");
 
-function syncState() {
+function refresh() {
   if (!("Notification" in window)) {
-    notifyLabel.textContent = "Notifications unavailable";
-    notifyBtn.disabled = true;
+    btn.textContent = "Notifications unsupported";
+    btn.className = "muted-btn";
+    btn.disabled = true;
     return;
   }
   if (Notification.permission === "granted") {
-    notifyLabel.textContent = "You're on the list";
-    notifyBtn.classList.add("done");
-    statusNote.textContent = "Notifications enabled for this browser.";
+    btn.textContent = "Notifications enabled";
+    btn.className = "muted-btn";
   } else if (Notification.permission === "denied") {
-    notifyLabel.textContent = "Notifications blocked";
-    notifyBtn.classList.add("done");
-    statusNote.textContent = "Enable notifications in your browser's site settings.";
+    btn.textContent = "Notifications blocked";
+    btn.className = "muted-btn";
+    note.textContent = "Unblock notifications in your browser settings if you change your mind.";
   }
 }
 
-notifyBtn.onclick = async () => {
-  if (!("Notification" in window)) return;
-  if (Notification.permission === "granted") {
-    statusNote.textContent = "You're already set to be notified!";
-    return;
-  }
-  const perm = await Notification.requestPermission();
-  syncState();
-  if (perm === "granted") {
+btn.addEventListener("click", async () => {
+  if (!("Notification" in window) || Notification.permission === "granted") return;
+  const result = await Notification.requestPermission();
+  refresh();
+  if (result === "granted") {
     try {
       new Notification("Schxxl", {
-        body: "You'll be notified as soon as Schxxl is back online.",
+        body: "Got it — we'll let you know when Schxxl is back.",
         icon: "logo-small.png"
       });
-    } catch {}
+    } catch (e) {}
   }
-};
+});
 
-syncState();
+refresh();
 </script>
 </body>
 </html>
